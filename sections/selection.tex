@@ -1,0 +1,343 @@
+\section{Selection for a prescribed initial state}\label{sec:selection}
+
+Fix a successful $k,g$ in Theorem~\ref{th:test}\textup{(1)}. We
+do not assume either observation in Definition~\ref{def:observations}.
+We identify the two ends of sequences of optimizers from $x$ and
+bound motion in the interior in terms of the cost.
+
+\subsection{The excess above the limiting value}
+
+By \eqref{eq:steadyerror} and \eqref{eq:replay}, $e_T$ is uniformly
+bounded on bounded $H$-balls. We again use the upper limit $W$ in
+\eqref{eq:W}. Here $W|_M=g$ follows from \eqref{eq:steadyerror}.
+The Lipschitz bound follows from \eqref{eq:replay} and the defect
+is nonnegative by concatenation. For $x\in\B_R$ put
+\[
+                  G_T=e_T(x)-W(x),\qquad
+                      G_T^+=\max(G_T,0).
+\]
+We impose no sign condition on $G_T$.
+
+\begin{proposition}\label{prop:depth}
+For $T\ge s_R$ and $0\le h\le(T-s_R)/2$ every optimizer satisfies
+\begin{equation}\label{eq:central}
+         \D(s_R+h,T-h)\le2B_* k^2(G_T^++\ee^{-a h}).
+\end{equation}
+On each $\B_R$, $G_T\ge-K_{k,R}\ee^{-c_k T}$ for all $T>0$.
+Consequently $e_T(x)\to W(x)$ for every bounded $x$.
+\end{proposition}
+
+\begin{proof}
+For $s_R\le s\le t\le T$ take nearest labels $b,c$ at $s,t$.
+The three bounds we use are
+\begin{align*}
+ \J(0,s)&\ge W(x)-P_b^g(y(s))-L_*d_s^2,\\
+ \J(s,t)&\ge k^{-1}\D(s,t)+P_b^g(y(s))-P_c^g(y(t))
+                                                -k(d_s^2+d_t^2),\\
+ \J(t,T)&\ge P_c^g(y(t))-L_*(d_t^2+H_T(t)).
+\end{align*}
+The first follows from the defect and \eqref{eq:upperjet}. The second
+is \eqref{eq:extended}, and the third follows from \eqref{eq:suffix}
+and \eqref{eq:gtrue}. Thus
+\begin{equation}\label{eq:middle}
+       k^{-1}\D(s,t)\le G_T+(k+L_*)(d_s^2+d_t^2)+L_* H_T(t).
+\end{equation}
+For $s=s_R$, $t=T$, we may use just the first two bounds and
+$P_c^g(y(T))\le L_*^2$. This gives
+$\D(s_R,T)\le k(G_T^++(2k+L_*+1)L_*^2)$.
+For $D_0(h)=\D(s_R+h,T-h)$ we have
+$f_0(h)=-D_0'(h)=\delta_{s_R+h}^2+\delta_{T-h}^2$ almost everywhere.
+By \eqref{eq:rates} the initial estimate gives
+$D_0(0)\le B_*k^2(1+G_T^+)$. Since $k(k+L_*)\le B_*k^2$,
+\eqref{eq:middle} at these cuts gives \eqref{eq:memoryineq}
+with $g_0=G_T^+$. Lemma~\ref{lem:integrate} yields \eqref{eq:central}.
+
+If $G_T<0$, \eqref{eq:central} gives exponential decay of $D_0(h)$.
+Put $H_1=(T-s_R)/4$ and suppose $H_1\ge1$. In \eqref{eq:middle}
+use the same two cuts and integrate in $h$ over $[H_1,H_1+1]$.
+The integral of $f_0$ there is at most $D_0(H_1)$. The convolution
+in \eqref{eq:memoryineq}, integrated over this interval, is at most
+\[
+               \ee^{-\mu_0 H_1/2}D_0(0)+D_0(H_1/2),
+\]
+by splitting the inner integral at $H_1/2$. Nonnegativity of the
+left side of \eqref{eq:middle} now gives the asserted lower bound.
+The bounded times are covered by enlarging the constant. This lower
+bound and the definition of $W$ prove convergence, since
+$\limsup_{T\to\infty}G_T=0$.
+\end{proof}
+
+\subsection{The two limiting labels}
+
+The estimate in \eqref{eq:central} is uniform in the initial ball even
+in its coefficient, once the delay $s_R$ has been allowed. This is
+needed to use one and the same exit cost in \eqref{eq:contact} and in
+the matching test for every initial state.
+
+\begin{proposition}\label{prop:ends}
+For every $x\in\B_R$ the minimum $A_x$ in \eqref{eq:labels} equals
+$W(x)$. From each sequence of optimizers from $x$ with $T\to\infty$
+one can extract limits on fixed windows at both ends. The initial
+limit is a ray tending to $b\in E_x$, and the terminal limit tends
+in the past to $c\in Z$ in the same component as $b$. Both have
+the envelopes in Construction~\ref{const:costs}.
+\end{proposition}
+
+\begin{proof}
+By \S3.4 take a common subsequence with both limits in the sense
+of \S9.2. Write $(y^-,u^-)$ for the initial limit on
+$[0,\infty)$ and $(y^+,u^+)$ for the terminal limit on $(-\infty,0]$.
+For any fixed $h\ge0$, apply \eqref{eq:central} on bounded subintervals
+starting at $s_R+h$ or ending at $T-h$. First let $T\to\infty$,
+using $G_T\to0$, and then increase the subintervals. This gives
+\eqref{eq:initialtail} and \eqref{eq:terminaltail}, respectively.
+Lemma~\ref{lem:tails} supplies the two labels and the claimed envelopes.
+
+For each fixed $s>0$, optimality of the suffix and
+Proposition~\ref{prop:depth} give
+\begin{equation}\label{eq:armcost}
+ \J^-(0,s)=W(x)-W(y^-(s)),\qquad
+ \J^+(-s,0)=e_s(y^+(-s)).
+\end{equation}
+In the first identity, equi-Lipschitz continuity of $e_{T-s}$ allows
+replacement of the varying state at $s$ by its limit before taking
+$T\to\infty$. The second identity uses continuity at the fixed duration.
+As $s\to\infty$, the two right sides tend to $W(x)-g(b)$ and $g(c)$
+by \eqref{eq:steadyerror} and equi-Lipschitz continuity.
+In particular the initial path is calibrated. Every input allowed
+for $I_{k,R}(x,b')$ has excess at least $W(x)-g(b')$ by nonnegativity
+of the defect and convergence to $b'$. Hence $A_x=W(x)$ and $b\in E_x$.
+By \eqref{eq:Fgamma} with $\gamma_0=0$ the second limit gives $c\in Z$.
+
+To compare components, choose disjoint neighborhoods of the finitely
+many components. By \eqref{eq:unit} and \eqref{eq:central}, for
+sufficiently large fixed $h$ the whole connected state path on
+$[s_R+h+2,T-h]$ lies in their union for large $T$. The two endpoints
+converge to $y^-(s_R+h+2)$ and $y^+(-h)$ at fixed $h$. Taking $h$
+large enough places them in the respective neighborhoods of $b,c$.
+The components must agree.
+\end{proof}
+
+\subsection{Upper bounds with and without matching}
+
+The nonnegativity of the defect also identifies the entrance set at a
+steady initial state. At $b\in M$ the constant input attains $W(b)=g(b)$
+in \eqref{eq:labels}. Any other attaining input is a ray. Indeed
+the total defect up to time $s$ tends to zero as $s\to\infty$, hence
+vanishes at every time by additivity and nonnegativity. The prescribed
+input envelope gives the required bounds by heat comparison.
+The uniqueness statement of Lemma~\ref{lem:continuation} applies
+because $W$ has nonnegative defect and is Lipschitz on bounded balls.
+Thus
+\begin{equation}\label{eq:steadyentry}
+                             E_b=\{b\}.
+\end{equation}
+
+To change labels we use the input of Lemma~\ref{lem:slow}. At each
+join we replay the next input from the state actually reached.
+
+\begin{lemma}\label{lem:upper}
+For fixed $k,g$ as above, $R>0$ and all $x\in\B_R$, $T\ge1$,
+\begin{equation}\label{eq:upper}
+ G_T\le K_{k,R}/T,\qquad
+ G_T\le K_{k,R}\ee^{-c_k T}\quad\text{if }E_x\cap Z\ne\varnothing .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $b\in E_x$ and $c\in Z$ on its component, using
+\eqref{eq:contact}. For $T\ge3$ use the first $T/3$ units of a
+minimizing entrance to $b$, the input of Lemma~\ref{lem:slow} from
+$b$ to $c$ over duration $T/3$, and the last $T/3$ units of a
+minimizing exit from $c$. At the first join the displacement from $b$
+is exponentially small by Construction~\ref{const:costs} and
+\eqref{eq:order}. At the second join the state differs from the
+reference exit state by at most $K_{k,R}/T$, by contraction and
+\eqref{eq:slow}. Formula \eqref{eq:replay} applies to both joins.
+The total excess is at most
+\[
+      I_{k,R}(x,b)+g(b)-g(c)+F_k(c)+K_{k,R}/T
+                        = W(x)+K_{k,R}/T .
+\]
+The constants are uniform by the prescribed envelopes and the uniform
+speed used in Lemma~\ref{lem:slow}. If $b=c$ can be chosen, take just
+the entrance and exit on two halves. Both the displacement at the
+join and the omitted excesses are exponentially small. Bounded
+durations again require only an increase of the constant.
+\end{proof}
+
+Combining \eqref{eq:central} and \eqref{eq:upper} gives \eqref{eq:depth}.
+More precisely, for all $0\le h\le T/2$ we have
+\begin{equation}\label{eq:depthfull}
+             \D(h,T-h)\le K_{k,R}(G_T^++\ee^{-a h}).
+\end{equation}
+For $h\ge s_R$ apply \eqref{eq:central} at $h-s_R$. For $h<s_R$
+use \eqref{eq:central} at zero and the direct bound on the initial
+interval of length at most $s_R$. When $T<s_R$ the direct bound suffices.
+
+\subsection{Motion and the error in the limiting cost}
+
+An $O(1/T)$ integral of squared deviations on a central interval
+can allow an order-one change of label. In summing deviations we
+separate the term involving $G_T^+$ in \eqref{eq:depthfull} from
+the end errors, which must be summed without a factor $\sqrt T$.
+
+\begin{lemma}\label{lem:oscillation}
+Every optimizer from $x\in\B_R$ satisfies, for $0\le s\le t\le T$,
+\begin{equation}\label{eq:oscillation}
+ \norm{y(t)-y(s)}\le K_{k,R}\left(
+       \sqrt{(1+t-s)G_T^+}+\ee^{-a\min(s,T-t)/2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $K_1$ be the coefficient in \eqref{eq:depthfull} and
+$f(t)=\delta_t^2$ in this proof. We split $f=f_1+f_2$ with
+$f_i\ge0$ and
+\begin{equation}\label{eq:split}
+            \int_0^T f_1\dt\le K_1 G_T^+,\qquad
+            \int_h^{T-h} f_2\dt\le K_1\ee^{-a h}.
+\end{equation}
+If the full mass is at most $K_1G_T^+$ take $f_1=f$.
+Otherwise choose $l$ with $\D(l,T-l)=K_1G_T^+$ and put
+$f_1=f\ind_{[l,T-l]}$. For $h\le l$ subtract this mass in
+\eqref{eq:depthfull}, and for $h>l$ the second integral is zero.
+
+For $s\ge s_R+1$, cover $[s,t]$ by successive units starting at $s$,
+shortening the last one if necessary. Enlarge each interval by the
+preceding unit. By \eqref{eq:unit}, the sum of oscillations is at most
+$L_*$ times the sum of the square roots of the masses on the
+enlarged intervals. These intervals have overlap at most two almost
+everywhere. For $f_1$ use Cauchy--Schwarz and \eqref{eq:split}.
+For $f_2$ the contribution from the interval starting at $s+i$
+before enlargement is bounded by
+\[
+              K\big(\ee^{-a(s+i)/2}+\ee^{-a(T-s-i)/2}\big)
+\]
+by \eqref{eq:split}, allowing a constant for the two extra unit
+distances. Sum the two geometric series from their respective ends.
+If $s<s_R+1$, boundedness of the state proves \eqref{eq:oscillation}
+after enlarging the constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:match}]
+The identity $A_x=W(x)$ was proved in Proposition~\ref{prop:ends}.
+
+\noindent\textbf{(1)}
+If $E_x\cap Z\ne\varnothing$, \eqref{eq:upper} and
+Proposition~\ref{prop:depth} give $|G_T|\le K_{k,R}\ee^{-c_k T}$.
+Equation \eqref{eq:depthfull} now gives exponential decay of the
+central integral in $h$. On each integer unit window use
+$\int_l^{l+1}d(y(t))\dt\le\sqrt{\D(l,l+1)}$ and take
+$h=\min(l,T-l-1)$. Proposition~\ref{prop:recover} gives
+\eqref{eq:exp} with any nearest label at the midpoint. The constants
+are uniform for all matching $x\in\B_R$. If such labels converge
+along a sequence from fixed $x$, take limits at the ends by
+Proposition~\ref{prop:ends}. By \eqref{eq:exp} the initial and terminal
+limits tend to the same steady state at $+\infty$ and $-\infty$,
+respectively. Thus the limiting midpoint label belongs to $E_x\cap Z$.
+
+\noindent\textbf{(2)}
+Let $E_x\cap Z=\varnothing$ and take any sequence of optimizers with
+$T\to\infty$. First extract the limits of Proposition~\ref{prop:ends}
+with labels $b,c$. For $0<\tau<1$ write $Y_T(\tau)=y(T\tau)$.
+By \eqref{eq:unit}, \eqref{eq:depthfull} and \eqref{eq:upper}, the
+distance to $M$ tends uniformly to zero on compact subintervals of
+$(0,1)$. Equation \eqref{eq:oscillation} gives asymptotic
+equicontinuity in $H$ there. More explicitly, for
+$0<\varepsilon\le \tau\le\tau'\le1-\varepsilon$,
+\[
+ \norm{Y_T(\tau')-Y_T(\tau)}
+  \le K_{k,R}\big(\sqrt{T^{-1}+\tau'-\tau}
+                              +\ee^{-a\varepsilon T/2}\big).
+\]
+Since $M$ is compact, extraction on a countable dense set and this
+estimate give local uniform convergence to a continuous $M$-valued
+path $\Gamma$. To identify its endpoints, keep $L$ fixed in physical
+time. Along the same subsequence,
+\[
+ y(L)\longrightarrow y^-(L),\qquad
+ y(T\tau)\longrightarrow\Gamma(\tau),\qquad
+ y(T-L)\longrightarrow y^+(-L).
+\]
+Apply \eqref{eq:oscillation} on $[L,T\tau]$ and $[T\tau,T-L]$.
+First let $T\to\infty$, then let $L\to\infty$ so that
+$y^-(L)\to b$ and $y^+(-L)\to c$. We obtain
+\[
+ \norm{\Gamma(\tau)-b}\le K_{k,R}\sqrt{\tau},\qquad
+ \norm{\Gamma(\tau)-c}\le K_{k,R}\sqrt{1-\tau}.
+\]
+Consequently $\Gamma$ extends continuously from $b\in E_x$ to $c\in Z$.
+It lies in a single component and is nonconstant.
+
+Convergence of the full triples in spatial sup norm follows by
+translating to any sequence of times $T\tau_T$ with
+$\tau_T\to\tau\in(0,1)$. On each fixed translated window the limit
+state in $H$ is the constant $\Gamma(\tau)$. By \S3.4 we have
+convergence along a further subsequence in sup norm. The only bounded
+adjoint on the entire limiting line is $p_{\Gamma(\tau)}$, and
+the input is $u_{\Gamma(\tau)}$. This identifies every subsequential
+limit, so the assertion is uniform on compact interior subintervals
+by \eqref{eq:graph}.
+
+If the lower bound in \eqref{eq:gap} failed, the exponential lower
+bound in Proposition~\ref{prop:depth} would give a sequence with
+$T G_T^+\to0$. On this sequence \eqref{eq:oscillation} gives a
+constant $\Gamma$, contradicting its endpoints. This proves
+\eqref{eq:gap} by \eqref{eq:upper}. In particular no sequence of
+these optimizers has single-label exponential bounds with common
+constants.
+
+It remains to verify the assertions at steady initial states and the
+uniform conclusion. We have \eqref{eq:steadyentry}. For $b\in Z$ the
+improved bound of Proposition~\ref{prop:price} in
+\eqref{eq:prefixdepth} yields \({\D(0,T-h)\le K_k\ee^{-c_k h}}\)
+for $0\le h\le T$. By \eqref{eq:stepdelta} from $b$ and summation of
+\eqref{eq:unit} up to time $t$, we get
+$\norm{y(t)-b}\le K_k\ee^{-c_k'(T-t)}$. Indeed the successive
+bounds are a geometric series summed from its largest term. The
+adjoint and input have the same type of estimate by \eqref{eq:back},
+decreasing the exponent below $\lambda$ if necessary. Heat smoothing
+gives the sup norms as in Proposition~\ref{prop:recover}, using the
+zero initial state difference on the first unit. Thus only the
+terminal exponential is needed. If $Z=M$, part \textup{(1)} applies
+uniformly on every initial ball. If a $b\in M$ is missing from $Z$,
+part \textup{(2)} applies to $x=b$.
+\end{proof}
+
+The limiting path statement has the following consequence expressed
+at finite, real horizons. Write
+$e_\infty(t,b)=\sn{y(t)-b}+\sn{p(t)-p_b}+\sn{u(t)-u_b}$.
+
+\begin{corollary}\label{cor:visits}
+When $E_x\cap Z=\varnothing$, for every integer $j\ge2$ there is
+$\eta_j>0$ such that, for every $\varepsilon>0$ and all sufficiently
+large $T$, each optimizer from $x$ has $j$ successive disjoint windows
+of length $\sqrt T$ and labels $b_1,\ldots,b_j\in M$ satisfying
+\[
+ \min_{i\ne l}\norm{b_i-b_l}\ge\eta_j,\qquad
+          \sup_{t\text{ in window }i} e_\infty(t,b_i)\le\varepsilon .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\eta=\dist_H(E_x,Z)>0$ by compactness and take
+$\eta_j=\eta/(j+1)$. From any violating sequence extract a path
+$\Gamma$ as in the proof of Theorem~\ref{th:match}. The distance
+from its starting point first reaches $i\eta_j$, $1\le i\le j$,
+at strictly ordered interior times $\tau_i$. The labels
+$\Gamma(\tau_i)$ are mutually separated by at least $\eta_j$.
+Windows of length $\sqrt T$ centered at $T\tau_i$ have the desired
+property for large $T$ by the local uniform convergence of the triples.
+\end{proof}
+
+The separation $\eta_j$ decreases with $j$. In fact, for any fixed
+$\eta>0$, \eqref{eq:oscillation} and \eqref{eq:upper} give
+$h_\eta,c_\eta>0$ such that, for large $T$,
+\[
+ h_\eta\le s<t\le T-h_\eta,\qquad \norm{y(t)-y(s)}\ge\eta
+                 \quad\Longrightarrow\quad t-s\ge c_\eta T .
+\]
+Indeed choose $h_\eta$ so that the exponential contribution is at most
+$\eta/2$, then square the remaining bound. Thus only a bounded number
+of disjoint moves of any fixed size can occur in the interior.

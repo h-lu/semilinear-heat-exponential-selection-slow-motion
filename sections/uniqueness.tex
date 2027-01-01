@@ -1,0 +1,94 @@
+\section{Continuation of the adjoint and of the pair}\label{app:unique}
+
+In Lemma~\ref{lem:continuation} the past control identifies only the
+restriction of the adjoint to $\omega$. We give the continuation
+argument on the concentric balls, adapting \cite[Lemma~4.3]{Lu}.
+For background on parabolic weights and logarithmic convexity see
+\cite{Yamamoto,AN}.
+
+\begin{lemma}\label{lem:unique}
+A continuous $H$-valued solution of
+$v_t+\Lambda v+Qv=0$ with bounded real potential $Q$ on an open
+time interval, vanishing on $\omega$ throughout that interval, is
+identically zero. The assertion also holds backwards. Two bounded
+state-adjoint pairs satisfying the differential and control equations
+in \eqref{eq:pde}, \eqref{eq:adj} and agreeing in $H\times H$ at one
+time agree on their common interval of existence.
+\end{lemma}
+
+\begin{proof}
+We first treat the scalar equation. Fix an interior time $t_0$, a
+compactly supported smooth time cutoff $\chi$ equal to one near $t_0$,
+and the annulus $r_1/2<\rho=|\xi|<r_2$. Put
+\[
+       \phi=\rho^{-1}-K_1(t-t_0)^2,\qquad
+       w=\ee^{\tau\phi}\chi v .
+\]
+The function $w$ is zero in a neighborhood of the inner boundary.
+Conjugation of $\partial_t-\Delta$ by $\ee^{\tau\phi}$ gives the sum
+of the operators
+\[
+ S_\tau=-\Delta-\tau^2|\nabla\phi|^2-\tau\phi_t,\qquad
+ A_\tau=\partial_t+2\tau\nabla\phi\cdot\nabla+\tau\Delta\phi .
+\]
+All inner products in the next calculation are in space and time
+on the annulus and the time interval. Since $\nabla\phi_t=0$,
+integration by parts gives
+\begin{align*}
+ 2\ip{S_\tau w}{A_\tau w}
+ &=4\tau\int D^2\phi(\nabla w,\nabla w)
+      +4\tau^3\int D^2\phi(\nabla\phi,\nabla\phi)w^2\\
+ &\quad+\tau\int(\phi_{tt}-\Delta^2\phi)w^2
+       -2\tau\int_{\partial}\partial_{\boldsymbol n}\phi\,
+                                      |\partial_{\boldsymbol n}w|^2 .
+\end{align*}
+The outer normal derivative of the weight is negative at $\rho=r_2$,
+so the boundary contribution is nonnegative. To justify the calculation,
+the scalar heat equation with bounded potential gives
+$H^1_tH\cap L^2_t D(\Lambda)$ regularity on compact time intervals,
+by the linear estimate following \eqref{eq:strong} in \S3.1 after
+a time cutoff. Approximate $w$ by time smoothing and Dirichlet spectral
+projection on the annulus. Convergence in these norms gives the identity
+including the normal traces. The inner boundary term vanishes in the
+limit.
+
+Use also $\norm{S_\tau w}^2\ge
+2\tau\ip{S_\tau w}{h w}-\tau^2\norm{h w}^2$ with $h=3\rho^{-3}$.
+The radial and tangential eigenvalues of $D^2\phi$ are $2\rho^{-3}$
+and $-\rho^{-3}$, respectively. Thus after integration by parts the
+gradient matrix $4\tau D^2\phi+2\tau h I$ is positive and the cubic
+coefficient of $w^2$ is $2\tau^3\rho^{-3}|\nabla\phi|^2$.
+All other volume terms without derivatives of $w$ are bounded by
+$K_2(\tau+\tau^2)\norm w^2$ at fixed $K_1$. Absorbing these terms
+and the bounded potential for large $\tau$ gives
+\[
+       c\tau^3\int\ee^{2\tau\phi}|\chi v|^2
+                     \le K_3\int\ee^{2\tau\phi}|\chi'v|^2 .
+\]
+We choose $K_1$ so large that the supremum of $\phi$ over the spatial
+annulus and the support of $\chi'$ is below its spatial infimum at
+$t_0$. This strict separation persists on a neighborhood of $t_0$.
+Letting $\tau\to\infty$ gives $v=0$ there. Vary $t_0$ and reverse
+time for the backward version.
+
+For the second assertion let $Z$ be the difference of the two pairs.
+It satisfies $Z'=\mathcal A Z+F$ with
+$\mathcal A=\operatorname{diag}(-\Lambda,\Lambda)$ self-adjoint and
+$\norm F\le K\norm Z$ by boundedness and $C^2$ regularity of the
+reaction. On any component of $\{\norm Z>0\}$, put
+$N_0=\ip{\mathcal A Z}Z/\norm Z^2$. Then
+\[
+ N_0'=\frac{2\norm{(\mathcal A-N_0)Z}^2+
+                    2\ip{(\mathcal A-N_0)Z}F}{\norm Z^2}\ge -K^2/2,
+          \qquad |(\log\norm Z)'-N_0|\le K .
+\]
+For the derivative of the numerator use spectral projections and
+the interior regularity $Z'\in L^2_t\X$, $\mathcal A Z\in L^2_t\X$
+locally. This gives a locally absolutely continuous representative
+of the numerator. Starting from any interior time where $N_0$ is
+finite, the derivative bound gives an upper bound to the left and a
+lower bound to the right on finite intervals. Integration of the
+logarithmic inequality precludes convergence of $\norm Z$ to zero
+at a finite endpoint, including an endpoint of continuity. This proves
+the assertion.
+\end{proof}

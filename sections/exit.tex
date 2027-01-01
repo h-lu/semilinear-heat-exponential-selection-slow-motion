@@ -1,0 +1,304 @@
+\section{Determining the free terminal costs}\label{sec:free}
+
+The comparison $\mathcal C_k(g)$ involves a charge at each end. The
+actual control problem has no charge at the terminal state. We will
+show that the normalization \eqref{eq:contact} accounts for this
+difference. Under the sign conditions in \S9.3, we prove
+\eqref{eq:prefixdepth} before identifying $g(b)$ with the unrestricted
+infimum $\inf_{T>0}e_T(b)$ in \eqref{eq:gtrue}.
+
+\subsection{Bounds for replay at a cut}
+
+We work on intervals on which $y\in\K_*$ and $\norm u\le R_*$, as
+guaranteed by \eqref{eq:capchoice} on the relevant parts of optimizers.
+Set $\mu_0=\min(1,\lambda/2)$. The constants in the next lemma use only
+these bounds and the original data. For an interval $I$ we denote
+the diameter of the states on it by $\osc_I y$.
+
+\begin{lemma}\label{lem:replaybound}
+One can choose $L_*\ge1$ with the following properties.
+\begin{enumerate}
+\item On each interval $I=[s,s+l]$, $0<l\le1$, with a preceding unit
+in the controlled arc,
+\begin{equation}\label{eq:unit}
+         \sup_I d_t+\osc_I y\le L_*\sqrt{\D(s-1,s+l)} .
+\end{equation}
+\item For a suffix $[t,T]$ of an optimizer within the stated bounds
+and $c\in M$,
+\begin{align}
+ \norm{p(t)-p_c}&\le L_*\left(\ee^{-\lambda(T-t)}
+               +\int_t^T\ee^{-\lambda(r-t)}\norm{y(r)-c}\dr\right),
+                                                        \label{eq:back}\\
+ \J(t,T)&\ge e_{T-t}(c)+\ip{p_c}{y(t)-c}
+         -L_*\left(\norm{y(t)-c}^2+H_T(t)\right),       \label{eq:suffix}\\
+ H_T(t)&=\ee^{-\mu_0(T-t)}
+             +\int_t^T\ee^{-\mu_0(r-t)}\delta(y(r),u(r))^2\dr .
+                                                        \label{eq:memory}
+\end{align}
+We put $e_0=0$. Formula \eqref{eq:back} holds also for a bounded
+adjoint with infinite future, omitting the terminal exponential.
+\item Suppose $W=\limsup e_T$ is finite and locally Lipschitz on $H$,
+and $g=W|_M$. Then
+\begin{equation}\label{eq:upperjet}
+             W(w)\le P_b^g(w)+L_*\norm{w-b}^2
+                             \qquad (w\in\K_*,\ b\in M).
+\end{equation}
+\end{enumerate}
+We take $L_*$ also to bound $\norm{w-b}$, $\norm{p_b}$ and $\norm{u_b}$
+for these $w,b$.
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{(1)}
+By taking a nearest pair in $S$
+and using \eqref{eq:graph},
+\[
+              \norm{u(t)-u_b}\le K(\delta_t+\norm{y(t)-b}).
+\]
+Thus \eqref{eq:order} and Gronwall's inequality give, for $0\le l\le2$,
+\begin{equation}\label{eq:stepdelta}
+ \sup_{r\in[t,t+l]}\norm{y(r)-b}
+              \le K\big(\norm{y(t)-b}+\sqrt{\D(t,t+l)}\big).
+\end{equation}
+Take $t$ in the preceding unit with $d_t^2\le\D(s-1,s)$ and $b$
+nearest there. This proves \eqref{eq:unit}.
+
+\noindent\textbf{(2)}
+The equation for $p-p_c$ has nonnegative potential $f'(y)$,
+terminal value $-p_c$ and source bounded in $H$ by $K\norm{y-c}$.
+This gives \eqref{eq:back}. To bound the integral there we put
+\[
+           \Delta_i^2=\int_{[t+i,t+i+1]\cap[t,T]}\delta_r^2\dr,
+                    \qquad \Delta_i\ge0,\quad i=0,1,\ldots .
+\]
+Using \eqref{eq:stepdelta} on the first unit and \eqref{eq:unit}
+on successive units, shortening the last one if necessary, we obtain
+for $t\le r\le T$
+\[
+       \norm{y(r)-c}\le K\left(\norm{y(t)-c}
+                    +\sum_{i=0}^{\lfloor r-t\rfloor} \Delta_i\right).
+\]
+Each $\Delta_i$ then appears in \eqref{eq:back} with coefficient bounded
+by $K\ee^{-\lambda i}$. Cauchy--Schwarz yields
+\begin{equation}\label{eq:back2}
+             \norm{p(t)-p_c}^2\le K(\norm{y(t)-c}^2+H_T(t)).
+\end{equation}
+Replay the suffix from $c$. The replayed state is uniformly bounded
+by \eqref{eq:order} and \eqref{eq:smoothing}. Its excess is at least
+$e_{T-t}(c)$, so \eqref{eq:taylor} gives a lower bound on $\J(t,T)$
+with linear part $\ip{p(t)}{y(t)-c}$. Apply \eqref{eq:back2} and
+Young's inequality to replace $p(t)$ by $p_c$.
+
+\noindent\textbf{(3)}
+Use the input $u_b$ from $w$ for time $L$, then an optimal suffix.
+As in \eqref{eq:W}, $W(w)\le\J(0,L)+W(y(L))$. The state tends
+exponentially to $b$. Pair the difference with $p_b$ as in
+\eqref{eq:taylor}, keeping the terminal term
+$-\ip{p_b}{y(L)-b}$. It tends to zero. The quadratic remainder bound
+is independent of $L$, proving \eqref{eq:upperjet}.
+\end{proof}
+
+\subsection{An integral estimate from the terminal end}
+
+The term $H_T(t)$ in \eqref{eq:suffix} depends on the unobserved
+future. It can be included in an integral inequality at the same
+time as the endpoint squares. With $L_*$ from Lemma~\ref{lem:replaybound}
+we put
+\begin{equation}\label{eq:rates}
+ B_*=8(1+L_*)^3,\qquad
+ \alpha_0=\min\left(\frac{\mu_0}{2},
+             \frac{1}{2B_*(1+2/\mu_0)}\right),\qquad
+ a=\alpha_0/k^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:integrate}
+Let $D_0(h)$ be absolutely continuous, nonnegative and nonincreasing
+on a compact interval $[0,h_*]$, and $f_0=-D_0'$. Suppose $g_0\ge0$,
+$D_0(0)\le B_* k^2(1+g_0)$ and almost everywhere
+\begin{equation}\label{eq:memoryineq}
+ D_0(h)\le B_*k^2\left(g_0+f_0(h)+\ee^{-\mu_0 h}+
+                       \int_0^h\ee^{-\mu_0(h-r)}f_0(r)\dr\right).
+\end{equation}
+Then
+\begin{equation}\label{eq:integrated}
+               D_0(h)\le 2 B_* k^2(g_0+\ee^{-a h}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate $(\ee^{a h}D_0(h))'=a\ee^{a h}D_0(h)-\ee^{a h}f_0(h)$
+from $0$ to $h$ and use \eqref{eq:memoryineq}. By Fubini the coefficient
+of $\int_0^h\ee^{a r}f_0(r)\dr$ in the upper bound is at most
+$aB_*k^2(1+1/(\mu_0-a))-1\le-1/2$. Dropping this term leaves
+\[
+ \ee^{a h}D_0(h)\le D_0(0)+B_*k^2
+                \big(g_0(\ee^{a h}-1)+a/(\mu_0-a)\big).
+\]
+Use $a\le\mu_0/2$.
+\end{proof}
+
+For later use we convert the limiting form of \eqref{eq:integrated}
+to the input envelopes in Construction~\ref{const:costs}. Choose
+\begin{equation}\label{eq:envelopechoice}
+ K_y=\frac{4 L_*\sqrt{2B_*}}{\alpha_0},\qquad
+                 a_*=\alpha_0/2,\qquad A_*=L_*(1+2K_y/\lambda).
+\end{equation}
+Let $U_R$ bound $\norm{u(t)}$ for optimizers from $\B_R$, as in
+Lemma~\ref{lem:local}. Take
+\begin{equation}\label{eq:entrychoice}
+                A_R=\ee^{a_*(s_R+1)}(A_*+U_R+L_*).
+\end{equation}
+These choices specify all constants needed in Section~\ref{sec:tests}.
+
+By initial and terminal limits we mean convergence of $(y,u,p)$ in
+$C([0,L];H\times U\times H)$ and of $(y,u,p)(T+\cdot)$ in
+$C([-L,0];H\times U\times H)$, respectively, for each fixed $L>0$.
+For convergent initial data in $H$ within a common $\B_R$, the
+compactness in \S3.4 applies at both ends as $T\to\infty$.
+
+\begin{lemma}\label{lem:tails}
+Let a terminal limit of optimizers, translated to $(-\infty,0]$,
+satisfy the bounds of Lemma~\ref{lem:replaybound} and
+\begin{equation}\label{eq:terminaltail}
+           \D(-\infty,-h)\le2 B_* k^2\ee^{-a h}\qquad(h\ge0).
+\end{equation}
+Then it tends to a steady label $c$ at $-\infty$ and has an
+admissible input for $F_k(c)$. An initial limit from $x\in\B_R$
+with the bounds from time $s_R$ and
+\begin{equation}\label{eq:initialtail}
+           \D(s_R+h,\infty)\le2 B_* k^2\ee^{-a h}\qquad(h\ge0)
+\end{equation}
+tends to a label $b$ at $+\infty$ and has an admissible input for
+$I_{k,R}(x,b)$.
+\end{lemma}
+
+\begin{proof}
+In the terminal case sum \eqref{eq:unit} over consecutive units going
+backwards from $-h$. The distance to $M$ tends to zero and the states
+are Cauchy at $-\infty$. For the limit $c$ this gives
+\[
+ \norm{y(-h)-c}\le L_*\sqrt{2B_*}k\,\ee^{-a h/2}
+                     \sum_{j\ge0}\ee^{-aj/2}
+                 \le K_y k^3\ee^{-a h/2}.
+\]
+We used $1-\ee^{-a/2}\ge a/4$. In \eqref{eq:back} we have
+$\lambda-a/2\ge\lambda/2$. Thus $\norm{u(-h)-u_c}\le
+A_* k^3\ee^{-a h/2}$ since $u=-B^*p$. In the initial case sum
+forwards from $s_R+1+h$, allowing a preceding unit for each step.
+The same state bound holds there relative to $b$. Use
+\eqref{eq:back} with infinite future and then \eqref{eq:entrychoice}
+to cover the shift and the first $s_R+1$ units. The differential and
+control equations pass to both limits by the heat formulas in \S3.4.
+\end{proof}
+
+\subsection{Normalization at steady initial states}
+
+Assume $\mathcal C_k(g)$ and set
+\begin{equation}\label{eq:gamma}
+       \gamma_0=\inf_{b\in M,T>0}(e_T(b)-g(b)).
+\end{equation}
+This infimum is finite. Indeed on optimizers from $M$ we can apply
+\eqref{eq:extended} with the initial label equal to the starting state
+and any terminal label. Since $g$ and the terminal state are bounded,
+$e_T(b)-g(b)$ is bounded below. Also for each $c\in M$, truncation
+and replay in \eqref{eq:exitcost} give
+\begin{equation}\label{eq:Fgamma}
+          F_k(c)\ge \inf_{T>0}e_T(c)\ge g(c)+\gamma_0 .
+\end{equation}
+Thus \eqref{eq:contact} implies $\gamma_0\le0$, as well
+as $g\le0$ because $F_k\le0$.
+
+For the next estimate assume $g\le0$ and $\gamma_0\le0$.
+For an optimizer from $b\in M$ put $G=e_T(b)-g(b)-\gamma_0\ge0$.
+Using \eqref{eq:extended} from $0$ to $t$ and \eqref{eq:suffix}
+with a nearest $c$ at $t$, we obtain
+\begin{equation}\label{eq:oneend}
+      k^{-1}\D(0,t)\le G+(k+L_*)d_t^2+L_* H_T(t) .
+\end{equation}
+Here $e_{T-t}(c)\ge g(c)+\gamma_0$ also at $t=T$.
+For the total integral use \eqref{eq:extended} alone, with
+$P_c^g(y(T))\le L_*^2$, to get
+$\D(0,T)\le k(G+(k+1)L_*^2)$. Now $D_0(h)=\D(0,T-h)$ has
+$-D_0'(h)=\delta_{T-h}^2\ge d_{T-h}^2$ almost everywhere.
+Equation \eqref{eq:oneend} gives \eqref{eq:memoryineq} with $g_0=G$.
+Hence
+\begin{equation}\label{eq:prefixdepth}
+       \D(0,T-h)\le 2B_*k^2(G+\ee^{-a h}),\qquad 0\le h\le T .
+\end{equation}
+
+Given \eqref{eq:contact}, we use \eqref{eq:prefixdepth} to prove
+$\gamma_0=0$, then deduce \eqref{eq:gtrue} by travel and replay.
+Given \eqref{eq:gtrue}, we use \eqref{eq:prefixdepth} to find an
+admissible exit realizing \eqref{eq:contact} on each component.
+
+\begin{proposition}\label{prop:price}
+Suppose $\mathcal C_k(g)$ holds.
+\begin{enumerate}
+\item If \eqref{eq:contact} holds, then \eqref{eq:gtrue} holds and,
+uniformly for $b\in M$ and $T\ge1$,
+\begin{equation}\label{eq:steadyerror}
+             0\le e_T(b)-g(b)\le K_k/T .
+\end{equation}
+For $b\in Z$ the upper bound improves to $K_k\ee^{-c_k T}$.
+\item If \eqref{eq:gtrue} holds with finite $g$, then
+\eqref{eq:contact} holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\noindent\textbf{(1)}
+Take a minimizing sequence for \eqref{eq:gamma} with $T_j\to\infty$,
+possible by waiting at the starting labels $b_j$. Thus $G_j\to0$.
+Translate the optimizers to end at zero and take a limit on fixed
+terminal windows. The bounds in \eqref{eq:capchoice} hold throughout,
+and \eqref{eq:prefixdepth} gives \eqref{eq:terminaltail} by passing
+first on finite windows and then to the infinite past. By
+Lemma~\ref{lem:tails} the terminal limit has some label $c$ and is
+admissible for $F_k(c)$. To compare the cost, \eqref{eq:extended}
+on $[0,T_j-h]$ gives
+\[
+ \J_j(T_j-h,T_j)
+       \le G_j+\gamma_0+P_c^g(y_j(T_j-h))
+                              +k\norm{y_j(T_j-h)-c}^2 .
+\]
+Let $j\to\infty$ at fixed $h$, then $h\to\infty$. The exit has
+absolutely convergent excess by its envelope, so
+\begin{equation}\label{eq:realizedexit}
+               F_k(c)\le\J_{\rm exit}(-\infty,0)\le g(c)+\gamma_0 .
+\end{equation}
+Since $F_k\ge g$, this proves $\gamma_0=0$.
+
+For any $b\in M$ choose $c\in Z$ on its component. Use
+Lemma~\ref{lem:slow} on $[0,T/2]$ from $b$ to within $K/T$ of $c$.
+On the second half use a minimizing input in \eqref{eq:exitcost}
+truncated to length $T/2$ and replayed from the actual state at
+the cut. The change in cost is $O(1/T)$ by \eqref{eq:replay} and
+Proposition~\ref{prop:compact}. Since $F_k(c)=g(c)$, the total
+excess is at most $g(b)+K_k/T$ for $T\ge2$. If $b\in Z$, replay the
+exit from $b$ for the entire duration and use the exponential
+truncation error. The lower bound in \eqref{eq:steadyerror} follows
+from $\gamma_0=0$. Enlarging the constant on $[1,2]$ proves the
+claim and \eqref{eq:gtrue}.
+
+\noindent\textbf{(2)}
+Now $g\le0$ by waiting and $\gamma_0=0$. Fix $b$ on an arbitrary
+component $M_i$. For optimizers from $b$ with $T_j\to\infty$ we
+have $G_j\to0$ by monotonicity. The derivation of
+\eqref{eq:realizedexit} used only $g\le0$, $\gamma_0\le0$
+and $G_j\to0$ in addition to the comparison. It gives $F_k(c)=g(c)$ for a limiting exit label,
+by \eqref{eq:Fgamma}. We check that $c\in M_i$.
+
+By \eqref{eq:stepdelta} from $b$ for the first two units and
+\eqref{eq:unit} on units ending at later times,
+\[
+        \sup_{[0,T_j-h]}d_t
+                   \le K\sqrt{\D_j(0,T_j-h)} .
+\]
+By \eqref{eq:prefixdepth}, for $h$ sufficiently large and then $j$
+large this is smaller than any prescribed positive separation radius
+for the finitely many components. The path is continuous and starts
+in $M_i$, so it remains in that component's neighborhood up to $T_j-h$.
+The limiting state at $-h$ tends to $c$ as $h\to\infty$. Thus
+$c\in M_i$. For one component this is immediate. Since $b$ was arbitrary,
+\eqref{eq:contact} follows.
+\end{proof}

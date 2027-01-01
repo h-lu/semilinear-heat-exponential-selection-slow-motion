@@ -1,0 +1,313 @@
+\section{Estimates for the heat equation and its minimizers}\label{sec:heat}
+
+The bound on the time interval in \eqref{eq:comparison} is useful only
+if the radius $R_*$ can also be fixed independently of the initial ball
+in Theorem~\ref{th:main}. We first derive a bound for optimizers after a
+delay depending on that ball. We include the analytic details since the
+reaction may grow arbitrarily fast. We adapt the local energy argument of
+\cite[\S2, Lemma~2.1]{Lu} to keep track of the delay. For a uniform bound
+with bounded initial data see also \cite[preprint, Lemma~1.1]{PighinH}.
+
+\subsection{Comparison and compactness}
+
+The Dirichlet heat kernel and the spectral gap give
+\begin{equation}\label{eq:smoothing}
+ \norm{S_0(t)}_{H\to H}\le\ee^{-\lambda t},\qquad
+ \norm{S_0(t)}_{H\to L^\infty}\le K(1+t^{-n/4})\ee^{-\lambda t/2}.
+\end{equation}
+For the second estimate, one may use domination by the free heat
+kernel over half the time. The right side is integrable on $(0,\infty)$.
+For solutions $y_i$ of \eqref{eq:pde}, monotonicity gives
+\begin{equation}\label{eq:order}
+ \abs{y_1(t)-y_2(t)}
+ \le S_0(t-s)\abs{y_1(s)-y_2(s)}
+       +\int_s^t S_0(t-r) B\abs{u_1(r)-u_2(r)}\dr .
+\end{equation}
+Indeed the right side dominates both signs of the difference by the
+positive-part energy inequality. The same domination holds for the linear
+equation with a bounded nonnegative potential, also after reversal of the
+time direction for adjoints.
+
+We recall how \eqref{eq:order} gives the solution for the full control
+space and why weakly convergent inputs suffice in the compact
+minimizations. Bounded data permit a Lipschitz truncation of $f$ by
+\eqref{eq:order} with the second solution zero. Iteration of the heat
+integral equation gives the solution. Approximation in $H\times
+L^2(0,T;U)$ now gives a unique limit in $C([0,T];H)$. To identify it,
+put $F_0(s)=\int_0^s f(v)\,\dd v$ and
+$\mathcal E(y)=\norm{\nabla y}^2/2+\int_\Omega F_0(y)$.
+On smooth approximations with zero boundary trace, testing by $y,y_t$
+and squaring the elliptic part give
+\begin{align}
+ \tfrac12(\norm y^2)' +\norm{\nabla y}^2+\ip{f(y)}y&=\ip{Bu}y,
+                                                      \label{eq:energy}\\
+ \tfrac12\norm{y_t}^2+\mathcal E(y)'&\le\tfrac12\norm u^2,
+                 &\norm{\Lambda y}^2+\norm{f(y)}^2&\le\norm{Bu-y_t}^2 .
+                                                      \label{eq:strong}
+\end{align}
+The last inequality uses $\int f'(y)|\nabla y|^2\ge0$. The tests are
+valid by the linear estimates $y_t,\Lambda y\in L^2(0,T;H)$ for
+square-integrable forcing and initial data in $H^1_0$, obtained by
+squaring the scalar equations in a Dirichlet eigenbasis.
+
+Since $0\le F_0(s)\le sf(s)$, \eqref{eq:energy} bounds the time integral of
+$\mathcal E$ near zero. Starting \eqref{eq:strong} at a time with bounded
+energy gives common bounds in $L^\infty(\sigma,T;H^1_0)$ and
+$H^1(\sigma,T;H)$ and bounds on $\Lambda y,f(y)$ in $L^2(\sigma,T;H)$
+for every $\sigma>0$. Weak limits of the reaction agree with $f(y)$ by
+almost everywhere convergence. This proves the equation away from zero
+and the same regularity bounds for the limit. The estimate by testing
+with $y$ passes to the initial time by continuity and nonnegativity of
+the dissipative terms. In particular,
+\begin{equation}\label{eq:statebound}
+ \norm{y(t)}^2\le\ee^{-\lambda(t-s)}\norm{y(s)}^2+
+       \lambda^{-1}\int_s^t\ee^{-\lambda(t-r)}\norm{u(r)}^2\dr .
+\end{equation}
+Uniqueness follows from \eqref{eq:order} starting at positive times
+and then letting $s$ decrease to zero.
+
+On a fixed interval, strong convergence of the initial states in $H$ and
+weak convergence of the inputs in $L^2$ imply convergence of the states
+in $C([0,T];H)$. Away from zero use the preceding estimates, compact
+embedding and the time modulus from the derivative bound. At zero
+compare to the unforced solution by \eqref{eq:order}, with error at most
+$\sqrt t\,\norm{u}_{L^2(0,t;U)}$. Identification and uniqueness apply
+to each converging subsequence. The direct method now gives an optimizer
+for each $T$.
+
+\subsection{The steady problem}
+
+Write $Y(v)$ for the solution of $\Lambda Y+f(Y)=Bv$.
+To obtain it, clip $f$ at heights $\pm j$ and minimize the corresponding
+convex energy minus $\ip{Bv}Y$ on $H^1_0$. The clipped equation
+has right side in $H$ when written for $\Lambda Y$, so $Y\in H^2$.
+Testing with $Y$ and then
+using the elliptic inequality in \eqref{eq:strong} with $y_t=0$ bounds
+$\norm{Y}_{H^2}$ by $K\norm v$. Here and below we use the Dirichlet
+$H^2$ estimate on a ball. Since $H^2$ embeds compactly in
+$C(\overline\Omega)$ for $n\le3$, the clipping is inactive for large
+$j$. Monotonicity gives uniqueness and the same bounds give weak-to-strong
+continuity from $U$ to $H$. Thus $j(v)=\ell(Y(v),v)$ attains its minimum.
+The state set $M$ is compact in $H$.
+
+The map $Y:U\to D(\Lambda)$ is $C^3$ by the implicit function theorem.
+Indeed $f$ acts from $D(\Lambda)$ to $H$ with three continuous
+derivatives by the sup norm embedding, and $\Lambda+f'(Y)$ is invertible.
+At a minimizer differentiation gives
+\begin{equation}\label{eq:steady}
+     \Lambda b+f(b)=-Dp_b,\qquad
+     A_b p_b=\beta C^*(Cb-z),\qquad u_b=-B^*p_b .
+\end{equation}
+All three components are bounded in spatial sup norm, and $b,p_b$ in
+$H^2$. Subtracting the adjoint equations first, and then the state
+equations, gives
+\begin{equation}\label{eq:graph}
+ \norm{p_b-p_c}_{H^2}+\norm{b-c}_{H^2}+\sn{u_b-u_c}
+                     \le K\norm{b-c},\qquad b,c\in M .
+\end{equation}
+For the first difference the source is $\beta C^*C(b-c)+
+(f'(c)-f'(b))p_c$. This proves compactness of the whole graph, including
+the stated stronger norms.
+
+\subsection{A common bound after a bounded time}
+
+Comparison with the zero input gives only
+$\int_0^T\norm u^2\dt\le 2J_T(x,0)\le K(T+\norm x^2)$
+by \eqref{eq:statebound}. For a local estimate we set the input
+to zero on a selected interval.
+
+\begin{lemma}\label{lem:local}
+There is a data constant $K_0\ge1$ such that every optimizer from $x\in H$
+satisfies
+\begin{align}
+ \sup_{0\le t\le T}\norm{y(t)}^2+
+       \sup_{\substack{I\subset[0,T]\ \mathrm{interval}\\ |I|\le1}}
+       \int_I\norm u^2\dt &\le K_0(1+\norm x^2),\label{eq:local}\\
+ \int_0^s(\norm y^2+\norm u^2)\dt &\le K_0(1+s+\norm x^2),
+                        \qquad 0\le s\le T .\label{eq:prefixenergy}
+\end{align}
+The controls are uniformly bounded in space and time on bounded initial
+$H$-balls.
+\end{lemma}
+
+\begin{proof}
+Extend $a(t)=\norm{u(t)}^2$ by zero and put
+$k_0(s)=\int_\R\ee^{-\lambda|s-t|}a(t)\dt$. If we set the control to
+zero on $[l,r]$, the new cost on that interval is at most
+$K(r-l+\norm{y(l)}^2)$ by \eqref{eq:statebound}. Its original cost is
+at least $\tfrac12\int_l^r a(t)\dt$. At $r$ the state change is bounded by
+$\norm{y(l)}+\norm{y(r)}$. For $r<T$ the increase in tracking cost on
+the suffix is therefore bounded by
+\[
+ K\left(1+\norm{y(l)}^2+\norm{y(r)}^2+
+                   \int_r^T\ee^{-\lambda(t-r)}\norm{y(t)}^2\dt\right).
+\]
+This follows by expanding the two squares and using
+\eqref{eq:order}. The last integral is at most
+$K(\norm x^2+k_0(r))$ by \eqref{eq:statebound}, since an input at $s$
+is integrated over $t\ge\max(r,s)$. When $r=T$ there is no suffix
+charge. Optimality gives
+\begin{equation}\label{eq:deletion}
+ \int_l^r a(t)\dt \le K\big(1+\norm x^2+r-l+
+                  \ind_{\{l>0\}}k_0(l)+\ind_{\{r<T\}}k_0(r)\big).
+\end{equation}
+
+Let $M_L$ be the supremum of the integrals of $a$ over intervals of
+length $L\ge1$. On any such interval the integral of $k_0$ is at most
+$2M_L/\lambda$ by translation and Fubini. For an interval in $[0,T]$
+of length at most $L$, choose $l$ in the preceding interval of length
+$L$ and $r$ in the following one. Average independently, using the
+boundary itself whenever the corresponding averaging interval would
+cross it. By \eqref{eq:deletion},
+\[
+               M_L\le K(1+\norm x^2+3L)+4K M_L/(\lambda L).
+\]
+Fix $L>1+8K/\lambda$. This bounds $M_1$ and, by summing the exponential
+kernel over unit intervals, $\sup k_0$. Formula \eqref{eq:statebound}
+now gives \eqref{eq:local}. Applying \eqref{eq:deletion} on $[0,s]$
+and integrating \eqref{eq:statebound} yields \eqref{eq:prefixenergy}.
+
+For $v\in L^2(0,T;U)$ compare the optimizer with $u\pm\varepsilon v$.
+The state change is dominated by $\varepsilon$ times the linear heat
+response to $B|v|$ by \eqref{eq:order}. Its squared $L^2(0,T;H)$ norm is
+$O(\varepsilon^2)$. Dividing the cost comparison by $\varepsilon$ and
+using both signs gives
+\[
+ \left|\int_0^T\ip uv\dt\right|\le
+ \int_0^T\ip{a_0(t)}{|v(t)|}\dt,\qquad
+ a_0(t)=\beta B^*\int_t^T S_0(s-t)C^*|Cy(s)-z|\ds .
+\]
+Hence $|u|\le a_0$ almost everywhere.
+Estimates \eqref{eq:smoothing} and \eqref{eq:local} bound $\sn{a_0(t)}$
+uniformly on bounded $H$-balls.
+\end{proof}
+
+For bounded initial states, \eqref{eq:order} and \eqref{eq:smoothing}
+now bound $y$ in sup norm throughout the interval. With $x$ bounded
+only in $H$, the same bound holds from time $1/2$ onwards. From one
+unit of time we also have a bound in $H^1_0$. Indeed in the heat
+formula over the last half unit the source $Bu-f(y)$ is bounded in $H$
+and $\norm{\Lambda^{1/2}S_0(t)}\le K t^{-1/2}$. With initially bounded
+$H^1_0$ and sup norms use the initial data for the first such interval.
+These arguments give a nondecreasing bound $P(r)\ge1$ for
+\[
+         \norm{\nabla y(t)}+\sn{y(t)}+\norm{u(t)}_U
+\]
+for $t\ge1$ if $\norm x\le r$, and for $t\ge0$ if $x\in H^1_0(\Omega)$
+and $\norm{\nabla x}+\sn x\le r$. In the latter case use
+$\norm x\le |\Omega|^{1/2}r$ in Lemma~\ref{lem:local}. The control bound holds almost everywhere.
+For bounded initial states it holds at every time for the continuous
+representative obtained below.
+
+We can now fix the radius in Definition~\ref{def:comparison}.
+Put $r_M=\max_{b\in M}(\norm{\nabla b}+\sn b+\norm{u_b})$ and choose
+\begin{equation}\label{eq:capchoice}
+ R_*=1+r_M+P(r_M+\sqrt{2K_0}),\qquad
+ s_R=2+|\Omega|R^2 .
+\end{equation}
+Every optimizer from $M$ stays within the bounds of
+Definition~\ref{def:comparison} at every time. For $x\in\B_R$ and
+$T\ge s_R$, \eqref{eq:prefixenergy} gives a time in $[0,s_R-1]$
+with $\norm y\le\sqrt{2K_0}$. The suffix is optimal from that state.
+Consequently $y(t)\in\K_*$ and $\norm{u(t)}\le R_*$ on $[s_R,T]$.
+
+\subsection{Cost differences and the adjoint}
+
+When the same input is used from $x$ and $x'$, we call the second
+trajectory a replay. By contraction,
+\begin{equation}\label{eq:replay}
+ |J_T(x',u)-J_T(x,u)|
+ \le K(1+\sup_{[0,T]}\norm{y(t;x,u)}+\norm{x'-x})\norm{x'-x}.
+\end{equation}
+In particular the functions $e_T$ are equi-Lipschitz on bounded
+$H$-balls, by replaying an optimizer in each direction.
+
+For a bounded trajectory, let $p$ solve the backward equation in
+\eqref{eq:adj} with terminal value zero, without imposing the last
+identity there. It is bounded in sup norm by \eqref{eq:smoothing} and domination for
+nonnegative potentials.
+Consider increments $h,v$ of the initial state and control, with state
+increment $w$. Suppose both states have a common sup norm bound. Pairing
+the state difference with $p$ and integrating by parts gives
+\begin{align}
+ J_T(x+h,u+v)-J_T(x,u)
+ &=\ip{p(0)}h+\int_0^T\ip{u+B^*p}v\dt+\mathfrak r,\notag\\
+ |\mathfrak r|&\le K\left(\norm h^2+\int_0^T\norm v^2\dt\right).
+                                                       \label{eq:taylor}
+\end{align}
+Here $\mathfrak r$ is the time integral of
+$\tfrac12(\norm v^2+\beta\norm{Cw}^2)
+-\ip p{f(y+w)-f(y)-f'(y)w}$.
+Use \eqref{eq:order} and Young's inequality for the time convolution to
+bound $\int\norm w^2$. The pairing follows first away from the endpoints
+and then by continuity in $H$. Thus $K$ is independent of $T$. Bounded
+input variations in both signs give $u=-B^*p$ for every optimizer from
+bounded $x$.
+
+We will use two compactness consequences of the heat formulas. On
+translated windows where the states and inputs are bounded in sup norm,
+the states are precompact in $C_t C_0(\overline\Omega)$ if the left
+end has a positive margin. Here $C_0$ denotes functions vanishing on
+the boundary. Split the heat formula at a small lag $\sigma$. The
+recent part has sup norm $O(\sigma)$ and the earlier part lies in the
+image of a bounded set under $S_0(\sigma)$, relatively compact by
+smoothing. Strong continuity on the resulting compact closure and the
+heat formula give a common time modulus. The same argument applies
+backwards to $p$, including a terminal end with zero value. At an
+initial end with $x_j\to x$ in $H$ use instead \eqref{eq:order} and
+convergence of the controls to obtain convergence in $C_t H$.
+For linear forward and backward equations with bounded coefficients
+and uniform $H$ bounds on the solutions and sources, the same splitting
+gives compactness in $C_t H$ on interior windows. We shall also use the
+sup norm bound there from \eqref{eq:smoothing}.
+
+\subsection{Compact minimizations}
+
+We finish the analytic preliminaries by proving the assertions about
+Construction~\ref{const:costs}. No optimality equation is needed for the
+controls used in the comparisons.
+
+\begin{proposition}\label{prop:compact}
+The minima in \eqref{eq:exitcost} and \eqref{eq:entrycost} exist, are
+continuous in their indicated state arguments in $H$ on each initial
+ball, and have the uniform truncation error stated after
+Construction~\ref{const:costs}. The infimum of the right side of
+\eqref{eq:comparison} minus its left side, over the stated arguments,
+is attained.
+\end{proposition}
+
+\begin{proof}
+On the negative half-line, start at $b$ at times tending to $-\infty$.
+By \eqref{eq:order} the states at any fixed time are Cauchy in $H$,
+and the limit is the only bounded solution by contraction. If the
+input difference has envelope $A\ee^{-\sigma |t|}$, the state differs
+from $b$ by at most $K\ee^{\sigma t}$ there. On the positive half-line
+the corresponding estimate is $K_R\ee^{-\sigma' t}$ for
+$\sigma'=\min(\sigma,\lambda)/2$. Thus the tails of the excess integrals
+are absolutely and uniformly exponentially small. On the truncated
+negative interval, replacing the initial value by $b$ costs at most
+$K\ee^{-\sigma L}$ by \eqref{eq:replay}. Any truncated control extends by
+$v=0$ on the omitted tail.
+
+The closed convex set of increments satisfying either envelope is
+weakly compact in time $L^2$. On finite intervals the control cost is
+weakly lower semicontinuous, and the state cost is continuous by the
+weak-input convergence result in \S3.1. The truncation estimates pass lower
+semicontinuity to the full costs. On a fixed truncated interval a change
+of $x$ or $b$ changes the cost by a common modulus for all allowed $v$,
+by \eqref{eq:graph} and \eqref{eq:order}. The same holds on the whole
+half-line by truncation. Taking the minima proves continuity.
+
+For \eqref{eq:comparison} use $\K_*$ compact in $H$ and put all inputs
+on $[0,4k^2]$ with the stated norm bound. The integrand
+$\ell-m-(2/k)\delta^2$ at fixed $y$ is a supremum over $b\in M$ of
+quadratic functions of $u$ with common quadratic coefficient
+$1/2-2/k>0$. Its integral is convex and norm-continuous in the input,
+hence weakly lower semicontinuous. Strong convergence of the states
+allows their replacement by the limiting state in this integral.
+The error from moving the integration endpoint tends to zero by the
+uniform bounds. All other terms are continuous. For any $b\in M$
+choose $x=c=b$, $u\equiv u_b$ and $y\equiv b$. Then
+$\J(0,t)=\D(0,t)=0$ and the endpoint terms cancel.
+Thus $\mathcal C_k(g)$ holds exactly when this minimum is zero.
+\end{proof}

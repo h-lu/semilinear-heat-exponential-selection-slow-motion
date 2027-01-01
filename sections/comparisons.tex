@@ -1,0 +1,155 @@
+\section{Cost comparisons for the two observations}\label{sec:tests}
+
+We describe the tests before proving the estimates that enter them.
+There are three constants $R_*,A_*\ge1$ and $0<a_*\le1$ depending only on the
+equation and the running cost. For an initial ball $\B_R$ there is one
+additional constant $A_R\ge A_*$. The choices in
+\eqref{eq:capchoice}, \eqref{eq:envelopechoice} and
+\eqref{eq:entrychoice} use heat equation estimates, with explicit bounds in
+Appendix~\ref{app:bounds}. They are independent of the integer $k$ used below and of the outcome
+of the comparisons.
+
+\subsection{A comparison on intervals of length at most \texorpdfstring{$4k^2$}{4k squared}}
+
+For $b\in M$ let $y$ start at $b+h$ with $h\in L^\infty(\Omega)$
+and use the steady input $u_b$. Pairing the state difference
+with $p_b$ gives the initial term $\ip{p_b}{h}$ and the terminal term
+$-\ip{p_b}{y(t)-b}$, which tends to zero as $t\to\infty$
+by contraction (see the proof of Lemma~\ref{lem:replaybound}\textup{(3)}).
+For $g\in C(M)$ set
+\[
+                  P_b^g(y)=g(b)+\ip{p_b}{y-b}.
+\]
+The following comparison charges the two endpoints separately. The
+labels at those endpoints can be different.
+
+\begin{definition}\label{def:comparison}
+Put
+\[
+ \K_*=\{x\in H^1_0(\Omega)\cap L^\infty(\Omega):
+                  \norm{\nabla x}+\sn{x}\le R_*\}.
+\]
+For an integer $k\ge8$, let $\mathcal C_k(g)$ denote the inequality
+\begin{equation}\label{eq:comparison}
+ \frac{2}{k}\D(0,t)\le
+ \J(0,t)-P_b^g(x)+P_c^g(y(t))
+       +k\big(\norm{x-b}^2+\norm{y(t)-c}^2\big)
+\end{equation}
+for all $b,c\in M$, $x\in\K_*$, $0\le t\le4k^2$ and every
+$u\in L^\infty(0,t;U)$ with $\norm{u}_{L^\infty(0,t;U)}\le R_*$.
+The state in \eqref{eq:comparison} solves \eqref{eq:pde} from $x$.
+\end{definition}
+
+The two quadratic terms permit errors at a cut. For two adjacent arcs
+using the same label at the cut, the affine terms there cancel.
+If $y(s)\in\K_*$ throughout and $\norm{u(s)}_U\le R_*$ almost
+everywhere, averaging the quadratic charges extends the comparison
+to arbitrary lengths with $1/k$ in place of $2/k$
+(Lemma~\ref{lem:extend}).
+
+The exit cost will fix the additive constant on each component of $M$.
+We define it together with the entrance cost, using independent controls.
+
+\begin{construction}\label{const:costs}
+Fix $k\ge8$. For $b\in M$ write $u=u_b+v$.
+On $(-\infty,0]$ use the unique state bounded in $H$ in the past.
+Define
+\begin{equation}\label{eq:exitcost}
+ F_k(b)=\min\left\{\J(-\infty,0):
+         \norm{v(t)}_U\le A_* k^3\ee^{a_* t/k^2}\quad(t\le0)\right\}.
+\end{equation}
+On $[0,\infty)$ use the initial state $x\in\B_R$. Define
+\begin{equation}\label{eq:entrycost}
+ I_{k,R}(x,b)=\min\left\{\J(0,\infty):
+       \norm{v(t)}_U\le A_R k^3\ee^{-a_* t/k^2}\quad(t\ge0)\right\}.
+\end{equation}
+The bounds on inputs are understood almost everywhere.
+\end{construction}
+
+For fixed $k,R$ the admissible increments $v$ form weakly compact
+sets in the respective time $L^2$ spaces. The functions
+of the labels and initial data are continuous. Cutting either integral
+at distance $L$ from zero, and starting the truncated exit at $b$, changes
+the minimum by at most $K_{k,R}\ee^{-c_k L}$ with $c_k>0$.
+Proposition~\ref{prop:compact} proves these assertions and attainment
+of the minimum of the right side of \eqref{eq:comparison} minus its
+left side.
+In particular the infinite ends have a uniform error bound before any
+minimization. An unrestricted transition of unknown duration has no
+such bound built into its definition.
+
+\subsection{Matching on a component and at a point}
+
+The first test requires $F_k\ge g$ on $M$ with equality somewhere
+on each component. The second uses $g=F_k$ throughout $M$.
+
+\begin{theorem}\label{th:test}
+For the original heat control problem the following statements hold.
+\begin{enumerate}
+\item Condition $\cI$ holds if and only if for some integer $k\ge8$
+there is $g\in C(M)$ satisfying $\mathcal C_k(g)$ and
+\begin{equation}\label{eq:contact}
+                \min_{b\in M_i}\big(F_k(b)-g(b)\big)=0
+                 \quad\text{for every connected component }M_i\text{ of }M .
+\end{equation}
+\item Uniform exponential selection $\cE$ holds if and only if
+$\mathcal C_k(F_k)$ holds for some integer $k\ge8$.
+\end{enumerate}
+Whenever the test in \textup{(1)} holds, the assigned values are uniquely
+determined by the problem, independently of the successful $k$. They satisfy
+\begin{equation}\label{eq:gtrue}
+                       g(b)=\inf_{T>0} e_T(b)\qquad (b\in M).
+\end{equation}
+\end{theorem}
+
+For use of the first test there is a direct construction of the only
+candidate $g$ at each $k$. We prove in Proposition~\ref{prop:geometry}
+that $\mathcal C_k(g)$ requires the manifold conclusion of
+Theorem~\ref{th:movement} and exactness on each component of the one-form
+$v\mapsto\ip{p_b}v$ on $T_bM_i$. If either requirement fails, the test
+fails. Otherwise take a primitive $\varphi_i$ on each component. The
+only candidate is
+\begin{equation}\label{eq:primitive}
+        g(b)=\varphi_i(b)+\min_{c\in M_i}(F_k(c)-\varphi_i(c)),
+                  \qquad b\in M_i .
+\end{equation}
+Indeed $\mathcal C_k(g)$ requires $g-\varphi_i$ to be constant there.
+The numerical value in \eqref{eq:gtrue} is therefore a conclusion.
+Evaluation of an infinite-horizon value function on the state space
+is unnecessary. The tests retain an existential quantifier over $k$
+and exact comparisons of real costs. They do not give a finite decision
+algorithm for arbitrary $C^3$ data.
+
+We now fix a successful $k,g$ in Theorem~\ref{th:test}\textup{(1)} and
+$x\in\B_R$. Put
+\begin{align}
+ A_x&=\min_{b\in M}\big(I_{k,R}(x,b)+g(b)\big),\notag\\
+ E_x&=\{b\in M:I_{k,R}(x,b)+g(b)=A_x\},\qquad
+ Z=\{c\in M:F_k(c)=g(c)\}.                         \label{eq:labels}
+\end{align}
+The notation suppresses $k$ and $R$. By \eqref{eq:contact}, $Z$
+is the minimizing set of $F_k-g$. We compare it with $E_x$, the
+minimizing set of $I_{k,R}(x,\cdot)+g$.
+
+\begin{theorem}\label{th:match}
+Let $k,g$ satisfy the test in Theorem~\ref{th:test}\textup{(1)} and
+let $x\in\B_R$. The number $A_x$ in \eqref{eq:labels} is the limit of
+$e_T(x)$ and the constant in Theorem~\ref{th:movement}.
+\begin{enumerate}
+\item If $E_x\cap Z\ne\varnothing$, all optimizers from $x$ satisfy
+\eqref{eq:exp}. Every limit of nearest labels in $M$ to $y(T/2)$
+as $T\to\infty$ belongs to $E_x\cap Z$.
+\item If $E_x\cap Z=\varnothing$, the second alternative of
+Theorem~\ref{th:movement} holds. Every limiting path there starts in
+$E_x$ and ends in $Z$.
+\end{enumerate}
+For $b\in M$ and $R\ge\sn b$ we have $E_b=\{b\}$. When $b\in Z$ every optimizer from
+$b$ satisfies \eqref{eq:exp} with this same $b$, with just the
+terminal exponential on the right. Uniform exponential selection on
+all initial balls holds exactly when $Z=M$.
+\end{theorem}
+
+In part \textup{(1)} each point of $E_x\cap Z$ yields a competitor
+with an exponentially small cost error. A single such competitor
+suffices to estimate every optimizer, including all ties. The theorem
+leaves open whether every common label occurs as a limit.

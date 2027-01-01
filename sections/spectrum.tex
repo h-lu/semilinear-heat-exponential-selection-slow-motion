@@ -1,0 +1,368 @@
+\section{A polynomial observation excludes arbitrarily slow modes}\label{sec:spectral}
+
+We continue to assume $\cI$. Two issues arise at this stage. The
+quadratic form of a steady optimum may vanish at some frequencies, and
+stable eigenvalues at different optima might converge to the imaginary
+axis. We combine nonnegativity with the resolvent of $\HH_b$ to
+control an input near the beginning of its support even when the
+quadratic form has no positive lower bound on the whole line.
+
+\subsection{A causal estimate with a polynomial loss}
+
+Fix $b\in M$, abbreviate $A=A_b$, $G=G_b$, and define on the time line
+\begin{equation}\label{eq:second}
+ \T_b v(t)=\int_{-\infty}^t\ee^{-(t-s)A}Bv(s)\ds,\qquad
+ \mathcal L_b=I+\T_b^*G\T_b .
+\end{equation}
+The input space is $L^2(\R;U)$ and the state space is $L^2(\R;H)$.
+The Fourier symbol of $\mathcal L_b$ is
+\begin{equation}\label{eq:symbol}
+     Q_b(\nu)=I+K_b(\nu)^*G_bK_b(\nu),\qquad
+             K_b(\nu)=(A_b+\ii\nu)^{-1}B .
+\end{equation}
+We take $\partial_t$ to have symbol $\ii\nu$.
+
+We record the spectral facts used here. The operators $\HH_b$ are
+bounded perturbations of $\operatorname{diag}(-\Lambda,\Lambda)$ by a
+norm-continuous, uniformly bounded family, by \eqref{eq:graph}.
+For $|\Im s|$ large their resolvents have norm at most $K/|\Im s|$ by
+the Neumann series and are compact. The spectrum consists of isolated
+eigenvalues of finite algebraic multiplicity by Riesz--Schauder
+theory applied to a resolvent. At a fixed $b$, surround all
+imaginary eigenvalues by small disjoint circles enclosing no other
+spectrum. On a neighborhood in $M$ the circle integrals of the
+resolvent give continuous projections of the same finite ranks. Indeed
+the resolvents converge in norm on the contours by the resolvent
+identity, and projections less than one apart in norm have isomorphic
+ranges. Away from the circles, on the remaining bounded part of the
+imaginary axis the resolvent stays uniformly bounded as well. The
+same argument applies when the circles are absent.
+
+\begin{lemma}\label{lem:filter}
+The integer $N$ in \eqref{eq:power} is finite, independently of $\cI$.
+Under $\cI$, $Q_b(\nu)\ge0$ for every $b,\nu$. Uniformly for $b\in M$,
+$L\ge1$, and $v\in L^2(\R;U)$ supported in $[0,\infty)$,
+\begin{equation}\label{eq:filter}
+    \norm{v}_{L^2(0,L;U)}
+       \le K(1+L)^N\ip{\mathcal L_b v}v^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The local contour construction and compactness of $M$ give finiteness
+of $N$. We prove \eqref{eq:filter} in three steps.
+
+\noindent\textbf{Step 1. Nonnegativity on the line.}
+Perturb the constant ray at $b$ by a bounded input $\varepsilon v$ of
+compact positive-time support. The total change of the cost relative
+to the constant ray is nonnegative by calibration and contraction,
+as in \S5.2. In the pairing with $p_b$, the terminal term
+$-\ip{p_b}{w_\varepsilon(t)}$ vanishes as $t\to\infty$. The state increment
+$w_\varepsilon$ has time $L^2(H)$ norm and spatial and temporal sup norm
+$O(|\varepsilon|)$ by \eqref{eq:order}. Its equation gives
+$w_\varepsilon/\varepsilon\to\T_b v$ in time $L^2(H)$, since the
+nonlinear remainder has norm at most
+$K\sup_t\sn{w_\varepsilon(t)}\norm{w_\varepsilon}_{L^2(H)}$.
+Dividing the signed remainder $\mathfrak r$ of \eqref{eq:taylor} by
+$\varepsilon^2/2$ therefore gives $\ip{\mathcal L_b v}v\ge0$.
+Translation, density and complexification give this inequality on
+the line. Plancherel's theorem and continuity of \eqref{eq:symbol}
+give $Q_b(\nu)\ge0$ pointwise.
+
+\noindent\textbf{Step 2. A uniform product bound.}
+For $s=\ii\nu$, solve
+\[
+           (s+A)w+Dq_0=Bh,\qquad (A-s)q_0=Gw .
+\]
+Writing $v=h-B^*q_0$ gives $w=K_b(\nu)v$ and $Q_b(\nu)v=h$.
+The kernels of $s-\HH_b$ and $Q_b(\nu)$ correspond under these
+equations with $h=0$. In particular, a pair with $v=0$ must vanish.
+Since $Q_b(\nu)$ is identity plus compact, it is invertible off the
+imaginary eigenvalues and
+\begin{equation}\label{eq:resQ}
+ \norm{Q_b(\nu)^{-1}}\le 1+\norm{(\ii\nu-\HH_b)^{-1}} .
+\end{equation}
+
+In any one of the neighborhoods constructed above let
+$\zeta_1,\ldots,\zeta_d$ be the eigenvalues inside the circles for
+the varying $b$, counted with algebraic multiplicity. Here $d\le N$.
+The restriction to the sum of their spectral subspaces has uniformly
+bounded norm by the contour formula with integrand $s(s-\HH_b)^{-1}$.
+A resolvent estimate on this subspace follows from the adjugate formula in an
+orthonormal basis of this finite-dimensional range. The complementary
+resolvent is uniformly bounded inside the circles by analyticity and
+the boundary bound. Hence on the bounded frequency interval, off
+the spectrum,
+\[
+ \norm{(\ii\nu-\HH_b)^{-1}}
+        \le K\left(1+\prod_{j=1}^d|\ii\nu-\zeta_j|^{-1}\right).
+\]
+The projections need not be orthogonal, but their norms are uniformly
+bounded. With $\xi_j=\Im\zeta_j$, \eqref{eq:resQ} and positivity now give
+\begin{equation}\label{eq:product}
+ Q_b(\nu)\ \ge\ c\prod_{j=1}^d
+                \frac{(\nu-\xi_j)^2}{1+(\nu-\xi_j)^2}\, I .
+\end{equation}
+Indeed each factor is bounded by both $1$ and $|\ii\nu-\zeta_j|$.
+Use continuity at the excluded frequencies and $Q_b(\nu)\to I$
+uniformly at large $|\nu|$. A finite cover gives a common $c>0$.
+Only the product is used, so neither a continuous ordering nor a gap
+between the $\xi_j$ is needed.
+
+\noindent\textbf{Step 3. Causal inversion.}
+The scalar multiplier $\ii(\nu-\xi)/(1+\ii(\nu-\xi))$ acts in time by
+\[
+ (\mathcal F_\xi v)(t)=v(t)-\int_{-\infty}^t
+                         \ee^{(-1+\ii\xi)(t-r)}v(r)\dr .
+\]
+It preserves support in $[0,\infty)$. On $[0,L]$ its inverse on such
+inputs sends $h$ to $h(t)+\int_0^t\ee^{\ii\xi(t-r)}h(r)\dr$,
+as follows by substitution. This inverse has norm at most $1+L$.
+By \eqref{eq:product} the full-line norm of
+$\mathcal F_{\xi_d}\cdots\mathcal F_{\xi_1}v$ is at most
+$c^{-1/2}\ip{\mathcal L_b v}v^{1/2}$. Applying the inverses on
+$[0,L]$ proves \eqref{eq:filter}.
+\end{proof}
+
+\subsection{Truncating a bounded solution}
+
+The controls of linearized solutions may be bounded without being
+square integrable on the half-line. Under nonnegativity of the
+full-line quadratic form, \cite[Lemma~6.1]{Lu} gives uniqueness of a
+bounded linearized pair for a prescribed initial state, even with a
+time-dependent state weight. For the steady coefficients here we need
+a quantitative estimate for a nonzero residual. We use
+\eqref{eq:filter} with a cutoff and the symmetry of the kernel
+of $\mathcal L_b-I$. This kernel is
+\[
+ K(t,s)=\int_{\max(t,s)}^\infty
+       B^*\ee^{-(r-t)A}G\ee^{-(r-s)A}B\dr .
+\]
+It satisfies $K(t,s)^*=K(s,t)$ and
+$\norm{K(t,s)}\le K_1\ee^{-\lambda|t-s|}$. Hence the integral
+formula extends $\mathcal L_b$ to bounded inputs.
+
+\begin{lemma}\label{lem:cutoff}
+Let $v$ vanish on $(-\infty,0)$, with $\norm{v(t)}\le a$ for $t\ge0$.
+If $\norm{\mathcal L_b v(t)}\le e$ for $t>0$, then for $1\le L\le R$
+\begin{equation}\label{eq:cutoff}
+          \norm v_{L^2(0,L;U)}\le K(1+L)^N
+                         (a^2/R+Rae)^{1/2}.
+\end{equation}
+In particular the only bounded half-line solution of
+$(w,q_0)'=\HH_b(w,q_0)$ with $w(0)=0$ is zero.
+\end{lemma}
+
+\begin{proof}
+Let $\chi_R(t)=\chi(t/R)$ for a smooth cutoff
+equal to one up to $1$, zero from $2$ on, and between zero and one.
+By symmetry,
+\begin{align*}
+ \ip{\mathcal L_b(\chi_Rv)}{\chi_Rv}
+ &=\Re\ip{\mathcal L_b v}{\chi_R^2v}\\
+ &\quad-\tfrac12\iint_{\R^2}(\chi_R(t)-\chi_R(s))^2
+         \Re\ip{v(t)}{K(t,s)v(s)}\ds\dt
+ \ \le\ K_2(Rae+a^2/R).
+\end{align*}
+The last estimate uses
+$\int_\R|\chi_R(t+h)-\chi_R(t)|^2\dt\le h^2\norm{\chi'}_2^2/R$.
+Apply \eqref{eq:filter}.
+
+For the homogeneous system take $v=-B^*q_0$ on $[0,\infty)$.
+Then $w=\T_b v$ there, and the bounded backward solution is
+$q_0(t)=\int_t^\infty\ee^{-(s-t)A}G w(s)\ds$.
+Thus $\mathcal L_bv=0$ on the positive half-line.
+Let $R\to\infty$ at fixed $L$ in \eqref{eq:cutoff}.
+The two heat formulas give $w=q_0=0$.
+\end{proof}
+
+\subsection{Comparison with a slowly varying eigenmode}
+
+Suppose that a family of rays has common bounds as in
+Lemma~\ref{lem:continuation}. If their initial states approach $b\in M$
+in $H$, allowing $b$ to vary, then
+\begin{equation}\label{eq:close}
+       \sup_{t\ge0}\norm{y(t)-b}\longrightarrow0
+                        \quad\text{as }\norm{y(0)-b}\to0 .
+\end{equation}
+Indeed a sequence of exceptions would have a subsequence with converging
+$b$ and locally converging rays. The limit is calibrated by
+\eqref{eq:W} and continuity of the cost on fixed windows. It is the
+constant ray by Lemma~\ref{lem:continuation}. The uniform tail bound
+\eqref{eq:raypower} gives convergence of the limiting labels to that
+same steady state and proves \eqref{eq:close}.
+
+We now use perturbations of the \emph{initial state} to probe the
+spectrum. For each perturbed state it is enough to use the ray obtained
+in Lemma~\ref{lem:exist}.
+
+\begin{proposition}\label{prop:gap}
+There is $\gamma>0$ such that for all $b\in M$,
+\begin{equation}\label{eq:spectralgap}
+        \sigma(\HH_b)\cap\{s:|\Re s|<\gamma\}\ \subset\ \{0\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider a unit eigenvector $Z=(z_1,z_2)$ of $\HH_b$ with eigenvalue
+$\zeta$ in $-1\le\Re\zeta\le0$. The imaginary parts are bounded by
+the Neumann series estimate in \S6.1. Both components have uniformly
+bounded $H^2$ norms by their equations. Moreover
+\begin{equation}\label{eq:statepart}
+                  \norm{z_1}\ge c>0 .
+\end{equation}
+Indeed $(A_b-\zeta)z_2=G_b z_1$, so
+$\norm{z_2}\le\lambda^{-1}\norm{G_b}\norm{z_1}$.
+
+Let $(w_0(t),q_0(t))$ be the real or the imaginary part of
+$\ee^{\zeta t} Z$. For $\varepsilon>0$ choose a ray from
+$b+\varepsilon w_0(0)$. These initial states lie in a common bounded
+sup norm ball for $0<\varepsilon\le1$. Put
+\[
+ a=\varepsilon+\sup_{t\ge0}\norm{y(t)-b}.
+\]
+By \eqref{eq:close}, $a\to0$ uniformly over these choices.
+The adjoint difference satisfies a backward heat equation with
+potential $f'(y)$ and source
+$\beta C^*C(y-b)-(f'(y)-f'(b))p_b$, bounded in $H$ by $K a$.
+Thus $\sn{p-p_b}\le K a$ by \eqref{eq:smoothing}, and the control
+identity gives the same bound for the input difference. Applying
+\eqref{eq:order} with the initial sup norm bound then gives
+$\sn{y-b}\le K a$.
+
+Subtract the steady pair and the linear solution multiplied by
+$\varepsilon$. Write
+\[
+ W_1=y-b-\varepsilon w_0,\quad W_2=p-p_b-\varepsilon q_0,\quad
+ v=-B^*W_2 .
+\]
+With $v$ extended by zero to negative time the equations on $t>0$ are
+\begin{equation}\label{eq:remainder}
+ \begin{aligned}
+ W_1'+A_bW_1&=Bv+r_1,\qquad W_1(0)=0,\\
+ -W_2'+A_bW_2&=G_bW_1+r_2,\qquad
+          \sup_{t\ge0}(\norm{r_1(t)}+\norm{r_2(t)})\le K a^2 .
+ \end{aligned}
+\end{equation}
+Here $r_1$ is the negative Taylor remainder of $f$ at $b$.
+The reaction terms of $r_2$ are the negative Taylor remainder of
+$f'$ times $p_b$ and $-(f'(y)-f'(b))(p-p_b)$. This uses just $C^3$
+regularity on the common bounded range. From \eqref{eq:remainder},
+$\sup\norm{W_1-\T_bv}\le K a^2$. The backward formula gives
+$\norm{\mathcal L_bv(t)}\le K a^2$ on $t>0$. Hence
+Lemma~\ref{lem:cutoff} with $R=a^{-1/2}$ and $\norm v\le K a$ gives
+\begin{equation}\label{eq:track}
+ \sup_{0\le t\le L}\norm{y(t)-b-\varepsilon w_0(t)}
+       \le K\big((1+L)^N a^{5/4}+a^2\big),\qquad 1\le L\le a^{-1/2}.
+\end{equation}
+In using the forward formula here the map from the input on $[0,L]$
+in $L^2$ to the state in time sup norm has bound $(2\lambda)^{-1/2}$.
+
+Choose $r$ with $1/P<r<1/(4N)$, possible by \eqref{eq:raypower}.
+Take $L=a^{-r}$. The right side of \eqref{eq:track} is $o(a)$.
+For $t\ge L$ the difference between $y(t)$ and $y(L)$ is at most
+$2K(1+L)^{-P}=o(a)$ by \eqref{eq:raypower}. Thus
+$a\le 2\varepsilon+o(a)$ uniformly. We can now use
+$L=\varepsilon^{-r}$ in \eqref{eq:track} for all sufficiently small
+$\varepsilon$. The right side is $o(\varepsilon)$ and the oscillation
+of $y$ on $[L/2,L]$ is also $o(\varepsilon)$. Applying the argument to
+both real and imaginary parts, possibly with different rays, yields
+\begin{equation}\label{eq:noslow}
+ \sup_{L/2\le s,t\le L}|\ee^{\zeta t}-\ee^{\zeta s}|\,\norm{z_1}
+                       \longrightarrow0 \quad(L\to\infty)
+\end{equation}
+uniformly over the eigenpairs under consideration.
+
+A fixed nonzero imaginary eigenvalue contradicts
+\eqref{eq:statepart}--\eqref{eq:noslow}. For a sequence with
+$\Re\zeta\to0^-$ take $L=1/|\Re\zeta|$ and compare the
+moduli at $L/2$ and $L$. Finally, with
+$\mathbb J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$,
+$\HH_b^*\mathbb J=-\mathbb J\HH_b$ on the common domain.
+The spectrum is invariant under $\zeta\mapsto-\overline\zeta$,
+which gives \eqref{eq:spectralgap} on the other side as well.
+\end{proof}
+
+\subsection{Exponential convergence of rays}
+
+The zero eigenvalue may have generalized eigenvectors. The power
+already obtained on rays permits integration backwards on that
+finite-dimensional subspace. On the remaining subspace we use an
+exponentially decaying two-sided kernel. We give the details because
+the full operator $\HH_b$ need not generate a forward semigroup.
+
+\begin{lemma}\label{lem:exp-rays}
+Under $\cI$ any family of rays with common bounds has
+\begin{equation}\label{eq:exp-ray}
+     \sn{y(t)-b}+\sn{u(t)-u_b}+\sn{p(t)-p_b}
+                         \le K\ee^{-\mu t}
+\end{equation}
+with its respective limit labels $b$ and common $K,\mu>0$.
+\end{lemma}
+
+\begin{proof}
+Write $Z=(y-b,p-p_b)$ about the limit label. By
+\eqref{eq:raypower} it satisfies
+\[
+           Z'=\HH_b Z+E(t)Z,\qquad
+            \norm{E(t)}+\norm{Z(t)}\le K(1+t)^{-P}.
+\]
+Here $E$ consists of bounded multiplication operators obtained by
+taking differences of the derivatives on the segment from the steady
+pair to the current pair. Let $\Pi$ be the Riesz projection at zero,
+or zero in its absence. By \eqref{eq:spectralgap} it can be computed
+on a fixed circle, with uniform bounds on $\Pi$ and $\HH_b\Pi$.
+On its range $\HH_b$ is nilpotent of order at most $N$. In particular
+$\norm{\exp(t\HH_b)\Pi}\le K(1+|t|)^{N-1}$, where the exponential
+refers only to this range.
+
+Write $\mathcal A=\operatorname{diag}(-\Lambda,\Lambda)$.
+In a closed strip $|\Re s|\le 2\eta<\min(\gamma,\lambda)$ the operator
+\[
+ R(s)=(s-\HH_b)^{-1}(I-\Pi)
+\]
+is analytic with the removable singularity filled in. Uniformly in $b$,
+\[
+ R(s)-(s-\mathcal A)^{-1}(I-\Pi)
+            =(s-\mathcal A)^{-1}(\HH_b-\mathcal A) R(s)
+                          =O((1+|\Im s|)^{-2}).
+\]
+For bounded $s$ this follows from compactness and the contour bound
+at zero. For large imaginary part use the Neumann series.
+Fourier inversion of this difference on the imaginary axis and
+translation to $\Re s=-\eta$ for $t>0$, $\Re s=\eta$ for $t<0$,
+give a kernel bounded by $K\ee^{-\eta|t|}$. The diagonal term is the
+forward heat kernel on the first component and the negative backward
+heat kernel on the second, followed on the input side by $I-\Pi$.
+Thus the inverse Fourier kernel $K_b^\perp(t)$ of $R(\ii\nu)$ satisfies
+the same bound. Only the difference is inverted in operator norm.
+
+Choose $S>1$ and a smooth cutoff $\chi$ that is zero up to $S$ and
+one after $S+1$, with derivative bounded independently of $S$.
+For $U_0=\chi Z$, extended by zero to the line, put $H_0=\chi' Z$
+and extend $E$ by zero before $S$. On $t\ge S$,
+\begin{align}
+ (I-\Pi)U_0(t)&=[K_b^\perp*(H_0+EU_0)](t),\notag\\
+ \Pi U_0(t)&=-\int_t^\infty \exp((t-s)\HH_b)\Pi
+                        (H_0+EU_0)(s)\ds .                   \label{eq:tails}
+\end{align}
+The first identity follows by Fourier transformation on the complement.
+One can first cut off at late times, then pass in $L^2$ since the
+derivative of the added cutoff times $U_0$ tends to zero there.
+The second identity follows by integration on the finite-dimensional
+range, since $(1+t)^{N-1}\norm{Z(t)}\to0$.
+
+In both norms $\sup_{t\ge S}\ee^{a(t-S)}\norm{U_0(t)}$, $a=0,\eta/2$,
+the operator acting on $U_0$ on the right of \eqref{eq:tails} has norm at
+most
+\[
+           K(1+S)^{-P}+K\int_0^\infty
+                         (1+r)^{N-1}(1+S+r)^{-P}\dr .
+\]
+This tends to zero. Take $S$ so the norm is below $1/2$. The part due
+to $H_0$ is uniformly bounded in both norms. The solution in the
+exponentially weighted space equals the given bounded solution by
+uniqueness in the unweighted space. This gives exponential decay in
+$\X$. Use the heat formulas over adjacent units as in
+Proposition~\ref{prop:recover} for \eqref{eq:exp-ray}.
+\end{proof}

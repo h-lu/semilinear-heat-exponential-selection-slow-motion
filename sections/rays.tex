@@ -1,0 +1,182 @@
+\section{What initial observations imply for minimizing paths}\label{sec:rays}
+
+Assume $\cI$ throughout this section. To obtain uniform estimates on
+continuations, we use $W(x)=\limsup_{T\to\infty}e_T(x)$ on $H$.
+The argument requires no convergence of $e_T(x)$ at this stage.
+
+\subsection{The mean and a nonnegative defect}
+
+First there is a number $\rho$ such that
+\begin{equation}\label{eq:mean}
+              V_T(x)=\rho T+O(1)
+\end{equation}
+uniformly on bounded $H$-balls. Indeed let $a(T)=V_T(0)$. At a cut at
+time $T$, the state of an optimizer of length $T+S$ is bounded by
+\eqref{eq:local}. Its suffix has cost $V_S(y(T))$, differing from
+$a(S)$ by a bounded amount by \eqref{eq:replay}. In the opposite
+direction concatenate an optimizer of length $T$ and an optimal suffix.
+This proves $|a(T+S)-a(T)-a(S)|\le K$. For any $s>0$, splitting long
+times into copies of $s$ and a remainder places the lower and upper
+limits of $a(T)/T$ in $[(a(s)-K)/s,(a(s)+K)/s]$. The remainder is
+bounded since the zero input is available. Letting $s\to\infty$
+gives a common limit $\rho$ and the same intervals give
+$|a(s)-\rho s|\le K$. Use \eqref{eq:replay} for $x\ne0$.
+
+To identify $\rho$ it suffices to have one sequence of optimizers
+with $T_j\to\infty$ satisfying \eqref{eq:initialobs}. We allow initial
+states $x_j\in\B_R$ converging to $x$ in $H$. By the heat estimates
+in \S3.4, on a common subsequence the triples converge
+in $C([0,L];H\times U\times H)$ for every finite $L$. Indeed the
+backward heat equation gives compactness of $p_j$ up to time zero,
+so $u_j=-B^*p_j$ converges there as well. For the states we use
+\eqref{eq:order}. The limit is a bounded half-line solution of the
+state, adjoint and control equations. The costs and the integrals of
+the distance converge on every fixed interval.
+
+By \eqref{eq:initialobs} and Proposition~\ref{prop:recover} this
+solution tends to a steady optimal triple. Apply \eqref{eq:mean} to
+the optimizer and its optimal suffix at a fixed cut $t$. The bound
+\eqref{eq:local} on the cut state is independent of $t$ and $j$.
+Passing to the limit gives
+\[
+        \left|\int_0^t \ell(y(s),u(s))\ds-\rho t\right|\le K_R
+                        \qquad (t>0).
+\]
+Dividing by $t$ and letting $t\to\infty$ now gives $\rho=m$.
+
+We can therefore put
+\begin{equation}\label{eq:W}
+ W(x)=\limsup_{T\to\infty} e_T(x),\qquad
+          \RR(s,t)=\J(s,t)+W(y(t))-W(y(s)).
+\end{equation}
+The function $W$ is bounded and Lipschitz on bounded $H$-balls by
+\eqref{eq:mean} and \eqref{eq:replay}. Appending an optimal suffix of
+length $r>0$ to an arc on $[s,t]$ gives
+\[
+ e_{t-s+r}(y(s))\le\J(s,t)+e_r(y(t)).
+\]
+Taking the upper limit as $r\to\infty$ gives $\RR(s,t)\ge0$.
+The defect $\RR$ is additive. At $b\in M$ one can wait at
+$b$ before using any admissible input. Consequently
+\begin{equation}\label{eq:waiting}
+              e_T(b)\downarrow W(b)=\inf_{s>0}e_s(b)\le0 .
+\end{equation}
+
+\begin{definition}\label{def:ray}
+An arc is \emph{calibrated} if $\RR$ vanishes on every compact
+subinterval. A \emph{ray} is a calibrated arc on $[0,\infty)$ with
+bounded state in spatial sup norm and bounded input in
+$L^\infty(0,\infty;U)$.
+\end{definition}
+
+Calibrated arcs can be concatenated at a common state.
+The excess cost of any part is the
+difference of $W$ at its endpoints. Equivalently, the arc minimizes
+$\J(s,t)+W(y(t))$ from $y(s)$ with minimum $W(y(s))$.
+
+\begin{lemma}\label{lem:exist}
+From every $x\in\B_R$ there exists a ray with a label $b\in M$ such that
+\begin{equation}\label{eq:raypower}
+ \sn{y(t)-b}+\sn{p(t)-p_b}+\sn{u(t)-u_b}
+           \le K_R(1+t)^{-P},\qquad P=q-1=4N+1 .
+\end{equation}
+Here $p$ is the bounded backward solution on the ray.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in\B_R$. Choose $x_j$ in the dense subset for $\cI$ with
+$\norm{x_j-x}<1/j$. From the sequence for $x_j$ choose one optimizer
+with $T_j\ge2j+2$ such that
+\[
+ \int_l^{l+1}d(y_j(t))\dt\le K_R(1+l)^{-q}+1/j
+                         \qquad (l=0,\ldots,j).
+\]
+This is possible by \eqref{eq:initialobs} for finitely many windows
+at a time. The chosen sequence satisfies \eqref{eq:initialobs} for
+every fixed $l$. Take a half-line limit as in the proof of $\rho=m$.
+Proposition~\ref{prop:recover} gives \eqref{eq:raypower} for this
+limit, with constants uniform on $\B_R$.
+
+To prove calibration on $[0,s]$, fix $L>s$ and take $T_j>L$.
+Choose $b_j\in M$ nearest to $y_j(L)$. We have
+$W(b_j)\le e_{T_j-L}(b_j)$ by \eqref{eq:waiting}. By
+\eqref{eq:local} and \eqref{eq:replay} both functions have a common
+Lipschitz bound on a ball containing $b_j$ and $y_j(L)$, independent
+of $j$ and $L$. Write $\RR_j$ for the defect along the optimizer.
+By nonnegativity on $[s,L]$, additivity and optimality of the suffix,
+\begin{equation}\label{eq:latercut}
+\begin{aligned}
+ 0\le\RR_j(0,s)&\le\RR_j(0,L)\\
+ &=e_{T_j}(x_j)-W(x_j)+W(y_j(L))-e_{T_j-L}(y_j(L))\\
+ &\le e_{T_j}(x_j)-W(x_j)+K_R d(y_j(L)).
+\end{aligned}
+\end{equation}
+Since $x_j\to x$ in $H$, \eqref{eq:replay} and \eqref{eq:W} give
+$\limsup_j(e_{T_j}(x_j)-W(x_j))\le0$. At fixed $s,L$ the costs
+and states converge on $[0,L]$, so $\RR_j(0,s)\to\RR(0,s)$.
+Taking the lower limit in \eqref{eq:latercut} gives
+\[
+ 0\le\RR(0,s)\le
+ \liminf_{j\to\infty}\big(e_{T_j}(x_j)-W(x_j)\big)+K_R d(y(L))
+ \le K_R d(y(L)).
+\]
+Now $d(y(L))\to0$ by \eqref{eq:raypower}. Hence $\RR(0,s)=0$
+and $e_{T_j}(x_j)\to W(x)$ along this subsequence. The subsequence
+works for all $s\ge0$, so additivity gives calibration on every
+compact subinterval.
+\end{proof}
+
+\subsection{Continuation from a past of positive length}
+
+A ray has a unique bounded adjoint, obtained by integrating backwards
+with zero terminal data at times tending to infinity. The difference
+of two terminal prescriptions decays backwards at rate $\lambda$ in
+$H$, and \eqref{eq:smoothing} bounds the contribution of the forcing.
+On every such ray $u=-B^*p$. To see this, perturb the control by
+$\varepsilon v$ with $v$ bounded and of bounded time support. The
+state difference decays exponentially beyond the support. By
+calibration the cost change up to $t$ is at least the difference
+of the original and perturbed terminal values of $W$, tending to zero.
+In the pairing in \eqref{eq:taylor} the additional boundary term
+$-\ip{p(t)}{w(t)}$ also vanishes. Passing to infinity and using both
+signs of $\varepsilon$ gives the control identity. In particular ray
+inputs have bounded representatives in spatial sup norm.
+
+We need the following uniqueness property, also used for finite sets of
+steady optima in \cite[\S4, Lemma~4.3]{Lu}. The proof of the two
+continuation facts for the balls is included in Appendix~\ref{app:unique}.
+
+\begin{lemma}\label{lem:continuation}
+Suppose $W$ is finite and Lipschitz on bounded $H$-balls, with
+nonnegative defect. If a bounded calibrated arc of positive length
+ends at $x$, there is at most one ray from $x$. Boundedness has the
+meaning in Definition~\ref{def:ray}. In particular the only ray from
+$b\in M$ is the constant one.
+
+If in addition the conclusion of Lemma~\ref{lem:exist} holds, then
+for every family of rays with common bounds, \eqref{eq:raypower}
+holds for all its members with common constants.
+\end{lemma}
+
+\begin{proof}
+Append either ray to the arc. Both concatenations are rays after a
+time translation. Their adjoint difference on the common arc solves
+a homogeneous backward heat equation with bounded potential. It
+vanishes on $\omega$ by the control identity. Lemma~\ref{lem:unique}
+gives equality of the adjoints there on the whole domain, then equality
+of both pairs throughout their common future. The steady trajectory at
+$b$ is calibrated and supplies a past of any length.
+
+For the last assertion, use the first unit of a ray in the family
+as a past and apply
+Lemma~\ref{lem:exist} to its state at time one. The rest of the ray is
+the continuation supplied by that lemma. The bounded adjoints agree
+by uniqueness on the future. Common bounds on the first unit complete
+\eqref{eq:raypower}.
+\end{proof}
+
+Condition $\cI$ requires one observed sequence only for each start
+in a dense subset of each $\B_R$. Lemma~\ref{lem:exist} gives a ray
+from every $x\in\B_R$. Lemma~\ref{lem:continuation} extends
+\eqref{eq:raypower} to every family of rays with common bounds,
+including rays obtained by continuing bounded calibrated segments.

@@ -1,0 +1,261 @@
+\begin{abstract}
+We study global minimizers for a semilinear heat equation with interior
+control, exterior tracking and a free terminal state. We prove that uniform
+exponential attraction to one steady optimum per minimizer is equivalent to
+sufficiently fast two-sided power decay of the state's $L^2$ distance to
+steady optima integrated over integer unit windows. Uniform bounds suffice
+on an $L^2$-dense subset of each $L^\infty$ ball, along one sequence of
+minimizers per datum as $T\to\infty$. Assume only this decay in the window
+index for fixed-window limsups. For each bounded start $x$, the minimum
+cost $V_T(x)$ and optimal steady rate $m$ satisfy $V_T(x)-mT\to A_x$.
+Exponential selection holds if the adjusted entrance and exit costs share a
+minimizing steady state. For disjoint minimizing sets,
+$V_T(x)-mT-A_x=\Theta_x(1/T)$. Every sequence of minimizers from $x$ with
+$T\to\infty$ then admits a subsequence whose rescaled states converge
+locally uniformly on $(0,1)$ to a nonconstant path in one component of
+steady optima.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose a semilinear heat control problem has several globally optimal
+steady states. If a turnpike estimate holds, which steady state attracts
+the finite-horizon minimizer? Pighin \cite[\S5.2]{PighinJ} asks this
+question for the tracking problem below. The initial state is given and the terminal state is free.
+Geshkovski and Zuazua \cite[\S15.2]{GZ} ask how an estimate of the
+distance to the set of optima can identify the attracting point.
+If the set contains a curve, even a trajectory lying very close to the
+set might travel a long way along it. We give conditions that distinguish
+these two behaviors. We also show how observations of one minimizer
+per horizon along a sequence for each of a dense set of initial states
+can imply estimates for \emph{every} minimizer from every bounded
+initial state, including all ties.
+
+\subsection{The problem and the observations}
+
+Let $\Omega$ and $\omega$ be concentric open balls of radii $r_2>r_1>0$
+in $\R^n$, $1\le n\le3$, with $\omega\subset\Omega$. We write
+$\OO=\Omega\setminus\overline\omega$, $H=L^2(\Omega)$ and $U=L^2(\omega)$.
+Let $B:U\to H$ be extension by zero, $C:H\to L^2(\OO)$ restriction, and
+$\Lambda=-\Delta$ the positive Dirichlet Laplacian with domain
+$D(\Lambda)=H^2(\Omega)\cap H^1_0(\Omega)$.
+For $x\in L^\infty(\Omega)$ and a fixed target $z\in L^\infty(\OO)$,
+we consider
+\begin{align}
+ y_t+\Lambda y+f(y)&=Bu,\qquad y(0)=x, \label{eq:pde}\\
+ V_T(x)&=\min_{u\in L^2(0,T;U)}J_T(x,u),\qquad
+ J_T(x,u)=\int_0^T \ell(y(t),u(t))\dt,\label{eq:cost}\\
+ \ell(y,u)&=\tfrac12\norm{u}_U^2+\tfrac{\beta}{2}\norm{Cy-z}_{L^2(\OO)}^2 .
+ \notag
+\end{align}
+Here $\beta>0$ and $f\in C^3(\R)$ is nondecreasing with $f(0)=0$.
+All horizons $T>0$ are allowed. We use the adjoint sign convention
+\begin{equation}\label{eq:adj}
+ -p_t+(\Lambda+f'(y))p=\beta C^*(Cy-z),\qquad
+ p(T)=0,\qquad u=-B^*p .
+\end{equation}
+We call a minimizer of \eqref{eq:cost} an optimizer. Equation
+\eqref{eq:adj} is a necessary condition.
+
+Let $m$ be the minimum of $\ell$ subject to $\Lambda b+f(b)=Bu$.
+Let $S$ be the set of minimizing pairs and $M$ its state projection.
+We write $(b,u_b,p_b)$ for the steady triple at $b\in M$.
+The input is determined by $b$ and the adjoint is the steady solution
+of \eqref{eq:adj} without the terminal condition. Put
+\begin{equation}\label{eq:distance}
+ d(y)=\dist_H(y,M),\quad
+ \delta(y,u)=\dist_{H\times U}((y,u),S),\quad
+ \D(s,t)=\int_s^t\delta(y(r),u(r))^2\dr .
+\end{equation}
+Along a controlled arc write $d_t=d(y(t))$ and
+$\delta_t=\delta(y(t),u(t))$.
+
+A finite spectral count specifies one sufficient power in our observation
+hypotheses. Write $D=BB^*$, and put
+\begin{equation}\label{eq:generator}
+ A_b=\Lambda+f'(b),\quad G_b=\beta C^*C-f''(b)p_b,\qquad
+ \HH_b=\begin{pmatrix}-A_b&-D\\-G_b&A_b\end{pmatrix}.
+\end{equation}
+On the complexification of $H\times H$ the domain is
+$D(\Lambda)\times D(\Lambda)$. Let $N$ be the larger of $1$ and the
+maximum over $b\in M$ of the total algebraic multiplicity of the eigenvalues
+of $\HH_b$ on the imaginary axis. We prove finiteness in
+Lemma~\ref{lem:filter}. Set
+\begin{equation}\label{eq:power}
+                         q=4N+2 .
+\end{equation}
+One can use any larger power. In particular the hypotheses below can
+be tested with exponential decay without knowing $N$.
+
+The two observations differ in the order in which time is allowed to
+grow. We write $\B_R=\{x:\sn{x}\le R\}$, with the metric induced by $H$.
+
+\begin{definition}\label{def:observations}
+In each of $\cI$ and $\cS$ we require that for every $R>0$ there
+exist a constant $K_R$ and a dense subset of $\B_R$ with the following
+property. For each $x$ in this subset there are $T_j\to\infty$ and one
+optimizer $(y_j,u_j)$ at each $T_j$ such that the indicated bound holds.
+\begin{align}
+ \cI\quad &\limsup_{j\to\infty}\int_l^{l+1}d(y_j(t))\dt
+                \le K_R(1+l)^{-q}
+                &&\text{for each fixed integer } l\ge0 ,
+                \label{eq:initialobs}\\
+ \cS\quad &\int_l^{l+1}d(y_j(t))\dt
+      \le K_R\big((1+l)^{-q}+(T_j-l)^{-q}\big)
+                &&\text{for all integers }0\le l\le T_j-1 .
+                \label{eq:wholeobs}
+\end{align}
+The sequence may depend on $x$. In \eqref{eq:initialobs} the same sequence
+is used for all $l$.
+\end{definition}
+
+We say that \emph{uniform exponential selection} $\cE$ holds if, for each
+$R>0$, there exist $K_R,\mu_R>0$ such that for all $x\in\B_R$, all $T>0$
+and every optimizer there is a $b\in M$ with
+\begin{equation}\label{eq:exp}
+ \sn{y(t)-b}+\sn{u(t)-u_b}+\sn{p(t)-p_b}
+ \le K_R\big(\ee^{-\mu_R t}+\ee^{-\mu_R(T-t)}\big),
+ \qquad 0\le t\le T .
+\end{equation}
+The label $b$ is fixed in time along the optimizer. It may depend on
+$x$, $T$ and the choice of optimizer.
+
+\subsection{Two rigidity results}
+
+Our first theorem gives the consequences of the two observations for the
+whole family of optimizers. In the estimate arising from $\cI$, the
+additional term $1/T$ allows motion over distances of order one.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:pde}--\eqref{eq:cost} the following equivalences hold.
+\begin{enumerate}
+\item Condition $\cI$ holds if and only if for each $R>0$ there exist
+$K_R,\mu_R>0$ such that every optimizer from $x\in\B_R$ satisfies
+\begin{equation}\label{eq:depth}
+ \D(h,T-h)\le K_R\big(\ee^{-\mu_R h}+T^{-1}\big),
+       \qquad T\ge1,\quad 0\le h\le T/2 .
+\end{equation}
+\item Condition $\cS$ is equivalent to $\cE$.
+\end{enumerate}
+\end{theorem}
+
+Under $\cI$ we can decide between two alternatives for a prescribed initial
+state. The tests in Section~\ref{sec:tests} use only the steady problem,
+comparisons on a bounded time interval and two compact minimizations with
+uniformly controlled tails. They also characterize $\cI$ and $\cE$
+without observations of optimizers.
+
+\begin{theorem}\label{th:movement}
+Suppose $\cI$ holds. Then $M$ is a finite disjoint union of compact
+$C^2$ submanifolds of $H$ without boundary, possibly of different dimensions.
+For each fixed bounded $x$ there is a number $A_x$ and exactly one
+of the following alternatives holds.
+\begin{enumerate}
+\item All optimizers satisfy \eqref{eq:exp} with constants depending on
+$x$, and $V_T(x)=mT+A_x+O(\ee^{-cT})$ for some $c>0$.
+\item There exist $c,K>0$ such that for all sufficiently large $T$,
+\begin{equation}\label{eq:gap}
+              c/T\le V_T(x)-mT-A_x\le K/T .
+\end{equation}
+From any sequence of optimizers with $T\to\infty$ one can extract a
+subsequence for which $y(T\,\cdot)$ converges locally uniformly in
+$(0,1)$ to a nonconstant continuous path in one component of $M$.
+The path extends continuously to $[0,1]$ with distinct endpoints.
+Convergence on interior compact intervals holds in spatial sup norm,
+also for the corresponding controls and adjoints.
+\end{enumerate}
+If $\cE$ fails, the second alternative holds on a relatively open
+neighborhood of some steady optimum in a bounded initial ball.
+\end{theorem}
+
+In the second alternative, fix an integer $j\ge2$. For any prescribed
+positive tolerance, every sufficiently long optimal triple stays within that
+tolerance of $j$ different steady optimal triples on $j$ successive
+disjoint intervals of length $\sqrt T$, one triple per interval.
+The minimum separation of the steady states has a positive lower
+bound independent of the tolerance (Corollary~\ref{cor:visits}).
+Whether any data realize Theorem~\ref{th:movement}\textup{(2)}
+on a positive-dimensional component remains open. If $M$ is totally
+disconnected, $\cI$ already implies that $M$ is finite and $\cE$ holds.
+
+\subsection{Relation to earlier work and idea of the proof}
+
+Pighin proves a turnpike theorem for small targets
+\cite[Theorem~0.1 in the preprint]{PighinH} and constructs targets
+with nonunique global steady optima \cite[Theorem~1.2]{PighinJ}.
+For the same heat problem, Lu \cite[Theorems~1.1--1.2]{Lu} obtains
+a long-time value formula and, for finitely many steady optima,
+characterizes \eqref{eq:exp} by periodic costs, strict inequalities
+between directed transition costs and frequency tests. In the example of
+\cite[Theorem~1.3 and \S1.3]{Lu}, starting at the lower of two isolated
+optima, every sufficiently long minimizer approaches both at times
+separated from either end by a fixed fraction of the horizon. In \cite[Theorem~1.4 and \S17]{Lu}
+periodic operation costs less per unit time than any steady pair.
+Both phenomena lie outside $\cI$. Our characterization of $\cE$ applies to arbitrary $M$.
+We derive the geometry of $M$ and the spectral restrictions from the
+weaker $\cI$. For each candidate integer $k$ the comparison of
+controlled arcs uses only durations up to $4k^2$. Exact equalities
+can still enter the criterion.
+
+The relation between turnpikes and dissipation has been studied in
+discrete time by Gr\"une and M\"uller \cite[Theorems~4.5 and 4.7 in the
+preprint]{GM} and in continuous time by Faulwasser, Korda, Jones and
+Bonvin \cite[Theorem~8 in the preprint]{FKJB}. The latter authors
+deduce strict dissipativity from an input-state turnpike and a
+quantitative local minimum of the running cost.
+For evolution equations, Tr\'elat and Zhang \cite{TZhang} treat integral
+and measure turnpikes. Motion in a set of distinguished states also
+occurs in problems with symmetries. For instance, Maslovskaya,
+Ober-Bl\"obaum and Wembe \cite{MOW} study cyclic variables with prescribed
+endpoint values. Here the terminal state is free. We compare the
+costs of leaving different steady states on the same component.
+
+To derive a cost inequality from $\cI$, consider observations on fixed
+windows as the horizon tends to infinity. We first recover a single
+limiting steady state from the distance observations. The key local
+issue is uniformity when frequencies coalesce. For input variations
+supported in $[0,\infty)$, the nonnegative second variation on the line
+controls their norm on $[0,L]$ with a loss polynomial in $L$. We use this fact to
+compare small perturbations of genuine minimizing paths with slow
+linear modes. The power in \eqref{eq:power} leaves enough time to see
+any such mode before the nonlinear error becomes comparable to the
+perturbation. We then prove an inequality for \emph{all} bounded
+controlled arcs. Conversely, averaging over the locations of the
+cuts extends the bounded interval comparison to longer arcs that
+stay within the prescribed bounds.
+
+\paragraph{Organization.}
+Section~\ref{sec:tests} gives the cost comparisons. Sections~\ref{sec:heat}
+and~\ref{sec:obs} establish uniform bounds and recover a label from
+state observations. Starting from $\cI$, Section~\ref{sec:rays}
+constructs minimizing paths and uses Appendix~\ref{app:unique} to
+prove uniqueness of continuation. Sections~\ref{sec:spectral}
+and~\ref{sec:coercive} then derive the inequality for general controls.
+Starting instead from the cost comparison, Sections~\ref{sec:geometry}
+and~\ref{sec:free} determine the steady geometry and the free terminal
+cost. Section~\ref{sec:selection} proves convergence of the excess
+and tests for a common minimizing steady state at the two ends
+without either observation hypothesis.
+Section~\ref{sec:proofs} completes the equivalences.
+Appendix~\ref{app:bounds} gives explicit bounds for the tests.
+
+\paragraph{Conventions and notation.}
+All spaces are real unless complexified for spectral analysis. We
+denote complexification by a subscript $\C$ and take complex inner
+products linear in the first variable. We use the mild heat
+equations in their respective time directions for the state and
+adjoint with bounded coefficients. For general inputs the meaning of
+\eqref{eq:pde} is given in Section~\ref{sec:heat}.
+We use $\norm{\cdot}$ for Hilbert norms and $\sn{\cdot}$ for spatial
+essential suprema, with the domain determined by the argument.
+We use the continuous representatives of optimal controls.
+The norm in $\X=H\times H$ is the Hilbert product norm.
+We write $\lambda>0$ for the first eigenvalue of $\Lambda$ and
+$S_0(t)=\exp(-t\Lambda)$. For a controlled arc we use
+\begin{equation}\label{eq:excess}
+ \J(s,t)=\int_s^t(\ell(y(r),u(r))-m)\dr,\qquad e_T(x)=V_T(x)-mT .
+\end{equation}
+Constants denoted by $c$ or $K$, with or without subscripts, may
+change between estimates. Our uniform conclusions on initial balls
+cover every optimizer. The observations in
+Definition~\ref{def:observations} require only the selected optimizers.

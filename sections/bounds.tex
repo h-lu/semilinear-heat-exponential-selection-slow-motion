@@ -1,0 +1,144 @@
+\section{Explicit bounds for the cost comparisons}\label{app:bounds}
+
+To set up Theorem~\ref{th:test} one needs a radius for the bounded
+interval comparison and two input envelopes. We give one choice from
+the data and the steady problem. The estimates also give an error
+bound when the integrals in Construction~\ref{const:costs} are truncated.
+Write $v_D=|D|^{1/2}$ for a spatial domain $D$, $Z_0=\norm z$ and
+\[
+ h_0(t)=(4\pi t)^{-n/4}\ee^{-\lambda t/2},\qquad
+ H_0=\int_0^\infty h_0(t)\dt .
+\]
+In \eqref{eq:smoothing} we can take $h_0(t)$ as the upper bound from
+$H$ to $L^\infty$, by using the $L^2$ norm of the free heat kernel
+at time $t/2$.
+
+\subsection{The radius and the delay}
+
+In Lemma~\ref{lem:local} put $X=1+\norm x^2$. Recall that
+$k_0$ is the convolution of $\ee^{-\lambda|\cdot|}$ with the
+zero extension of $\norm u^2$, and $M_L$ is the supremum of the
+input energy over intervals of length $L$. A valid coefficient
+in \eqref{eq:deletion} is
+\[
+           K_d=32(1+\beta)(1+Z_0^2)(1+\lambda^{-1})^2 .
+\]
+Indeed the new tracking cost on $[l,r]$ is at most
+$\beta(\norm{y(l)}^2/(2\lambda)+(r-l)Z_0^2)$ by \eqref{eq:order}.
+If $r<T$, put $\Delta=\norm{y(l)}+\norm{y(r)}$. The suffix increase
+is at most
+\[
+ \beta\left(\int_r^T\ee^{-\lambda(t-r)}\norm{y(t)}^2\dt+
+                   (Z_0^2+\Delta^2)/\lambda\right)
+\]
+by expanding the square, using $\Delta(\norm y+Z_0)\le
+\Delta^2/2+\norm y^2+Z_0^2$ and integrating the exponential.
+By \eqref{eq:statebound} the integral is at most
+$X/\lambda+k_0(r)/(2\lambda^2)$ and $\norm{y(l)}^2\le
+X+\lambda^{-1}\ind_{\{l>0\}}k_0(l)$, with the same estimate at $r$.
+This gives the stated coefficient, omitting the suffix at $r=T$.
+
+In the averaging argument of Lemma~\ref{lem:local} take
+\[
+ L_d=2+8K_d/\lambda,\quad C_d=2K_d(1+3L_d),\quad
+ C_e=\frac{2C_d}{1-\ee^{-\lambda}},\quad C_f=1+C_e/\lambda .
+\]
+Then $M_{L_d}\le C_d X$, $\sup k_0\le C_e X$ by summing over units
+in both directions, and $\sup\norm y^2\le C_f X$.
+The input energy up to $s$ is at most $K_d(1+C_e)(X+s)$.
+Integration of \eqref{eq:statebound} shows that we may use
+\[
+           K_0=C_d+C_f+\lambda^{-1}
+                           +(1+\lambda^{-2})K_d(1+C_e)
+\]
+in both \eqref{eq:local} and \eqref{eq:prefixenergy}.
+
+For the bound $P(r)$ used in \eqref{eq:capchoice}, define
+\begin{align*}
+ Y_r^0&=\sqrt{K_0(1+\max(1,v_\Omega)^2r^2)},&
+ U_r^0&=v_\omega\beta H_0(Y_r^0+Z_0),\\
+ F_r^0&=r+h_0(1/2)Y_r^0+H_0 U_r^0,&
+ J_r^0&=U_r^0+v_\Omega\max_{|s|\le F_r^0}|f(s)|.
+\end{align*}
+Use
+\[
+             P(r)=1+F_r^0+U_r^0+r+2Y_r^0+2J_r^0,\qquad
+             U_R=U_R^0\quad\text{in \eqref{eq:entrychoice}} .
+\]
+In fact $Y_r^0$ bounds the $H$-norm of the state and $U_r^0$ bounds
+the $U$-norm of the input by the bound $|u|\le a_0$ at the end of
+the proof of Lemma~\ref{lem:local}. The bound $F_r^0$ holds for the state in sup
+norm after half a unit by \eqref{eq:order}, and from time zero if
+$\sn x\le r$. Where it holds, the heat source has norm at most $J_r^0$.
+For the gradient use the heat formula over half a unit with
+$\norm{\Lambda^{1/2}S_0(t)}\le t^{-1/2}$. For $0<t<1/2$, if
+$x\in H^1_0(\Omega)$ and $\norm{\nabla x}+\sn x\le r$, use
+$\norm{\nabla S_0(t)x}\le\norm{\nabla x}$.
+This proves the bounds required for \eqref{eq:capchoice}.
+
+\subsection{The envelopes and the truncation error}
+
+For the constant $L_*$ in Lemma~\ref{lem:replaybound} use
+\begin{align*}
+ P_m&=\max_{b\in M}(\sn{p_b}+\norm{p_b}+\norm{u_b}),&
+ Y_c&=(1+H_0)R_*,\\
+ P_c^0&=P_m+\beta H_0(v_\Omega R_*+Z_0),&
+ D_*&=\beta+P_c^0\max_{|s|\le Y_c}|f''(s)|.
+\end{align*}
+All replays used in that lemma have state sup norm at most $Y_c$.
+The reference adjoints have sup norm at most $P_c^0$. Subtraction of
+the steady adjoints gives $\norm{u_b-u_c}\le d_*\norm{b-c}$ with
+$d_*=D_*/\lambda$. Consequently
+\[
+        \norm{u(t)-u_b}\le(1+d_*)\delta_t+d_*\norm{y(t)-b}.
+\]
+One may take $C_s=2(1+d_*)\ee^{2d_*}$ in \eqref{eq:stepdelta} and
+$C_u=6C_s$ in \eqref{eq:unit}, by Gronwall's inequality and the
+choice of a point on the preceding unit. Hence for $C_v=C_s+2C_u$
+and $\Delta_i^2=\int_{[t+i,t+i+1]\cap[t,T]}\delta_r^2\dr$,
+the summation in Lemma~\ref{lem:replaybound}\textup{(2)} gives
+\[
+ \norm{p(t)-p_c}\le P_m\ee^{-\lambda(T-t)}
+       +\frac{D_* C_v}{\lambda}\left(\norm{y(t)-c}
+                          +\sum_{i\ge0}\ee^{-\lambda i}\Delta_i\right).
+\]
+Indeed the source norm is at most $D_*\norm{y-c}$ and each $\Delta_i$
+contributes to the bound for $\norm{y(r)-c}$ only from $r=t+i$
+onwards. By Cauchy--Schwarz the squared sum is at most
+\[
+      \frac{\ee^{\mu_0}}{1-\ee^{-\lambda}}
+                   \int_t^T\ee^{-\mu_0(r-t)}\delta_r^2\dr .
+\]
+Thus a coefficient in \eqref{eq:back2} is
+\[
+ C_w=3\left(P_m^2+(D_* C_v/\lambda)^2
+                  \left(1+\frac{\ee^{\mu_0}}{1-\ee^{-\lambda}}\right)\right).
+\]
+For a pure state increment $h$, the Taylor remainder in the replays
+is bounded by $D_*\norm h^2/(4\lambda)$ by contraction.
+Young's inequality for the adjoint error therefore permits
+\[
+    L_*=1+2v_\Omega R_*+P_m+D_*+C_u+C_w+D_*/(4\lambda).
+\]
+Substitute this in \eqref{eq:rates}, \eqref{eq:envelopechoice}
+and \eqref{eq:entrychoice}.
+
+Finally, take $A=A_R k^3$, $\sigma=a_*/k^2$,
+$\theta=\min(\sigma,\lambda)/2$, and put
+$Y_0=v_\Omega(R+R_*)+2A/\lambda$. On either half-line
+$\norm{y(t)-b}\le Y_0\ee^{-\theta |t|}$ by \eqref{eq:order}.
+Expanding the squares around $(b,u_b)$ bounds the absolute excess
+integrand by $J_0\ee^{-\theta|t|}$, where
+\[
+       J_0=P_m A+A^2/2+\beta\big((v_\Omega R_*+Z_0)Y_0+Y_0^2/2\big).
+\]
+For the exit replay from $b$ at $-L$ the state change on $[-L,0]$
+is at most $Y_0\ee^{-\theta L}\ee^{-\lambda(t+L)}$. Thus for either
+minimum a bound on the error of truncation at distance $L$ is
+\[
+ \left[\frac{J_0}{\theta}+
+    \frac{\beta}{\lambda}
+         \left((v_\Omega R_*+Y_0+Z_0)Y_0+Y_0^2/4\right)\right]\ee^{-\theta L}.
+\]
+As in Proposition~\ref{prop:compact}, the same bound in both directions
+follows by restriction and by extending the input increment by zero.

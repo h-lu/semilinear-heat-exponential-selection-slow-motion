@@ -1,0 +1,241 @@
+\section{A quadratic cost bound for arbitrary controlled arcs}\label{sec:coercive}
+
+We now pass from the exponential decay of rays to the comparison in
+Definition~\ref{def:comparison}. We still assume $\cI$. The main point
+is to estimate an arc with small positive defect by comparison with
+a ray from the same initial state. We will obtain a constant independent
+of the duration of the arc.
+
+\subsection{An estimate relative to the initial displacement}
+
+Use $Y_b=(b,p_b)$ for the steady pair in $\X$ and $Y=(y,p)$ for a
+state and its adjoint in this section. The limit label of a ray from
+$x$ may differ from a nearest label to $x$. We need to bound both
+this difference and the coefficient in \eqref{eq:exp-ray}. We adapt
+the normalization in \cite[\S6.3]{Lu} to allow motion of the limit
+label as the initial state varies.
+
+\begin{lemma}\label{lem:relative}
+For any family of rays with common bounds, there exist $K,\sigma>0$
+such that for each ray with initial state $x$ and limit label $c$,
+\begin{equation}\label{eq:relative}
+       \norm{c-b}+\sup_{t\ge0}\ee^{\sigma t}\norm{Y(t)-Y_c}
+                           \le K\norm{x-b}\qquad(b\in M).
+\end{equation}
+In particular, on every bounded initial sup norm ball,
+\begin{equation}\label{eq:affine}
+        |W(x)-W(b)-\ip{p_b}{x-b}|\le K\norm{x-b}^2\qquad(b\in M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $0<\sigma<\min(\gamma,\mu)$ in
+\eqref{eq:spectralgap} and \eqref{eq:exp-ray}. Suppose the left
+side of \eqref{eq:relative} is $\varepsilon_i>0$ for rays $Y_i$ and
+labels $b_i,c_i$, with $\norm{x_i-b_i}=o(\varepsilon_i)$.
+It is uniformly bounded, so after extraction $x_i,b_i\to b\in M$.
+The compactness and uniqueness used in \eqref{eq:close} give
+$Y_i\to Y_b$ locally in $C_t\X$ and $c_i\to b$. By \eqref{eq:exp-ray}
+and $\sigma<\mu$ this implies $\varepsilon_i\to0$.
+
+The pairs $(Y_i-Y_{b_i})/\varepsilon_i$ are uniformly bounded in
+$\X$ by the normalization in \eqref{eq:relative} and the graph
+estimate \eqref{eq:graph}. Their equations have bounded coefficients
+converging to those at $b$ away from time zero. On fixed time intervals
+we have compactness in $C_t\X$, by the two heat formulas, including
+at zero since the normalized state initial values tend to zero.
+To pass through time zero in the integral equations, one may first
+omit an interval of length $\tau$ there, whose bounded source contributes
+$O(\tau)$ in $H$. Every subsequential limit solves the bounded
+homogeneous system of Lemma~\ref{lem:cutoff} with zero initial state.
+It therefore vanishes. At any fixed $t$, comparison with $Y_{c_i}$
+now gives
+\[
+          \limsup_i\norm{c_i-b_i}/\varepsilon_i\le\ee^{-\sigma t}.
+\]
+Thus the ratio tends to zero.
+
+It follows that there are $t_i\to\infty$ with
+$\ee^{\sigma t_i}\norm{Y_i(t_i)-Y_{c_i}}\ge\varepsilon_i/2$.
+The pairs
+\[
+       \frac{\ee^{\sigma t_i}}{\varepsilon_i}
+                        (Y_i(t_i+s)-Y_{c_i})
+\]
+converge along a subsequence on compact windows to a solution
+$Z'=\HH_b Z$ on $\R$ with $\norm{Z(s)}\le\ee^{-\sigma s}$ and
+$\norm{Z(0)}\ge1/2$. This is impossible. The resolvent on
+$\Re s=-\sigma$ is uniformly bounded by \eqref{eq:spectralgap}
+and the Neumann series estimate in \S6.1. Multiply $\ee^{\sigma t}Z$ by a
+smooth cutoff $\chi(t/L)$ supported in $[-2L,2L]$ and one on $[-L,L]$.
+By Plancherel the $L^2$ norm of this product is at most a constant times
+$\norm{\chi'(t/L)\ee^{\sigma t}Z/L}_{L^2}=O(L^{-1/2})$.
+The differentiation is legitimate by interior heat regularity.
+This proves \eqref{eq:relative}.
+
+For the upper bound in \eqref{eq:affine}, replay the steady input $u_b$
+from $x$ and apply nonnegativity of the defect. For the lower bound,
+take a ray from $x$ given by Lemma~\ref{lem:exist}, with adjoint
+$p$, and replay its input from $b$. Use calibration of the ray from
+$x$. In both comparisons the difference of endpoint values of
+$W$ tends to zero by contraction. Formula \eqref{eq:taylor} applies
+with bounded adjoint and vanishing limiting boundary term. It gives
+\[
+ W(b)+\ip{p(0)}{x-b}-K\norm{x-b}^2
+    \le W(x)\le W(b)+\ip{p_b}{x-b}+K\norm{x-b}^2 .
+\]
+Now $\norm{p(0)-p_b}\le K\norm{x-b}$ by \eqref{eq:relative}
+and \eqref{eq:graph}.
+\end{proof}
+
+\subsection{A contraction estimate on one interval}
+
+For a controlled arc on $[0,L]$ continue from $y(L)$ by a ray of
+Lemma~\ref{lem:exist}. Let $p$ be the bounded backward adjoint on the
+concatenation. The concatenation need not be calibrated before $L$.
+If $\sn{x}$ and $\norm u_{L^\infty(0,L;U)}$ are bounded by a fixed
+constant, the whole trajectory is bounded in the same types of norms
+by \eqref{eq:order}, \eqref{eq:smoothing} and the ray bounds.
+We claim
+\begin{equation}\label{eq:gradient}
+       \int_0^L\norm{u+B^*p}^2\dt\le K\RR(0,L).
+\end{equation}
+In fact vary the input before $L$ by $-\tau(u+B^*p)$, keeping the
+same future input. For $0\le\tau\le1$ the states remain uniformly
+bounded. At every time beyond $L$ the original defect is $\RR(0,L)$
+and the varied one is nonnegative. Beyond $L$ the state difference
+decays exponentially. Hence the integral of the cost difference
+converges, the difference of terminal values of $W$ tends to zero
+and so does the terminal pairing with $p$. The limiting cost change
+is at least $-\RR(0,L)$. Its upper bound by \eqref{eq:taylor} is
+$(-\tau+K\tau^2)\int_0^L\norm{u+B^*p}^2\dt$. Fixing a small positive
+$\tau$ proves \eqref{eq:gradient}.
+
+\begin{lemma}\label{lem:block}
+Fix a bound on the initial sup norm and the essential supremum
+of the $U$-norm of the input.
+There exist $L\ge1$, $\varepsilon,\kappa>0$ and $K<\infty$ such that
+every arc of length $L$ within the bounds and with $d_0\le\varepsilon$
+satisfies
+\begin{equation}\label{eq:block}
+         d_L^2+\kappa\D(0,L)\le\tfrac12 d_0^2+K\RR(0,L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each initial state use a reference ray from Lemma~\ref{lem:exist},
+denoted by tildes. By \eqref{eq:relative} and the control identity,
+\[
+     d(\widetilde y(L))\le K_1\ee^{-\sigma L}d_0,\qquad
+     \widetilde\D(0,L)\le K_1^2 d_0^2 .
+\]
+Choose $L$ large and then $\kappa>0$ small so that the left side of
+\eqref{eq:block} on these rays is at most $d_0^2/8$.
+
+If the conclusion fails, take violating arcs with $d_0\le1/i$ and
+$K=i$. Choose a nearest $b_i$ to $x_i$, pass to $b_i\to b$, and put
+\[
+          a_i=d(x_i)+\norm{u_i-u_{b_i}}_{L^2(0,L;U)} .
+\]
+By \eqref{eq:order} the left side of \eqref{eq:block} is at most
+$K_L a_i^2$. Thus $a_i>0$ and $\RR_i(0,L)=o(a_i^2)$. The $a_i$ are
+bounded. By \S3.1, weak convergence of inputs along a subsequence
+gives strong state convergence. The limiting arc from $b$ has zero defect by lower
+semicontinuity. Appending a ray gives a ray from $b$, hence a constant
+by Lemma~\ref{lem:continuation}. The vanishing defects imply convergence
+of the costs, so the input norms converge as well. This gives $a_i\to0$.
+
+Continue the arcs as in \eqref{eq:gradient}. On $[0,L]$ we have
+$\norm{y_i-b_i}\le K_L a_i$ and hence on $[L,\infty)$ the same bound
+by \eqref{eq:relative} for the appended rays. The backward heat formula
+gives $\norm{p_i-p_{b_i}}\le K_L a_i$ on the whole half-line.
+The reference rays from $x_i$ satisfy the same bounds. Therefore
+\[
+      (w_i,q_i)=(y_i-\widetilde y_i,p_i-\widetilde p_i)/a_i
+\]
+are uniformly bounded on the half-line and $w_i(0)=0$.
+Their equations are the linear difference equations for the two
+pairs, with the additional term $B(u_i+B^*p_i)/a_i$ in the state
+equation before $L$. By \eqref{eq:gradient} this term tends to zero
+in time $L^2(H)$. Its heat integral tends uniformly to zero on bounded
+intervals. All other sources are bounded in $H$. Thus there is
+compactness in $C_t\X$ on fixed intervals, including at zero.
+The bounded coefficients tend to those at $b$ almost everywhere
+after extraction, since the unscaled pairs converge in local time
+$L^2(\X)$. This suffices in the heat formulas by strong convergence
+of the normalized pairs and dominated convergence.
+
+Lemma~\ref{lem:cutoff} gives a zero limit on the half-line. Hence on
+$[0,L]$ the state difference is $o(a_i)$ uniformly in $H$, and the
+input difference is $o(a_i)$ in $L^2$ by \eqref{eq:gradient}.
+But $\norm{\widetilde u_i-u_{b_i}}_{L^2(0,L;U)}\le K_L d(x_i)$
+by \eqref{eq:relative}, so $a_i\le (1+K_L)d(x_i)+o(a_i)$.
+The distances in \eqref{eq:block}, using $\sqrt{\D}$ for the integral
+distance, are Lipschitz in these norms. Its left side is thus at most
+$d(x_i)^2/8+o(d(x_i)^2)$, a contradiction.
+\end{proof}
+
+\subsection{Summing over the entire arc}
+
+The remaining difficulty is to bound the number of blocks starting
+away from $M$. The defect is additive, and an arc with sufficiently small
+defect over a long fixed interval must end close to $M$.
+
+\begin{proposition}\label{prop:global}
+Assume $\cI$. Given any bound on $\sn x$ and
+$\norm u_{L^\infty(0,t;U)}$, there is a constant independent of $t$
+such that
+\begin{equation}\label{eq:global}
+                       \D(0,t)\le K(d_0^2+\RR(0,t)).
+\end{equation}
+Consequently $\mathcal C_k(W|_M)$ holds for every sufficiently large
+integer $k$.
+\end{proposition}
+
+\begin{proof}
+Extend the arc at $t$ by a ray of Lemma~\ref{lem:exist}.
+The extension adds no defect and has common bounds on the state
+and input. Apply Lemma~\ref{lem:block} with bounds large enough for
+the starting states and inputs of all blocks on these extended paths.
+Fix the resulting $L,\varepsilon,\kappa$.
+
+We first show that for some $H_0>1$ and $\tau>0$,
+\begin{equation}\label{eq:large}
+   s\ge H_0,\quad d_s>\varepsilon
+                 \quad\Longrightarrow\quad\RR(s-H_0,s)\ge\tau .
+\end{equation}
+A zero-defect arc with the same bounds can be continued at its end by
+a ray with common bounds. By Lemma~\ref{lem:continuation} its distance
+to $M$ at time $r$ from the start is uniformly small for $r$ large.
+Choose $H_0$ so this distance is less than $\varepsilon/2$ at
+$r=H_0-1$. If \eqref{eq:large} fails, take arcs with defect tending
+to zero and omit their first unit. The new starting states are
+precompact in $H$, by the heat formula with bounded $H$ sources
+and bounded states. By weak input compactness and \S3.1, we
+obtain a limit on the remaining interval with zero defect and distance at least
+$\varepsilon$ at its endpoint. This contradicts the choice of $H_0$.
+
+Partition up to the first multiple of $L$ at or beyond $t$. Among
+the grid points $iL$ the number with $d_{iL}>\varepsilon$ is at most
+$K(1+\RR(0,t))$, since the intervals in \eqref{eq:large} have overlap
+at most $2+H_0/L$. For a block starting at any such point
+\eqref{eq:block} holds with a bounded additive error by the common
+bounds. At all other points it holds as stated. Summing and dropping
+the nonnegative intermediate squared distances gives
+$\D(0,t)\le K(1+\RR(0,t))$. If $d_0^2+K_2\RR(0,t)\le\varepsilon^2$,
+where $K_2\ge1$ dominates the defect coefficient in \eqref{eq:block},
+induction keeps all grid distances at most $\varepsilon$. The sum
+then gives \eqref{eq:global} without any additive error. In the
+remaining case the previous bound implies \eqref{eq:global} by
+enlarging the constant.
+
+Substitute \eqref{eq:affine} at both endpoints of \eqref{eq:global},
+using $d_0\le\norm{x-b}$. This yields
+\begin{equation}\label{eq:alllengths}
+ c_0\D(0,t)\le \J(0,t)-P_b^g(x)+P_c^g(y(t))
+                    +K_3(\norm{x-b}^2+\norm{y(t)-c}^2)
+\end{equation}
+for $g=W|_M$, some $c_0>0$ and all $b,c\in M$. Taking the fixed
+bounds in Definition~\ref{def:comparison}, then $2/k\le c_0$ and
+$k\ge K_3$, proves the assertion.
+\end{proof}

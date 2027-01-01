@@ -1,0 +1,131 @@
+\section{The equivalences and the scope of the tests}\label{sec:proofs}
+
+We complete the implications in Sections~\ref{sec:intro}
+and~\ref{sec:tests}. The first step uses observations at fixed times
+from the start. The implication $\cS\Rightarrow\cE$ uses windows
+extending to the far end of the horizon.
+
+\begin{proof}[Proof of Theorems~\ref{th:main}\textup{(1)}
+and~\ref{th:test}\textup{(1)}]
+\noindent\textbf{From $\cI$ to the cost test.}
+By \eqref{eq:W} and \eqref{eq:waiting}, $W$ is finite and
+$g=W|_M$ satisfies
+\eqref{eq:gtrue}. Proposition~\ref{prop:global} gives
+$\mathcal C_k(g)$ for every sufficiently large $k$.
+Proposition~\ref{prop:price}\textup{(2)} gives \eqref{eq:contact}.
+
+\noindent\textbf{From the cost test to \eqref{eq:depth}.}
+Proposition~\ref{prop:price}\textup{(1)} proves \eqref{eq:gtrue},
+including independence of the successful comparison.
+Proposition~\ref{prop:depth} and Lemma~\ref{lem:upper} give
+\eqref{eq:depth} by \eqref{eq:depthfull}.
+
+\noindent\textbf{From \eqref{eq:depth} to $\cI$.}
+For a fixed integer $l\ge0$ and $T\ge2l+1$ the observation on
+$[l,l+1]$ is at most $\sqrt{\D(l,T-l)}$. The upper limit as
+$T\to\infty$ is at most $\sqrt{K_R}\ee^{-\mu_R l/2}$, which implies
+\eqref{eq:initialobs} on the whole ball.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:movement}]
+By Theorem~\ref{th:test}\textup{(1)} fix a successful comparison.
+Proposition~\ref{prop:geometry} gives the manifold assertion.
+Fix $R>0$ with $x\in\B_R$. If $E_x\cap Z\ne\varnothing$, Theorem~\ref{th:match}\textup{(1)}
+gives \eqref{eq:exp}. Since $A_x=W(x)$ by
+Proposition~\ref{prop:ends}, the lower bound in
+Proposition~\ref{prop:depth} and the upper bound in \eqref{eq:upper}
+give $|V_T(x)-mT-A_x|\le K_{k,R}\ee^{-c_k T}$.
+If $E_x\cap Z=\varnothing$, Theorem~\ref{th:match}\textup{(2)}
+gives the second alternative. The alternatives are mutually exclusive
+by \eqref{eq:gap}.
+
+If $\cE$ fails there is a $b\in M\setminus Z$. Take $R>\sn b$.
+For this fixed ball, the function
+\[
+ x\longmapsto
+ \min_{c\in Z}\big(I_{k,R}(x,c)+g(c)\big)
+       -\min_{c\in M}\big(I_{k,R}(x,c)+g(c)\big)
+\]
+is continuous in $H$ by Proposition~\ref{prop:compact}. It is strictly
+positive at $b$ by \eqref{eq:steadyentry}. Its positive set is
+the desired relatively open neighborhood.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:main}\textup{(2)}
+and~\ref{th:test}\textup{(2)}]
+\noindent\textbf{$\cS\Rightarrow\cE$.}
+Condition $\cS$ implies $\cI$. If $\cE$ failed, take a point of the
+dense subset for $\cS$ in the relatively open neighborhood of
+Theorem~\ref{th:movement}.
+Along its sequence \eqref{eq:wholeobs},
+Proposition~\ref{prop:recover} gives a single steady label per optimizer
+with a two-sided power estimate of exponent $q-1$. Compactness of $M$
+gives a subsequence on which the rescaled states tend to a constant
+on compact interior intervals. This contradicts the second alternative
+of Theorem~\ref{th:movement}, applied to that subsequence.
+
+\noindent\textbf{$\cE\Rightarrow\cS$.}
+Integrate \eqref{eq:exp} on each unit and use exponential decay to
+bound any fixed power. This works on the entire ball and for all
+choices of optimizers.
+
+\noindent\textbf{Equivalence with $\mathcal C_k(F_k)$.}
+If $\cE$ holds, $\cI$ holds, so take a successful $k,g$ from
+Theorem~\ref{th:test}\textup{(1)}. By Theorem~\ref{th:match} we have
+$Z=M$, hence $g=F_k$ throughout $M$. Conversely, if
+$\mathcal C_k(F_k)$ holds, use $g=F_k$ in \eqref{eq:contact}.
+Then $Z=M$, which gives $\cE$ by Theorem~\ref{th:match}.
+\end{proof}
+
+We end with a consequence of failure of the first test. It describes
+what can be ruled out on finite observation windows, even when an
+optimizer may be chosen separately at each horizon.
+
+\begin{corollary}\label{cor:failure}
+If the test in Theorem~\ref{th:test}\textup{(1)} fails, there is an
+$R>0$ such that for every $K>0$ there are a nonempty relatively open
+set $O\subset\B_R$, an integer $l_0$ and a time $T_0>l_0+1$ such that
+for every $x\in O$, $T\ge T_0$ and every optimizer,
+\[
+        \max_{0\le l\le l_0,\ l\in\mathbb Z}
+             (1+l)^q\int_l^{l+1} d(y(t))\dt>K .
+\]
+\end{corollary}
+
+\begin{proof}
+Suppose the asserted obstruction fails. For each $R>0$ there is then
+a single $K>0$ that works as follows. For $x\in\B_R$ and $j\ge1$ take
+$O=\{w\in\B_R:\norm{w-x}<1/j\}$, $l_0=j$ and $T_0=2j+2$.
+There are $x_j\in O$, $T_j\ge T_0$ and an optimizer from $x_j$ with
+$\int_l^{l+1}d(y_j(t))\dt\le K(1+l)^{-q}$ for $l=0,\ldots,j$. Thus
+\eqref{eq:initialobs} holds along this sequence of varying initial
+states for every fixed $l$.
+
+One such sequence suffices for $\rho=m$ by the argument following
+\eqref{eq:mean}, so \eqref{eq:W} and \eqref{eq:waiting} apply.
+For each $x$ take a subsequence of its triples converging on
+every fixed initial interval. Proposition~\ref{prop:recover} gives
+\eqref{eq:raypower} with constants uniform on $\B_R$. Since
+$x_j\to x$ in $H$, the upper limit of $e_{T_j}(x_j)-W(x_j)$
+is at most zero by \eqref{eq:replay} and \eqref{eq:W}.
+In \eqref{eq:latercut}
+let $j\to\infty$ at fixed $s<L$, then $L\to\infty$. This proves
+calibration and hence the existence of the required ray from $x$.
+In the proofs from Lemma~\ref{lem:continuation} through
+Proposition~\ref{prop:global}, the only consequences of $\cI$ used
+are these rays with uniform bounds, the Lipschitz bounds on $W$,
+nonnegativity of the defect and \eqref{eq:waiting}. We thus obtain
+$\mathcal C_k(W|_M)$ for large $k$ and then \eqref{eq:contact} by
+Proposition~\ref{prop:price}\textup{(2)}, a contradiction.
+\end{proof}
+
+For example, a singular steady minimizing set that fails the manifold
+conclusion, or $\ii\nu\in\sigma(\HH_b)$ for some $b\in M$ and
+$\nu\in\R\setminus\{0\}$, suffices for Corollary~\ref{cor:failure} by
+Proposition~\ref{prop:geometry}. The neighborhood may depend on $K$.
+Failure of the test does not decide whether a specified initial state
+exhibits transitions between isolated optima, slower attraction to one
+optimum, or sustained motion away from the steady set. The equivalences
+characterize a uniform property over initial states. The dichotomy
+at a prescribed state in Theorem~\ref{th:movement} assumes
+$\cI$ in Definition~\ref{def:observations}.

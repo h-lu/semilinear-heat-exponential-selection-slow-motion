@@ -1,0 +1,237 @@
+\section{From the bounded comparison to the steady geometry}\label{sec:geometry}
+
+We now assume only $\mathcal C_k(g)$ for one $k\ge8$ and one
+$g\in C(M)$. We first remove the restriction on duration. Applying
+the resulting inequality to periodic inputs close to a steady input
+will determine both the smoothness of $M$ and the possible degeneracy
+of the operator $Q_b(\nu)$ in \eqref{eq:symbol}.
+
+\subsection{Moving the cuts}
+
+For the extension in time we will use arcs with $y(s)\in\K_*$ for all
+$s$ and $\norm{u(s)}\le R_*$ almost everywhere. In particular,
+\eqref{eq:capchoice} ensures these bounds after time $s_R$ on any
+optimizer from $\B_R$.
+
+\begin{lemma}\label{lem:extend}
+On every such arc, for any $s\le t$ and $b,c\in M$,
+\begin{equation}\label{eq:extended}
+ \frac1k\D(s,t)\le \J(s,t)-P_b^g(y(s))+P_c^g(y(t))
+             +k\big(\norm{y(s)-b}^2+\norm{y(t)-c}^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $L=4k^2$. For $r\in(0,L)$ cut at all points of $s+r+L\mathbb Z$
+in $(s,t)$. Apply \eqref{eq:comparison} on the pieces, taking the
+same nearest label on the two sides of each interior cut. The affine
+terms there cancel. The sum of the extra charges is $2k$ times the
+sum of $d_v^2$ over the cuts $v$. Its average over $r$ is
+\[
+             \frac{2k}{L}\int_s^t d_v^2\,\dd v
+                            \le\frac{1}{2k}\D(s,t).
+\]
+This proves \eqref{eq:extended}, with room in its coefficient.
+No choice of nearest labels as a measurable function is required.
+\end{proof}
+
+On a periodic response of period $L_0$ within the same bounds,
+repeat \eqref{eq:extended} over many periods and divide by their
+number. The endpoint charges disappear, so
+\begin{equation}\label{eq:period}
+                \J(0,L_0)\ge k^{-1}\D(0,L_0).
+\end{equation}
+Only periodic responses close to $S$ are needed below.
+
+\subsection{Quadratic growth and the tangent directions}
+
+For a steady input $v$, retain the notation $Y(v)$ and $j(v)$ from
+Section~\ref{sec:heat}. Put $M_U=\{u_b:b\in M\}$. The frequency
+operators in \eqref{eq:symbol} are defined by the steady data alone.
+At zero frequency we take the kernel in the real space $U$.
+
+\begin{proposition}\label{prop:geometry}
+If $\mathcal C_k(g)$ holds, $M_U$ and $M$ are finite disjoint unions
+of compact, finite-dimensional $C^2$ submanifolds without boundary.
+The state map identifies the two unions. At $b\in M$,
+\begin{equation}\label{eq:tangent}
+ N_b:=\ker Q_b(0)=T_{u_b}M_U,\qquad T_bM=K_b(0)N_b .
+\end{equation}
+On each component $g$ has differential $\dd g_b(v)=\ip{p_b}v$.
+There is $c>0$ such that
+\begin{equation}\label{eq:Qbound}
+                 Q_b(\nu)\ge c\,\frac{\nu^2}{1+\nu^2}I
+                         \qquad(b\in M,\ \nu\in\R).
+\end{equation}
+The only possible imaginary eigenvalue of $\HH_b$ is zero.
+At zero every Jordan block has length two, and the number of such
+blocks is $\dim T_bM$.
+\end{proposition}
+
+\begin{proof}
+We first identify the tangent directions, then estimate the
+frequency response to periodic inputs and finally determine the
+Jordan blocks at zero.
+
+\noindent\textbf{Step 1. Local graphs of steady optima.}
+By \eqref{eq:capchoice}, the constant response to $v$ near $M_U$
+is within the bounds in Lemma~\ref{lem:extend}, by continuity of
+$Y$ into $H^2$. Thus \eqref{eq:period} gives
+\begin{equation}\label{eq:growth}
+                j(v)-m\ge k^{-1}\dist_U(v,M_U)^2 .
+\end{equation}
+Twice differentiating the steady equation and pairing the second
+derivative with $p_b$ gives $Y'(u_b)=K_b(0)$ and $j''(u_b)=Q_b(0)$.
+This self-adjoint nonnegative Hessian is identity plus compact.
+Its kernel $N_b$ is finite dimensional and its restriction to $N_b^\perp$
+has a bounded inverse. By the implicit function theorem, the equation
+$P_{N_b^\perp}\nabla j(v)=0$, with $P_{N_b^\perp}$ the orthogonal
+projection, gives the local $C^2$ graph
+\[
+ v(h)=u_b+h+\psi(h),\quad h\in N_b,\quad
+ \psi(h)\in N_b^\perp,\qquad \psi(0)=0,\quad\psi'(0)=0 .
+\]
+Every nearby steady optimum lies on the graph.
+
+Set $j_0(h)=j(v(h))-m$. We have $j_0''(0)=0$. For small $h$, any
+nearest optimum to $v(h)$ is on the graph, say at $h_*$. Indeed
+$u_b$ is a competitor for this distance, so $h_*\to0$ as $h\to0$.
+Since $j_0(h_*)=0$ and $j_0'(h_*)=0$, \eqref{eq:growth} gives
+\[
+ k^{-1}\norm{h-h_*}^2\le j_0(h)
+          \le\tfrac12\sup_{[h_*,h]}\norm{j_0''}\,\norm{h-h_*}^2 .
+\]
+The upper coefficient is smaller than $1/k$ in a sufficiently small
+neighborhood. Thus $h=h_*$. The whole graph consists of optima.
+
+Since $B$ is injective, $Y$ is one-to-one and its derivative is
+injective on the tangent space. Projection onto the finite-dimensional
+image of that derivative gives local coordinates by the inverse function
+theorem. Compactness of $M_U$ by \eqref{eq:graph} gives a global
+homeomorphism onto $M$. A finite cover by connected coordinate
+neighborhoods gives finiteness of the components and proves
+\eqref{eq:tangent}. By \eqref{eq:comparison} at $t=0$, $x=b$,
+and then with $b,c$ interchanged,
+\begin{equation}\label{eq:primitivejet}
+               |g(c)-g(b)-\ip{p_b}{c-b}|\le K\norm{c-b}^2 ,
+\end{equation}
+where \eqref{eq:graph} allows the use of $p_b$ in both bounds.
+This proves the assertion about $\dd g$.
+
+\noindent\textbf{Step 2. Periodic variations.}
+Let $\nu>0$, $h\in U_{\C}$ and $v(t)=\Re(\ee^{\ii\nu t}h)$.
+Use the input $u_b+\tau v$ and its periodic response $y_\tau$.
+Existence and uniqueness follow from the strict contraction of the
+state over one period by \eqref{eq:order}. The bounded solution from
+the infinite past differs from $b$ by $O(|\tau|)$ in spatial sup
+norm by \eqref{eq:smoothing}. Its $H^1_0$ difference has the same
+order by the heat formula on the last unit. Hence for small $|\tau|$
+the strict margin in \eqref{eq:capchoice} applies. The equation for
+the difference gives, uniformly in $t$ in $H$,
+\[
+ y_\tau=b+\tau\Re(\ee^{\ii\nu t}K_b(\nu)h)+O(\tau^2).
+\]
+In fact the Taylor remainder is uniformly $O(\tau^2)$ as a source,
+and the linear equation with generator $-A_b$ contracts.
+
+Write $L_0=2\pi/\nu$. Pairing with $p_b$ as in \eqref{eq:taylor},
+now with canceling periodic endpoints, gives
+$\J(0,L_0)/L_0=\tau^2\ip{Q_b(\nu)h}h/4+o(\tau^2)$.
+The ratio $\delta(y_\tau,u_b+\tau v)^2/\tau^2$ tends to the squared
+distance of the first variation to the tangent space of $S$. To see this,
+a nearest point lies within $O(|\tau|)$ of the base point, so its
+normal graph error is $O(\tau^2)$. The reverse estimate follows by
+testing the tangent projection lifted to the graph. The estimates
+are uniform for bounded first variations at the fixed base point.
+Averaging the real harmonic over a period gives a factor $1/2$.
+With the tangent spaces complexified, \eqref{eq:period} becomes
+\begin{equation}\label{eq:Qdist}
+ \ip{Q_b(\nu)h}h\ge \frac2k
+  \dist^2\left((K_b(\nu)h,h),\{(K_b(0)v,v):v\in(N_b)_{\C}\}\right).
+\end{equation}
+
+The distance on the right controls both $\norm{h_\perp}$ and
+$\norm{(K_b(\nu)-K_b(0))h}$ up to a uniform factor. Here $h_\perp$ is
+the component orthogonal to $(N_b)_{\C}$. On the tangent component use
+\[
+       (K_b(\nu)-K_b(0))v=-\ii\nu(A_b+\ii\nu)^{-1}K_b(0)v .
+\]
+For $|\nu|\le L_1$ and unit $v\in(N_b)_{\C}$ we have
+$\norm{(A_b+\ii\nu)^{-1}K_b(0)v}\ge c_{L_1}>0$. This follows
+from injectivity and compactness of the unit tangent bundles over the
+finitely many components. The contribution of $h_\perp$ is bounded by
+$K\norm{h_\perp}$. For $|\nu|$ large, $Q_b(\nu)\to I$ uniformly.
+This proves \eqref{eq:Qbound} using conjugation for negative frequencies
+and nonnegativity of the steady Hessian at zero.
+
+\noindent\textbf{Step 3. The zero eigenvalue.}
+The kernel correspondence in Step~2 of the proof of
+Lemma~\ref{lem:filter} uses only the algebra of \eqref{eq:generator}
+and \eqref{eq:symbol}. By \eqref{eq:Qbound} there are no nonzero
+imaginary eigenvalues. For $s$ near zero
+put
+\[
+              \mathcal Q(s)=I+B^*(A_b-s)^{-1}G_b(A_b+s)^{-1}B .
+\]
+Elimination in $(s-\HH_b)(w,q_0)=(h_1,h_2)$ gives
+\[
+ w=(A_b+s)^{-1}(h_1+Bv),\quad
+ q_0=(A_b-s)^{-1}(G_bw-h_2),\quad v=-B^*q_0 .
+\]
+Thus $\mathcal Q(s)v=B^*(A_b-s)^{-1}
+(h_2-G_b(A_b+s)^{-1}h_1)$. At $s=\ii\nu\ne0$,
+\eqref{eq:Qbound} bounds the full resolvent by $K|\nu|^{-2}$ near
+zero. Therefore a zero Jordan block has length at most two.
+
+The compression of $\mathcal Q'(0)$ to the kernel at zero vanishes.
+Indeed $\mathcal Q(\ii\nu)\ge0$ on both sides and the scalar forms
+on kernel vectors have a minimum at zero. Polarize their derivatives.
+For each $v_0\in(N_b)_{\C}$ we may therefore solve
+$\mathcal Q(0)v_1=-\mathcal Q'(0)v_0$. Write
+$w(s)=(A_b+s)^{-1}B(v_0+s v_1)$,
+$q_0(s)=(A_b-s)^{-1}G_b w(s)$. Then
+\[
+     (s-\HH_b)(w(s),q_0(s))
+                     =(B\mathcal Q(s)(v_0+s v_1),0)=O(s^2).
+\]
+Differentiation at zero gives a generalized eigenvector for every
+eigenvector. All the blocks have length two, and
+\eqref{eq:tangent} gives their number.
+\end{proof}
+
+\subsection{Travel inside a component}
+
+We construct a control for travel on a component with first-order
+cost determined by \eqref{eq:primitivejet}.
+
+\begin{lemma}\label{lem:slow}
+If $b,c$ lie in the same component of $M$ and $L\ge1$, there is an
+input of duration $L$ from $b$ with
+\begin{equation}\label{eq:slow}
+     \norm{y(L)-c}+\big|\J(0,L)-g(b)+g(c)\big|\le K/L .
+\end{equation}
+The constant is uniform over the components and their endpoints.
+\end{lemma}
+
+\begin{proof}
+Any two points of the same compact connected manifold here can be
+joined by a piecewise $C^1$ curve on $[0,1]$ with speed bounded
+independently of the points. Indeed one may cover the component by
+finitely many smaller coordinate balls, use straight segments in
+coordinates, and join overlapping balls through chosen common points
+along a simple chain. Use the constant curve for an isolated point.
+Let $b(t)$ be the curve traversed on $[0,L]$. By \eqref{eq:graph},
+both $b(t)$ and $p_{b(t)}$ have speed at most $K/L$ in $H$.
+Choose $u(t)=u_{b(t)}$ and set $w(t)=y(t)-b(t)$.
+By comparison with forcing $-b'$ we have $\norm{w(t)}\le K/L$.
+All states remain bounded in sup norm by \eqref{eq:order}.
+Writing $A_{b(t)}w=-b'-w'+O(|w|^2)$ with a pointwise Taylor
+remainder and pairing with $p_{b(t)}$ gives
+\[
+ \J(0,L)=-\int_0^L\ip{p_{b(t)}}{b'(t)}\dt
+         -\int_0^L\ip{p_{b(t)}}{w'(t)}\dt+O(1/L).
+\]
+The first integral with its sign is $g(b)-g(c)$. In the second,
+integration by parts bounds the endpoint term and the integral with
+the differentiated adjoint by $K/L$. This proves \eqref{eq:slow}.
+\end{proof}

@@ -1,0 +1,202 @@
+\section{Recovering a single steady state from distances}\label{sec:obs}
+
+A bound on $d(y(t))$ allows its nearest label to change at every time.
+We show that the state and adjoint equations restrict these changes.
+The argument in this section is local in time. It applies to bounded
+solutions of \eqref{eq:pde} and the differential and control equations
+in \eqref{eq:adj}, with no condition on the terminal adjoint.
+
+For such a solution put
+\[
+ j_t=\min_{b\in M}\big(\norm{y(t)-b}+\norm{p(t)-p_b}\big).
+\]
+All constants below can be chosen uniformly under a fixed spatial
+sup norm bound for the triple. By \eqref{eq:graph},
+\begin{equation}\label{eq:joint}
+ \norm{p(t)-p_b}\le K(j_t+\norm{y(t)-b})\qquad (b\in M).
+\end{equation}
+Applying \eqref{eq:order} with the steady input and using Gronwall's
+inequality on an interval of length at most one, we obtain
+\begin{align}
+ \sup_{t\le r\le t+h}\norm{y(r)-b}
+  &\le K\left(\norm{y(t)-b}+\int_t^{t+h} j_s\ds\right),\notag\\
+ \norm{y(t+h)-y(t)}
+  &\le K\left(d_t+\int_t^{t+h}j_s\ds\right),\qquad 0\le h\le1 .
+                                                        \label{eq:step}
+\end{align}
+In the second line take a nearest state at $t$. In particular a uniform
+bound on $j_t$ gives at most linear accumulation of displacement on
+longer intervals.
+
+\subsection{Complete solutions in the steady set}
+
+First suppose $y(t)\in M$ on the entire real line, and let $p^0(t)=p_{y(t)}$.
+Subtraction of \eqref{eq:steady} gives
+\begin{equation}\label{eq:inset}
+         y'=-D(p-p^0),\qquad p'=A_{y(t)}(p-p^0).
+\end{equation}
+The first identity gives local Lipschitz continuity of $y$ in $H$,
+hence also of $p^0$ by \eqref{eq:graph}. Inside $\omega$, differentiating
+the steady state equation in time gives $(p^0)'=-A_{y(t)}y'$.
+The same equality holds for $p'$ by \eqref{eq:inset}. Thus $y''=0$
+inside $\omega$, while $y'=0$ inside $\OO$. All spatial tests here are
+supported inside one of the two open sets. The interface has measure
+zero, so $y''=0$ as an $H$-valued distribution in time. Boundedness
+on the line gives a constant state. Uniqueness of the bounded backward
+solution then gives $p=p^0$.
+
+For small deviations we need a linear version allowing linear growth.
+Fix $b\in M$, write $A=A_b$, $G=G_b$, and define
+\[
+             R_b=A^{-1}G,\qquad
+             V_b=\{w\in D(\Lambda):Aw=-D R_bw\}.
+\]
+This space is finite dimensional, since $A^{-1}D R_b$ is compact.
+If $b_j,c_j\in M$ tend to $b$ and $(c_j-b_j)/\varepsilon_j\to w$
+in $H$ with $\varepsilon_j\downarrow0$, the elliptic difference
+equations give
+\begin{equation}\label{eq:secants}
+ w\in V_b,\qquad
+ (p_{c_j}-p_{b_j})/\varepsilon_j\longrightarrow R_bw
+                         \quad\text{in }H^2 .
+\end{equation}
+Indeed the coefficients converge uniformly by \eqref{eq:graph}.
+Divide the adjoint equation first and the state equation second.
+
+\begin{lemma}\label{lem:linearrest}
+Suppose that $(w,q_0)'=\HH_b(w,q_0)$ on $\R$,
+$\norm{(w,q_0)(t)}\le K(1+|t|)$, and $w(t)\in V_b$ for every $t$.
+Then $w$ is constant and $q_0=R_bw$.
+\end{lemma}
+
+\begin{proof}
+The equations are $w'=-D(q_0-R_bw)$ and $q_0'=A(q_0-R_bw)$.
+On $\omega$ both $(R_bw)'$ and $q_0'$ equal $-Aw'$, by $Aw=-D R_bw$
+and the differential equations. On $\OO$ we have $w'=0$.
+As in \eqref{eq:inset}, $w=w_0+t v$ with $v\in V_b$ and $v=0$ on $\OO$. The backward equation has a unique solution
+of at most linear growth, so
+\begin{equation}\label{eq:velocity}
+ q_0(t)=R_bw(t)+A^{-1}R_bv,\qquad v=-D A^{-1}R_bv .
+\end{equation}
+Set $r=R_bv$ and $h=A^{-1}r$. Then $v+h=0$ on $\omega$ and
+$A(v+h)=(I-D)r$. Since $Ar=Gv$ vanishes on $\OO$, self-adjointness
+gives
+\[
+              \norm{(I-D)r}^2=\ip{A(v+h)}r=\ip{v+h}{Ar}=0 .
+\]
+Thus $v$ and $r$ are both supported in $\overline\omega\subset\Omega$.
+Their zero extensions form a compactly supported $H^2(\R^n)$ vector
+$F=(v,r)$ satisfying $|\Delta F|\le K|F|$. For $Z=\ee^{\tau \xi_1}F$
+in spatial coordinates $\xi$, integration by parts gives
+\[
+ \norm{\ee^{\tau \xi_1}\Delta F}_2^2
+    =\norm{(\Delta+\tau^2)Z}_2^2+4\tau^2\norm{\partial_1 Z}_2^2 .
+\]
+The cross term vanishes for smooth functions of compact support and
+hence by $H^2$ approximation. On a fixed strip containing the support,
+Poincar\'e's inequality gives a lower bound $c\tau^2\norm Z_2^2$.
+Taking $\tau$ large proves $v=r=0$. Now apply \eqref{eq:velocity}.
+\end{proof}
+
+\subsection{A uniform window estimate}
+
+The next estimate is the part of the argument where it matters that
+the state is observed relative to the entire set of optima. It requires no
+manifold structure.
+
+\begin{lemma}\label{lem:window}
+For every $0<\theta<1$ there are $L,K>0$ such that on every interval
+$[t-L,t+L]$ in the domain of a bounded solution as above,
+\begin{equation}\label{eq:window}
+             j_t\le\theta\max_{|s-t|\le L}j_s+
+                            K\int_{t-L}^{t+L}d(y(s))\ds .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise, centering the intervals at zero and taking $L=K=i\to\infty$,
+we would have solutions with
+\[
+  \varepsilon_i=j_0>0,\qquad \max_{[-i,i]}j_s\le\theta^{-1}\varepsilon_i,
+        \qquad \int_{-i}^i d(y_i(s))\ds<\varepsilon_i/i .
+\]
+Here $j_s,d_s$ refer to the $i$th solution, with state $y_i$. By \S3.4,
+compactness on fixed windows gives a complete limiting solution in $M$ in the state
+variable. By \eqref{eq:inset} and its proof this implies
+$\varepsilon_i\to0$. Take $b_i\in M$ nearest to $y_i(0)$ and, after
+extraction, $b_i\to b$. Define
+\[
+              (w_i,q_i)=(y_i-b_i,p_i-p_{b_i})/\varepsilon_i .
+\]
+By \eqref{eq:joint}--\eqref{eq:step} their norms are bounded by
+$K_\theta(1+|s|)$, using unit increments also from the left of zero.
+The equations for these differences have bounded coefficients. For
+example the coefficient multiplying $w_i$ in the backward equation is
+\[
+      \beta C^*C-p_{b_i}\int_0^1 f''(b_i+\tau(y_i-b_i))\,\dd\tau .
+\]
+On each compact time interval the coefficients converge uniformly to the
+coefficients at $b$, by interior smoothing and the bounds for the
+normalized differences. The heat formulas in the two time directions
+give a subsequence converging in $C_{\rm loc}(\R;\X)$ to a solution
+of the equation in Lemma~\ref{lem:linearrest}.
+
+The functions $d_s/\varepsilon_i$ are equicontinuous on compact
+intervals, by the time modulus of $w_i$. They converge uniformly there
+to zero by the integral bound. For any fixed $s$, nearest states $c_i$
+to $y_i(s)$ then satisfy $(c_i-b_i)/\varepsilon_i\to w(s)$. By
+\eqref{eq:secants}, $w(s)\in V_b$. Also $w(0)=0$ by the choice of
+$b_i$. Lemma~\ref{lem:linearrest} gives a zero limit, contrary to
+$\norm{w_i(0)}+\norm{q_i(0)}\ge1$.
+\end{proof}
+
+We sum the changes over unit intervals for the same bounded triples
+satisfying \eqref{eq:pde} and the differential and control equations
+in \eqref{eq:adj}, with no terminal condition. We fix the coefficient
+$K$ and profile $\psi$ of the window bound. Summation loses one power
+for power decay and gives a geometric series for exponential decay.
+
+\begin{proposition}\label{prop:recover}
+Suppose that on $[0,T]$, for the integer windows in
+\eqref{eq:wholeobs}, the integrals of $d_t$ are bounded by
+$K(\psi(l)+\psi(T-l-1))$. Take either $\psi(s)=(1+s)^{-p_0}$,
+$p_0>1$, or $\psi(s)=\ee^{-\nu s}$, $\nu>0$.
+Then \eqref{eq:exp} holds, with any nearest label at the midpoint,
+with the exponentials replaced in the power case by
+$(1+t)^{1-p_0}$ and $(1+T-t)^{1-p_0}$. In the exponential case the
+rate can decrease. On a half-line, with only the initial term in
+the hypothesis, the same conclusion holds with a single limit label
+and only the initial term in the estimate. Constants are uniform for
+a common bound on the triples and on the window integrals.
+\end{proposition}
+
+\begin{proof}
+Take $\theta=1/2$ in \eqref{eq:window} and choose $\xi>0$ with
+$\theta\ee^{\xi L}<1$. On a finite interval put
+\[
+     H_\xi(t)=\ee^{-\xi t}+\ee^{-\xi(T-t)}
+                     +\int_0^T\ee^{-\xi|t-s|}d(y(s))\ds .
+\]
+Since $H_\xi(s)\le\ee^{\xi|s-t|}H_\xi(t)$, an interior maximum
+of $j_t/H_\xi(t)$ at distance at least $L$ from both ends is bounded by
+\eqref{eq:window} after absorption. In the two end strips use boundedness.
+Hence $j_t\le K H_\xi(t)$. On the half-line apply the same argument
+on $[0,T]$ and take $T\to\infty$. Summing the convolution by unit
+intervals, with the unused final interval estimated by boundedness,
+gives the same two-sided power for $j_t$ or exponential decay with any
+rate strictly below $\min(\xi,\nu)$. Indeed for a power the ratio of
+the weights at two times is at most $(1+|t-s|)^{p_0}$.
+
+For $t\le T/2$ sum \eqref{eq:step} up to $T/2$, and for $t\ge T/2$
+sum from $T/2$ to $t$. Add the distance at the midpoint. The resulting
+estimate for $\norm{y(t)-b}$ loses one power or preserves the decreased
+exponential rate. On the half-line the same summation proves the Cauchy
+property at infinity and the limit belongs to $M$. Equation
+\eqref{eq:joint} gives the corresponding estimate for the adjoint.
+For times at least one unit from the ends, apply \eqref{eq:smoothing}
+to the state and adjoint difference equations on the preceding and
+following unit intervals, respectively. Their lower order terms are
+bounded in $H$ by the estimates just proved. This gives the asserted
+spatial sup norms, including that of the control by \eqref{eq:adj}.
+Boundedness covers the end intervals.
+\end{proof}

@@ -1,0 +1,79 @@
+% This file and sections/*.tex suffice for a direct pdfLaTeX build.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{color}
+\definecolor{linkblue}{rgb}{0.07,0.30,0.53}
+\usepackage[unicode,colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Exponential selection and slow motion among optimal steady states of the semilinear heat equation},
+ pdfauthor={Haibo Lu},
+ pdfsubject={Global optimal control and turnpike theory},
+ pdfkeywords={semilinear heat equation, global minimizers, turnpike, dissipation, spectral gap}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\dr}{\,\mathrm dr}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sn}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\X}{\mathbb X}
+\newcommand{\B}{\mathbb B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal U}
+\newcommand{\T}{\mathcal T}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cI}{\mathrm{(I)}}
+\newcommand{\cS}{\mathrm{(S)}}
+\newcommand{\cE}{\mathrm{(E)}}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Exponential selection and slow motion among optimal steady states of the semilinear heat equation}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/introduction}
+\input{sections/comparisons}
+\input{sections/heat}
+\input{sections/observation}
+\input{sections/rays}
+\input{sections/spectrum}
+\input{sections/coercivity}
+\input{sections/geometry}
+\input{sections/exit}
+\input{sections/selection}
+\input{sections/conclusions}
+\appendix
+\input{sections/uniqueness}
+\input{sections/bounds}
+\input{sections/references}
+\end{document}

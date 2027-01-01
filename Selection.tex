@@ -1,0 +1,3107 @@
+% Standalone source. Compile with pdfLaTeX.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{color}
+\definecolor{linkblue}{rgb}{0.07,0.30,0.53}
+\usepackage[unicode,colorlinks,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Exponential selection and slow motion among optimal steady states of the semilinear heat equation},
+ pdfauthor={Haibo Lu},
+ pdfsubject={Global optimal control and turnpike theory},
+ pdfkeywords={semilinear heat equation, global minimizers, turnpike, dissipation, spectral gap}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\dr}{\,\mathrm dr}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sn}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\X}{\mathbb X}
+\newcommand{\B}{\mathbb B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal U}
+\newcommand{\T}{\mathcal T}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cI}{\mathrm{(I)}}
+\newcommand{\cS}{\mathrm{(S)}}
+\newcommand{\cE}{\mathrm{(E)}}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Exponential selection and slow motion among optimal steady states of the semilinear heat equation}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study global minimizers for a semilinear heat equation with interior
+control, exterior tracking and a free terminal state. We prove that uniform
+exponential attraction to one steady optimum per minimizer is equivalent to
+sufficiently fast two-sided power decay of the state's $L^2$ distance to
+steady optima integrated over integer unit windows. Uniform bounds suffice
+on an $L^2$-dense subset of each $L^\infty$ ball, along one sequence of
+minimizers per datum as $T\to\infty$. Assume only this decay in the window
+index for fixed-window limsups. For each bounded start $x$, the minimum
+cost $V_T(x)$ and optimal steady rate $m$ satisfy $V_T(x)-mT\to A_x$.
+Exponential selection holds if the adjusted entrance and exit costs share a
+minimizing steady state. For disjoint minimizing sets,
+$V_T(x)-mT-A_x=\Theta_x(1/T)$. Every sequence of minimizers from $x$ with
+$T\to\infty$ then admits a subsequence whose rescaled states converge
+locally uniformly on $(0,1)$ to a nonconstant path in one component of
+steady optima.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose a semilinear heat control problem has several globally optimal
+steady states. If a turnpike estimate holds, which steady state attracts
+the finite-horizon minimizer? Pighin \cite[\S5.2]{PighinJ} asks this
+question for the tracking problem below. The initial state is given and the terminal state is free.
+Geshkovski and Zuazua \cite[\S15.2]{GZ} ask how an estimate of the
+distance to the set of optima can identify the attracting point.
+If the set contains a curve, even a trajectory lying very close to the
+set might travel a long way along it. We give conditions that distinguish
+these two behaviors. We also show how observations of one minimizer
+per horizon along a sequence for each of a dense set of initial states
+can imply estimates for \emph{every} minimizer from every bounded
+initial state, including all ties.
+
+\subsection{The problem and the observations}
+
+Let $\Omega$ and $\omega$ be concentric open balls of radii $r_2>r_1>0$
+in $\R^n$, $1\le n\le3$, with $\omega\subset\Omega$. We write
+$\OO=\Omega\setminus\overline\omega$, $H=L^2(\Omega)$ and $U=L^2(\omega)$.
+Let $B:U\to H$ be extension by zero, $C:H\to L^2(\OO)$ restriction, and
+$\Lambda=-\Delta$ the positive Dirichlet Laplacian with domain
+$D(\Lambda)=H^2(\Omega)\cap H^1_0(\Omega)$.
+For $x\in L^\infty(\Omega)$ and a fixed target $z\in L^\infty(\OO)$,
+we consider
+\begin{align}
+ y_t+\Lambda y+f(y)&=Bu,\qquad y(0)=x, \label{eq:pde}\\
+ V_T(x)&=\min_{u\in L^2(0,T;U)}J_T(x,u),\qquad
+ J_T(x,u)=\int_0^T \ell(y(t),u(t))\dt,\label{eq:cost}\\
+ \ell(y,u)&=\tfrac12\norm{u}_U^2+\tfrac{\beta}{2}\norm{Cy-z}_{L^2(\OO)}^2 .
+ \notag
+\end{align}
+Here $\beta>0$ and $f\in C^3(\R)$ is nondecreasing with $f(0)=0$.
+All horizons $T>0$ are allowed. We use the adjoint sign convention
+\begin{equation}\label{eq:adj}
+ -p_t+(\Lambda+f'(y))p=\beta C^*(Cy-z),\qquad
+ p(T)=0,\qquad u=-B^*p .
+\end{equation}
+We call a minimizer of \eqref{eq:cost} an optimizer. Equation
+\eqref{eq:adj} is a necessary condition.
+
+Let $m$ be the minimum of $\ell$ subject to $\Lambda b+f(b)=Bu$.
+Let $S$ be the set of minimizing pairs and $M$ its state projection.
+We write $(b,u_b,p_b)$ for the steady triple at $b\in M$.
+The input is determined by $b$ and the adjoint is the steady solution
+of \eqref{eq:adj} without the terminal condition. Put
+\begin{equation}\label{eq:distance}
+ d(y)=\dist_H(y,M),\quad
+ \delta(y,u)=\dist_{H\times U}((y,u),S),\quad
+ \D(s,t)=\int_s^t\delta(y(r),u(r))^2\dr .
+\end{equation}
+Along a controlled arc write $d_t=d(y(t))$ and
+$\delta_t=\delta(y(t),u(t))$.
+
+A finite spectral count specifies one sufficient power in our observation
+hypotheses. Write $D=BB^*$, and put
+\begin{equation}\label{eq:generator}
+ A_b=\Lambda+f'(b),\quad G_b=\beta C^*C-f''(b)p_b,\qquad
+ \HH_b=\begin{pmatrix}-A_b&-D\\-G_b&A_b\end{pmatrix}.
+\end{equation}
+On the complexification of $H\times H$ the domain is
+$D(\Lambda)\times D(\Lambda)$. Let $N$ be the larger of $1$ and the
+maximum over $b\in M$ of the total algebraic multiplicity of the eigenvalues
+of $\HH_b$ on the imaginary axis. We prove finiteness in
+Lemma~\ref{lem:filter}. Set
+\begin{equation}\label{eq:power}
+                         q=4N+2 .
+\end{equation}
+One can use any larger power. In particular the hypotheses below can
+be tested with exponential decay without knowing $N$.
+
+The two observations differ in the order in which time is allowed to
+grow. We write $\B_R=\{x:\sn{x}\le R\}$, with the metric induced by $H$.
+
+\begin{definition}\label{def:observations}
+In each of $\cI$ and $\cS$ we require that for every $R>0$ there
+exist a constant $K_R$ and a dense subset of $\B_R$ with the following
+property. For each $x$ in this subset there are $T_j\to\infty$ and one
+optimizer $(y_j,u_j)$ at each $T_j$ such that the indicated bound holds.
+\begin{align}
+ \cI\quad &\limsup_{j\to\infty}\int_l^{l+1}d(y_j(t))\dt
+                \le K_R(1+l)^{-q}
+                &&\text{for each fixed integer } l\ge0 ,
+                \label{eq:initialobs}\\
+ \cS\quad &\int_l^{l+1}d(y_j(t))\dt
+      \le K_R\big((1+l)^{-q}+(T_j-l)^{-q}\big)
+                &&\text{for all integers }0\le l\le T_j-1 .
+                \label{eq:wholeobs}
+\end{align}
+The sequence may depend on $x$. In \eqref{eq:initialobs} the same sequence
+is used for all $l$.
+\end{definition}
+
+We say that \emph{uniform exponential selection} $\cE$ holds if, for each
+$R>0$, there exist $K_R,\mu_R>0$ such that for all $x\in\B_R$, all $T>0$
+and every optimizer there is a $b\in M$ with
+\begin{equation}\label{eq:exp}
+ \sn{y(t)-b}+\sn{u(t)-u_b}+\sn{p(t)-p_b}
+ \le K_R\big(\ee^{-\mu_R t}+\ee^{-\mu_R(T-t)}\big),
+ \qquad 0\le t\le T .
+\end{equation}
+The label $b$ is fixed in time along the optimizer. It may depend on
+$x$, $T$ and the choice of optimizer.
+
+\subsection{Two rigidity results}
+
+Our first theorem gives the consequences of the two observations for the
+whole family of optimizers. In the estimate arising from $\cI$, the
+additional term $1/T$ allows motion over distances of order one.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:pde}--\eqref{eq:cost} the following equivalences hold.
+\begin{enumerate}
+\item Condition $\cI$ holds if and only if for each $R>0$ there exist
+$K_R,\mu_R>0$ such that every optimizer from $x\in\B_R$ satisfies
+\begin{equation}\label{eq:depth}
+ \D(h,T-h)\le K_R\big(\ee^{-\mu_R h}+T^{-1}\big),
+       \qquad T\ge1,\quad 0\le h\le T/2 .
+\end{equation}
+\item Condition $\cS$ is equivalent to $\cE$.
+\end{enumerate}
+\end{theorem}
+
+Under $\cI$ we can decide between two alternatives for a prescribed initial
+state. The tests in Section~\ref{sec:tests} use only the steady problem,
+comparisons on a bounded time interval and two compact minimizations with
+uniformly controlled tails. They also characterize $\cI$ and $\cE$
+without observations of optimizers.
+
+\begin{theorem}\label{th:movement}
+Suppose $\cI$ holds. Then $M$ is a finite disjoint union of compact
+$C^2$ submanifolds of $H$ without boundary, possibly of different dimensions.
+For each fixed bounded $x$ there is a number $A_x$ and exactly one
+of the following alternatives holds.
+\begin{enumerate}
+\item All optimizers satisfy \eqref{eq:exp} with constants depending on
+$x$, and $V_T(x)=mT+A_x+O(\ee^{-cT})$ for some $c>0$.
+\item There exist $c,K>0$ such that for all sufficiently large $T$,
+\begin{equation}\label{eq:gap}
+              c/T\le V_T(x)-mT-A_x\le K/T .
+\end{equation}
+From any sequence of optimizers with $T\to\infty$ one can extract a
+subsequence for which $y(T\,\cdot)$ converges locally uniformly in
+$(0,1)$ to a nonconstant continuous path in one component of $M$.
+The path extends continuously to $[0,1]$ with distinct endpoints.
+Convergence on interior compact intervals holds in spatial sup norm,
+also for the corresponding controls and adjoints.
+\end{enumerate}
+If $\cE$ fails, the second alternative holds on a relatively open
+neighborhood of some steady optimum in a bounded initial ball.
+\end{theorem}
+
+In the second alternative, fix an integer $j\ge2$. For any prescribed
+positive tolerance, every sufficiently long optimal triple stays within that
+tolerance of $j$ different steady optimal triples on $j$ successive
+disjoint intervals of length $\sqrt T$, one triple per interval.
+The minimum separation of the steady states has a positive lower
+bound independent of the tolerance (Corollary~\ref{cor:visits}).
+Whether any data realize Theorem~\ref{th:movement}\textup{(2)}
+on a positive-dimensional component remains open. If $M$ is totally
+disconnected, $\cI$ already implies that $M$ is finite and $\cE$ holds.
+
+\subsection{Relation to earlier work and idea of the proof}
+
+Pighin proves a turnpike theorem for small targets
+\cite[Theorem~0.1 in the preprint]{PighinH} and constructs targets
+with nonunique global steady optima \cite[Theorem~1.2]{PighinJ}.
+For the same heat problem, Lu \cite[Theorems~1.1--1.2]{Lu} obtains
+a long-time value formula and, for finitely many steady optima,
+characterizes \eqref{eq:exp} by periodic costs, strict inequalities
+between directed transition costs and frequency tests. In the example of
+\cite[Theorem~1.3 and \S1.3]{Lu}, starting at the lower of two isolated
+optima, every sufficiently long minimizer approaches both at times
+separated from either end by a fixed fraction of the horizon. In \cite[Theorem~1.4 and \S17]{Lu}
+periodic operation costs less per unit time than any steady pair.
+Both phenomena lie outside $\cI$. Our characterization of $\cE$ applies to arbitrary $M$.
+We derive the geometry of $M$ and the spectral restrictions from the
+weaker $\cI$. For each candidate integer $k$ the comparison of
+controlled arcs uses only durations up to $4k^2$. Exact equalities
+can still enter the criterion.
+
+The relation between turnpikes and dissipation has been studied in
+discrete time by Gr\"une and M\"uller \cite[Theorems~4.5 and 4.7 in the
+preprint]{GM} and in continuous time by Faulwasser, Korda, Jones and
+Bonvin \cite[Theorem~8 in the preprint]{FKJB}. The latter authors
+deduce strict dissipativity from an input-state turnpike and a
+quantitative local minimum of the running cost.
+For evolution equations, Tr\'elat and Zhang \cite{TZhang} treat integral
+and measure turnpikes. Motion in a set of distinguished states also
+occurs in problems with symmetries. For instance, Maslovskaya,
+Ober-Bl\"obaum and Wembe \cite{MOW} study cyclic variables with prescribed
+endpoint values. Here the terminal state is free. We compare the
+costs of leaving different steady states on the same component.
+
+To derive a cost inequality from $\cI$, consider observations on fixed
+windows as the horizon tends to infinity. We first recover a single
+limiting steady state from the distance observations. The key local
+issue is uniformity when frequencies coalesce. For input variations
+supported in $[0,\infty)$, the nonnegative second variation on the line
+controls their norm on $[0,L]$ with a loss polynomial in $L$. We use this fact to
+compare small perturbations of genuine minimizing paths with slow
+linear modes. The power in \eqref{eq:power} leaves enough time to see
+any such mode before the nonlinear error becomes comparable to the
+perturbation. We then prove an inequality for \emph{all} bounded
+controlled arcs. Conversely, averaging over the locations of the
+cuts extends the bounded interval comparison to longer arcs that
+stay within the prescribed bounds.
+
+\paragraph{Organization.}
+Section~\ref{sec:tests} gives the cost comparisons. Sections~\ref{sec:heat}
+and~\ref{sec:obs} establish uniform bounds and recover a label from
+state observations. Starting from $\cI$, Section~\ref{sec:rays}
+constructs minimizing paths and uses Appendix~\ref{app:unique} to
+prove uniqueness of continuation. Sections~\ref{sec:spectral}
+and~\ref{sec:coercive} then derive the inequality for general controls.
+Starting instead from the cost comparison, Sections~\ref{sec:geometry}
+and~\ref{sec:free} determine the steady geometry and the free terminal
+cost. Section~\ref{sec:selection} proves convergence of the excess
+and tests for a common minimizing steady state at the two ends
+without either observation hypothesis.
+Section~\ref{sec:proofs} completes the equivalences.
+Appendix~\ref{app:bounds} gives explicit bounds for the tests.
+
+\paragraph{Conventions and notation.}
+All spaces are real unless complexified for spectral analysis. We
+denote complexification by a subscript $\C$ and take complex inner
+products linear in the first variable. We use the mild heat
+equations in their respective time directions for the state and
+adjoint with bounded coefficients. For general inputs the meaning of
+\eqref{eq:pde} is given in Section~\ref{sec:heat}.
+We use $\norm{\cdot}$ for Hilbert norms and $\sn{\cdot}$ for spatial
+essential suprema, with the domain determined by the argument.
+We use the continuous representatives of optimal controls.
+The norm in $\X=H\times H$ is the Hilbert product norm.
+We write $\lambda>0$ for the first eigenvalue of $\Lambda$ and
+$S_0(t)=\exp(-t\Lambda)$. For a controlled arc we use
+\begin{equation}\label{eq:excess}
+ \J(s,t)=\int_s^t(\ell(y(r),u(r))-m)\dr,\qquad e_T(x)=V_T(x)-mT .
+\end{equation}
+Constants denoted by $c$ or $K$, with or without subscripts, may
+change between estimates. Our uniform conclusions on initial balls
+cover every optimizer. The observations in
+Definition~\ref{def:observations} require only the selected optimizers.
+\section{Cost comparisons for the two observations}\label{sec:tests}
+
+We describe the tests before proving the estimates that enter them.
+There are three constants $R_*,A_*\ge1$ and $0<a_*\le1$ depending only on the
+equation and the running cost. For an initial ball $\B_R$ there is one
+additional constant $A_R\ge A_*$. The choices in
+\eqref{eq:capchoice}, \eqref{eq:envelopechoice} and
+\eqref{eq:entrychoice} use heat equation estimates, with explicit bounds in
+Appendix~\ref{app:bounds}. They are independent of the integer $k$ used below and of the outcome
+of the comparisons.
+
+\subsection{A comparison on intervals of length at most \texorpdfstring{$4k^2$}{4k squared}}
+
+For $b\in M$ let $y$ start at $b+h$ with $h\in L^\infty(\Omega)$
+and use the steady input $u_b$. Pairing the state difference
+with $p_b$ gives the initial term $\ip{p_b}{h}$ and the terminal term
+$-\ip{p_b}{y(t)-b}$, which tends to zero as $t\to\infty$
+by contraction (see the proof of Lemma~\ref{lem:replaybound}\textup{(3)}).
+For $g\in C(M)$ set
+\[
+                  P_b^g(y)=g(b)+\ip{p_b}{y-b}.
+\]
+The following comparison charges the two endpoints separately. The
+labels at those endpoints can be different.
+
+\begin{definition}\label{def:comparison}
+Put
+\[
+ \K_*=\{x\in H^1_0(\Omega)\cap L^\infty(\Omega):
+                  \norm{\nabla x}+\sn{x}\le R_*\}.
+\]
+For an integer $k\ge8$, let $\mathcal C_k(g)$ denote the inequality
+\begin{equation}\label{eq:comparison}
+ \frac{2}{k}\D(0,t)\le
+ \J(0,t)-P_b^g(x)+P_c^g(y(t))
+       +k\big(\norm{x-b}^2+\norm{y(t)-c}^2\big)
+\end{equation}
+for all $b,c\in M$, $x\in\K_*$, $0\le t\le4k^2$ and every
+$u\in L^\infty(0,t;U)$ with $\norm{u}_{L^\infty(0,t;U)}\le R_*$.
+The state in \eqref{eq:comparison} solves \eqref{eq:pde} from $x$.
+\end{definition}
+
+The two quadratic terms permit errors at a cut. For two adjacent arcs
+using the same label at the cut, the affine terms there cancel.
+If $y(s)\in\K_*$ throughout and $\norm{u(s)}_U\le R_*$ almost
+everywhere, averaging the quadratic charges extends the comparison
+to arbitrary lengths with $1/k$ in place of $2/k$
+(Lemma~\ref{lem:extend}).
+
+The exit cost will fix the additive constant on each component of $M$.
+We define it together with the entrance cost, using independent controls.
+
+\begin{construction}\label{const:costs}
+Fix $k\ge8$. For $b\in M$ write $u=u_b+v$.
+On $(-\infty,0]$ use the unique state bounded in $H$ in the past.
+Define
+\begin{equation}\label{eq:exitcost}
+ F_k(b)=\min\left\{\J(-\infty,0):
+         \norm{v(t)}_U\le A_* k^3\ee^{a_* t/k^2}\quad(t\le0)\right\}.
+\end{equation}
+On $[0,\infty)$ use the initial state $x\in\B_R$. Define
+\begin{equation}\label{eq:entrycost}
+ I_{k,R}(x,b)=\min\left\{\J(0,\infty):
+       \norm{v(t)}_U\le A_R k^3\ee^{-a_* t/k^2}\quad(t\ge0)\right\}.
+\end{equation}
+The bounds on inputs are understood almost everywhere.
+\end{construction}
+
+For fixed $k,R$ the admissible increments $v$ form weakly compact
+sets in the respective time $L^2$ spaces. The functions
+of the labels and initial data are continuous. Cutting either integral
+at distance $L$ from zero, and starting the truncated exit at $b$, changes
+the minimum by at most $K_{k,R}\ee^{-c_k L}$ with $c_k>0$.
+Proposition~\ref{prop:compact} proves these assertions and attainment
+of the minimum of the right side of \eqref{eq:comparison} minus its
+left side.
+In particular the infinite ends have a uniform error bound before any
+minimization. An unrestricted transition of unknown duration has no
+such bound built into its definition.
+
+\subsection{Matching on a component and at a point}
+
+The first test requires $F_k\ge g$ on $M$ with equality somewhere
+on each component. The second uses $g=F_k$ throughout $M$.
+
+\begin{theorem}\label{th:test}
+For the original heat control problem the following statements hold.
+\begin{enumerate}
+\item Condition $\cI$ holds if and only if for some integer $k\ge8$
+there is $g\in C(M)$ satisfying $\mathcal C_k(g)$ and
+\begin{equation}\label{eq:contact}
+                \min_{b\in M_i}\big(F_k(b)-g(b)\big)=0
+                 \quad\text{for every connected component }M_i\text{ of }M .
+\end{equation}
+\item Uniform exponential selection $\cE$ holds if and only if
+$\mathcal C_k(F_k)$ holds for some integer $k\ge8$.
+\end{enumerate}
+Whenever the test in \textup{(1)} holds, the assigned values are uniquely
+determined by the problem, independently of the successful $k$. They satisfy
+\begin{equation}\label{eq:gtrue}
+                       g(b)=\inf_{T>0} e_T(b)\qquad (b\in M).
+\end{equation}
+\end{theorem}
+
+For use of the first test there is a direct construction of the only
+candidate $g$ at each $k$. We prove in Proposition~\ref{prop:geometry}
+that $\mathcal C_k(g)$ requires the manifold conclusion of
+Theorem~\ref{th:movement} and exactness on each component of the one-form
+$v\mapsto\ip{p_b}v$ on $T_bM_i$. If either requirement fails, the test
+fails. Otherwise take a primitive $\varphi_i$ on each component. The
+only candidate is
+\begin{equation}\label{eq:primitive}
+        g(b)=\varphi_i(b)+\min_{c\in M_i}(F_k(c)-\varphi_i(c)),
+                  \qquad b\in M_i .
+\end{equation}
+Indeed $\mathcal C_k(g)$ requires $g-\varphi_i$ to be constant there.
+The numerical value in \eqref{eq:gtrue} is therefore a conclusion.
+Evaluation of an infinite-horizon value function on the state space
+is unnecessary. The tests retain an existential quantifier over $k$
+and exact comparisons of real costs. They do not give a finite decision
+algorithm for arbitrary $C^3$ data.
+
+We now fix a successful $k,g$ in Theorem~\ref{th:test}\textup{(1)} and
+$x\in\B_R$. Put
+\begin{align}
+ A_x&=\min_{b\in M}\big(I_{k,R}(x,b)+g(b)\big),\notag\\
+ E_x&=\{b\in M:I_{k,R}(x,b)+g(b)=A_x\},\qquad
+ Z=\{c\in M:F_k(c)=g(c)\}.                         \label{eq:labels}
+\end{align}
+The notation suppresses $k$ and $R$. By \eqref{eq:contact}, $Z$
+is the minimizing set of $F_k-g$. We compare it with $E_x$, the
+minimizing set of $I_{k,R}(x,\cdot)+g$.
+
+\begin{theorem}\label{th:match}
+Let $k,g$ satisfy the test in Theorem~\ref{th:test}\textup{(1)} and
+let $x\in\B_R$. The number $A_x$ in \eqref{eq:labels} is the limit of
+$e_T(x)$ and the constant in Theorem~\ref{th:movement}.
+\begin{enumerate}
+\item If $E_x\cap Z\ne\varnothing$, all optimizers from $x$ satisfy
+\eqref{eq:exp}. Every limit of nearest labels in $M$ to $y(T/2)$
+as $T\to\infty$ belongs to $E_x\cap Z$.
+\item If $E_x\cap Z=\varnothing$, the second alternative of
+Theorem~\ref{th:movement} holds. Every limiting path there starts in
+$E_x$ and ends in $Z$.
+\end{enumerate}
+For $b\in M$ and $R\ge\sn b$ we have $E_b=\{b\}$. When $b\in Z$ every optimizer from
+$b$ satisfies \eqref{eq:exp} with this same $b$, with just the
+terminal exponential on the right. Uniform exponential selection on
+all initial balls holds exactly when $Z=M$.
+\end{theorem}
+
+In part \textup{(1)} each point of $E_x\cap Z$ yields a competitor
+with an exponentially small cost error. A single such competitor
+suffices to estimate every optimizer, including all ties. The theorem
+leaves open whether every common label occurs as a limit.
+\section{Estimates for the heat equation and its minimizers}\label{sec:heat}
+
+The bound on the time interval in \eqref{eq:comparison} is useful only
+if the radius $R_*$ can also be fixed independently of the initial ball
+in Theorem~\ref{th:main}. We first derive a bound for optimizers after a
+delay depending on that ball. We include the analytic details since the
+reaction may grow arbitrarily fast. We adapt the local energy argument of
+\cite[\S2, Lemma~2.1]{Lu} to keep track of the delay. For a uniform bound
+with bounded initial data see also \cite[preprint, Lemma~1.1]{PighinH}.
+
+\subsection{Comparison and compactness}
+
+The Dirichlet heat kernel and the spectral gap give
+\begin{equation}\label{eq:smoothing}
+ \norm{S_0(t)}_{H\to H}\le\ee^{-\lambda t},\qquad
+ \norm{S_0(t)}_{H\to L^\infty}\le K(1+t^{-n/4})\ee^{-\lambda t/2}.
+\end{equation}
+For the second estimate, one may use domination by the free heat
+kernel over half the time. The right side is integrable on $(0,\infty)$.
+For solutions $y_i$ of \eqref{eq:pde}, monotonicity gives
+\begin{equation}\label{eq:order}
+ \abs{y_1(t)-y_2(t)}
+ \le S_0(t-s)\abs{y_1(s)-y_2(s)}
+       +\int_s^t S_0(t-r) B\abs{u_1(r)-u_2(r)}\dr .
+\end{equation}
+Indeed the right side dominates both signs of the difference by the
+positive-part energy inequality. The same domination holds for the linear
+equation with a bounded nonnegative potential, also after reversal of the
+time direction for adjoints.
+
+We recall how \eqref{eq:order} gives the solution for the full control
+space and why weakly convergent inputs suffice in the compact
+minimizations. Bounded data permit a Lipschitz truncation of $f$ by
+\eqref{eq:order} with the second solution zero. Iteration of the heat
+integral equation gives the solution. Approximation in $H\times
+L^2(0,T;U)$ now gives a unique limit in $C([0,T];H)$. To identify it,
+put $F_0(s)=\int_0^s f(v)\,\dd v$ and
+$\mathcal E(y)=\norm{\nabla y}^2/2+\int_\Omega F_0(y)$.
+On smooth approximations with zero boundary trace, testing by $y,y_t$
+and squaring the elliptic part give
+\begin{align}
+ \tfrac12(\norm y^2)' +\norm{\nabla y}^2+\ip{f(y)}y&=\ip{Bu}y,
+                                                      \label{eq:energy}\\
+ \tfrac12\norm{y_t}^2+\mathcal E(y)'&\le\tfrac12\norm u^2,
+                 &\norm{\Lambda y}^2+\norm{f(y)}^2&\le\norm{Bu-y_t}^2 .
+                                                      \label{eq:strong}
+\end{align}
+The last inequality uses $\int f'(y)|\nabla y|^2\ge0$. The tests are
+valid by the linear estimates $y_t,\Lambda y\in L^2(0,T;H)$ for
+square-integrable forcing and initial data in $H^1_0$, obtained by
+squaring the scalar equations in a Dirichlet eigenbasis.
+
+Since $0\le F_0(s)\le sf(s)$, \eqref{eq:energy} bounds the time integral of
+$\mathcal E$ near zero. Starting \eqref{eq:strong} at a time with bounded
+energy gives common bounds in $L^\infty(\sigma,T;H^1_0)$ and
+$H^1(\sigma,T;H)$ and bounds on $\Lambda y,f(y)$ in $L^2(\sigma,T;H)$
+for every $\sigma>0$. Weak limits of the reaction agree with $f(y)$ by
+almost everywhere convergence. This proves the equation away from zero
+and the same regularity bounds for the limit. The estimate by testing
+with $y$ passes to the initial time by continuity and nonnegativity of
+the dissipative terms. In particular,
+\begin{equation}\label{eq:statebound}
+ \norm{y(t)}^2\le\ee^{-\lambda(t-s)}\norm{y(s)}^2+
+       \lambda^{-1}\int_s^t\ee^{-\lambda(t-r)}\norm{u(r)}^2\dr .
+\end{equation}
+Uniqueness follows from \eqref{eq:order} starting at positive times
+and then letting $s$ decrease to zero.
+
+On a fixed interval, strong convergence of the initial states in $H$ and
+weak convergence of the inputs in $L^2$ imply convergence of the states
+in $C([0,T];H)$. Away from zero use the preceding estimates, compact
+embedding and the time modulus from the derivative bound. At zero
+compare to the unforced solution by \eqref{eq:order}, with error at most
+$\sqrt t\,\norm{u}_{L^2(0,t;U)}$. Identification and uniqueness apply
+to each converging subsequence. The direct method now gives an optimizer
+for each $T$.
+
+\subsection{The steady problem}
+
+Write $Y(v)$ for the solution of $\Lambda Y+f(Y)=Bv$.
+To obtain it, clip $f$ at heights $\pm j$ and minimize the corresponding
+convex energy minus $\ip{Bv}Y$ on $H^1_0$. The clipped equation
+has right side in $H$ when written for $\Lambda Y$, so $Y\in H^2$.
+Testing with $Y$ and then
+using the elliptic inequality in \eqref{eq:strong} with $y_t=0$ bounds
+$\norm{Y}_{H^2}$ by $K\norm v$. Here and below we use the Dirichlet
+$H^2$ estimate on a ball. Since $H^2$ embeds compactly in
+$C(\overline\Omega)$ for $n\le3$, the clipping is inactive for large
+$j$. Monotonicity gives uniqueness and the same bounds give weak-to-strong
+continuity from $U$ to $H$. Thus $j(v)=\ell(Y(v),v)$ attains its minimum.
+The state set $M$ is compact in $H$.
+
+The map $Y:U\to D(\Lambda)$ is $C^3$ by the implicit function theorem.
+Indeed $f$ acts from $D(\Lambda)$ to $H$ with three continuous
+derivatives by the sup norm embedding, and $\Lambda+f'(Y)$ is invertible.
+At a minimizer differentiation gives
+\begin{equation}\label{eq:steady}
+     \Lambda b+f(b)=-Dp_b,\qquad
+     A_b p_b=\beta C^*(Cb-z),\qquad u_b=-B^*p_b .
+\end{equation}
+All three components are bounded in spatial sup norm, and $b,p_b$ in
+$H^2$. Subtracting the adjoint equations first, and then the state
+equations, gives
+\begin{equation}\label{eq:graph}
+ \norm{p_b-p_c}_{H^2}+\norm{b-c}_{H^2}+\sn{u_b-u_c}
+                     \le K\norm{b-c},\qquad b,c\in M .
+\end{equation}
+For the first difference the source is $\beta C^*C(b-c)+
+(f'(c)-f'(b))p_c$. This proves compactness of the whole graph, including
+the stated stronger norms.
+
+\subsection{A common bound after a bounded time}
+
+Comparison with the zero input gives only
+$\int_0^T\norm u^2\dt\le 2J_T(x,0)\le K(T+\norm x^2)$
+by \eqref{eq:statebound}. For a local estimate we set the input
+to zero on a selected interval.
+
+\begin{lemma}\label{lem:local}
+There is a data constant $K_0\ge1$ such that every optimizer from $x\in H$
+satisfies
+\begin{align}
+ \sup_{0\le t\le T}\norm{y(t)}^2+
+       \sup_{\substack{I\subset[0,T]\ \mathrm{interval}\\ |I|\le1}}
+       \int_I\norm u^2\dt &\le K_0(1+\norm x^2),\label{eq:local}\\
+ \int_0^s(\norm y^2+\norm u^2)\dt &\le K_0(1+s+\norm x^2),
+                        \qquad 0\le s\le T .\label{eq:prefixenergy}
+\end{align}
+The controls are uniformly bounded in space and time on bounded initial
+$H$-balls.
+\end{lemma}
+
+\begin{proof}
+Extend $a(t)=\norm{u(t)}^2$ by zero and put
+$k_0(s)=\int_\R\ee^{-\lambda|s-t|}a(t)\dt$. If we set the control to
+zero on $[l,r]$, the new cost on that interval is at most
+$K(r-l+\norm{y(l)}^2)$ by \eqref{eq:statebound}. Its original cost is
+at least $\tfrac12\int_l^r a(t)\dt$. At $r$ the state change is bounded by
+$\norm{y(l)}+\norm{y(r)}$. For $r<T$ the increase in tracking cost on
+the suffix is therefore bounded by
+\[
+ K\left(1+\norm{y(l)}^2+\norm{y(r)}^2+
+                   \int_r^T\ee^{-\lambda(t-r)}\norm{y(t)}^2\dt\right).
+\]
+This follows by expanding the two squares and using
+\eqref{eq:order}. The last integral is at most
+$K(\norm x^2+k_0(r))$ by \eqref{eq:statebound}, since an input at $s$
+is integrated over $t\ge\max(r,s)$. When $r=T$ there is no suffix
+charge. Optimality gives
+\begin{equation}\label{eq:deletion}
+ \int_l^r a(t)\dt \le K\big(1+\norm x^2+r-l+
+                  \ind_{\{l>0\}}k_0(l)+\ind_{\{r<T\}}k_0(r)\big).
+\end{equation}
+
+Let $M_L$ be the supremum of the integrals of $a$ over intervals of
+length $L\ge1$. On any such interval the integral of $k_0$ is at most
+$2M_L/\lambda$ by translation and Fubini. For an interval in $[0,T]$
+of length at most $L$, choose $l$ in the preceding interval of length
+$L$ and $r$ in the following one. Average independently, using the
+boundary itself whenever the corresponding averaging interval would
+cross it. By \eqref{eq:deletion},
+\[
+               M_L\le K(1+\norm x^2+3L)+4K M_L/(\lambda L).
+\]
+Fix $L>1+8K/\lambda$. This bounds $M_1$ and, by summing the exponential
+kernel over unit intervals, $\sup k_0$. Formula \eqref{eq:statebound}
+now gives \eqref{eq:local}. Applying \eqref{eq:deletion} on $[0,s]$
+and integrating \eqref{eq:statebound} yields \eqref{eq:prefixenergy}.
+
+For $v\in L^2(0,T;U)$ compare the optimizer with $u\pm\varepsilon v$.
+The state change is dominated by $\varepsilon$ times the linear heat
+response to $B|v|$ by \eqref{eq:order}. Its squared $L^2(0,T;H)$ norm is
+$O(\varepsilon^2)$. Dividing the cost comparison by $\varepsilon$ and
+using both signs gives
+\[
+ \left|\int_0^T\ip uv\dt\right|\le
+ \int_0^T\ip{a_0(t)}{|v(t)|}\dt,\qquad
+ a_0(t)=\beta B^*\int_t^T S_0(s-t)C^*|Cy(s)-z|\ds .
+\]
+Hence $|u|\le a_0$ almost everywhere.
+Estimates \eqref{eq:smoothing} and \eqref{eq:local} bound $\sn{a_0(t)}$
+uniformly on bounded $H$-balls.
+\end{proof}
+
+For bounded initial states, \eqref{eq:order} and \eqref{eq:smoothing}
+now bound $y$ in sup norm throughout the interval. With $x$ bounded
+only in $H$, the same bound holds from time $1/2$ onwards. From one
+unit of time we also have a bound in $H^1_0$. Indeed in the heat
+formula over the last half unit the source $Bu-f(y)$ is bounded in $H$
+and $\norm{\Lambda^{1/2}S_0(t)}\le K t^{-1/2}$. With initially bounded
+$H^1_0$ and sup norms use the initial data for the first such interval.
+These arguments give a nondecreasing bound $P(r)\ge1$ for
+\[
+         \norm{\nabla y(t)}+\sn{y(t)}+\norm{u(t)}_U
+\]
+for $t\ge1$ if $\norm x\le r$, and for $t\ge0$ if $x\in H^1_0(\Omega)$
+and $\norm{\nabla x}+\sn x\le r$. In the latter case use
+$\norm x\le |\Omega|^{1/2}r$ in Lemma~\ref{lem:local}. The control bound holds almost everywhere.
+For bounded initial states it holds at every time for the continuous
+representative obtained below.
+
+We can now fix the radius in Definition~\ref{def:comparison}.
+Put $r_M=\max_{b\in M}(\norm{\nabla b}+\sn b+\norm{u_b})$ and choose
+\begin{equation}\label{eq:capchoice}
+ R_*=1+r_M+P(r_M+\sqrt{2K_0}),\qquad
+ s_R=2+|\Omega|R^2 .
+\end{equation}
+Every optimizer from $M$ stays within the bounds of
+Definition~\ref{def:comparison} at every time. For $x\in\B_R$ and
+$T\ge s_R$, \eqref{eq:prefixenergy} gives a time in $[0,s_R-1]$
+with $\norm y\le\sqrt{2K_0}$. The suffix is optimal from that state.
+Consequently $y(t)\in\K_*$ and $\norm{u(t)}\le R_*$ on $[s_R,T]$.
+
+\subsection{Cost differences and the adjoint}
+
+When the same input is used from $x$ and $x'$, we call the second
+trajectory a replay. By contraction,
+\begin{equation}\label{eq:replay}
+ |J_T(x',u)-J_T(x,u)|
+ \le K(1+\sup_{[0,T]}\norm{y(t;x,u)}+\norm{x'-x})\norm{x'-x}.
+\end{equation}
+In particular the functions $e_T$ are equi-Lipschitz on bounded
+$H$-balls, by replaying an optimizer in each direction.
+
+For a bounded trajectory, let $p$ solve the backward equation in
+\eqref{eq:adj} with terminal value zero, without imposing the last
+identity there. It is bounded in sup norm by \eqref{eq:smoothing} and domination for
+nonnegative potentials.
+Consider increments $h,v$ of the initial state and control, with state
+increment $w$. Suppose both states have a common sup norm bound. Pairing
+the state difference with $p$ and integrating by parts gives
+\begin{align}
+ J_T(x+h,u+v)-J_T(x,u)
+ &=\ip{p(0)}h+\int_0^T\ip{u+B^*p}v\dt+\mathfrak r,\notag\\
+ |\mathfrak r|&\le K\left(\norm h^2+\int_0^T\norm v^2\dt\right).
+                                                       \label{eq:taylor}
+\end{align}
+Here $\mathfrak r$ is the time integral of
+$\tfrac12(\norm v^2+\beta\norm{Cw}^2)
+-\ip p{f(y+w)-f(y)-f'(y)w}$.
+Use \eqref{eq:order} and Young's inequality for the time convolution to
+bound $\int\norm w^2$. The pairing follows first away from the endpoints
+and then by continuity in $H$. Thus $K$ is independent of $T$. Bounded
+input variations in both signs give $u=-B^*p$ for every optimizer from
+bounded $x$.
+
+We will use two compactness consequences of the heat formulas. On
+translated windows where the states and inputs are bounded in sup norm,
+the states are precompact in $C_t C_0(\overline\Omega)$ if the left
+end has a positive margin. Here $C_0$ denotes functions vanishing on
+the boundary. Split the heat formula at a small lag $\sigma$. The
+recent part has sup norm $O(\sigma)$ and the earlier part lies in the
+image of a bounded set under $S_0(\sigma)$, relatively compact by
+smoothing. Strong continuity on the resulting compact closure and the
+heat formula give a common time modulus. The same argument applies
+backwards to $p$, including a terminal end with zero value. At an
+initial end with $x_j\to x$ in $H$ use instead \eqref{eq:order} and
+convergence of the controls to obtain convergence in $C_t H$.
+For linear forward and backward equations with bounded coefficients
+and uniform $H$ bounds on the solutions and sources, the same splitting
+gives compactness in $C_t H$ on interior windows. We shall also use the
+sup norm bound there from \eqref{eq:smoothing}.
+
+\subsection{Compact minimizations}
+
+We finish the analytic preliminaries by proving the assertions about
+Construction~\ref{const:costs}. No optimality equation is needed for the
+controls used in the comparisons.
+
+\begin{proposition}\label{prop:compact}
+The minima in \eqref{eq:exitcost} and \eqref{eq:entrycost} exist, are
+continuous in their indicated state arguments in $H$ on each initial
+ball, and have the uniform truncation error stated after
+Construction~\ref{const:costs}. The infimum of the right side of
+\eqref{eq:comparison} minus its left side, over the stated arguments,
+is attained.
+\end{proposition}
+
+\begin{proof}
+On the negative half-line, start at $b$ at times tending to $-\infty$.
+By \eqref{eq:order} the states at any fixed time are Cauchy in $H$,
+and the limit is the only bounded solution by contraction. If the
+input difference has envelope $A\ee^{-\sigma |t|}$, the state differs
+from $b$ by at most $K\ee^{\sigma t}$ there. On the positive half-line
+the corresponding estimate is $K_R\ee^{-\sigma' t}$ for
+$\sigma'=\min(\sigma,\lambda)/2$. Thus the tails of the excess integrals
+are absolutely and uniformly exponentially small. On the truncated
+negative interval, replacing the initial value by $b$ costs at most
+$K\ee^{-\sigma L}$ by \eqref{eq:replay}. Any truncated control extends by
+$v=0$ on the omitted tail.
+
+The closed convex set of increments satisfying either envelope is
+weakly compact in time $L^2$. On finite intervals the control cost is
+weakly lower semicontinuous, and the state cost is continuous by the
+weak-input convergence result in \S3.1. The truncation estimates pass lower
+semicontinuity to the full costs. On a fixed truncated interval a change
+of $x$ or $b$ changes the cost by a common modulus for all allowed $v$,
+by \eqref{eq:graph} and \eqref{eq:order}. The same holds on the whole
+half-line by truncation. Taking the minima proves continuity.
+
+For \eqref{eq:comparison} use $\K_*$ compact in $H$ and put all inputs
+on $[0,4k^2]$ with the stated norm bound. The integrand
+$\ell-m-(2/k)\delta^2$ at fixed $y$ is a supremum over $b\in M$ of
+quadratic functions of $u$ with common quadratic coefficient
+$1/2-2/k>0$. Its integral is convex and norm-continuous in the input,
+hence weakly lower semicontinuous. Strong convergence of the states
+allows their replacement by the limiting state in this integral.
+The error from moving the integration endpoint tends to zero by the
+uniform bounds. All other terms are continuous. For any $b\in M$
+choose $x=c=b$, $u\equiv u_b$ and $y\equiv b$. Then
+$\J(0,t)=\D(0,t)=0$ and the endpoint terms cancel.
+Thus $\mathcal C_k(g)$ holds exactly when this minimum is zero.
+\end{proof}
+\section{Recovering a single steady state from distances}\label{sec:obs}
+
+A bound on $d(y(t))$ allows its nearest label to change at every time.
+We show that the state and adjoint equations restrict these changes.
+The argument in this section is local in time. It applies to bounded
+solutions of \eqref{eq:pde} and the differential and control equations
+in \eqref{eq:adj}, with no condition on the terminal adjoint.
+
+For such a solution put
+\[
+ j_t=\min_{b\in M}\big(\norm{y(t)-b}+\norm{p(t)-p_b}\big).
+\]
+All constants below can be chosen uniformly under a fixed spatial
+sup norm bound for the triple. By \eqref{eq:graph},
+\begin{equation}\label{eq:joint}
+ \norm{p(t)-p_b}\le K(j_t+\norm{y(t)-b})\qquad (b\in M).
+\end{equation}
+Applying \eqref{eq:order} with the steady input and using Gronwall's
+inequality on an interval of length at most one, we obtain
+\begin{align}
+ \sup_{t\le r\le t+h}\norm{y(r)-b}
+  &\le K\left(\norm{y(t)-b}+\int_t^{t+h} j_s\ds\right),\notag\\
+ \norm{y(t+h)-y(t)}
+  &\le K\left(d_t+\int_t^{t+h}j_s\ds\right),\qquad 0\le h\le1 .
+                                                        \label{eq:step}
+\end{align}
+In the second line take a nearest state at $t$. In particular a uniform
+bound on $j_t$ gives at most linear accumulation of displacement on
+longer intervals.
+
+\subsection{Complete solutions in the steady set}
+
+First suppose $y(t)\in M$ on the entire real line, and let $p^0(t)=p_{y(t)}$.
+Subtraction of \eqref{eq:steady} gives
+\begin{equation}\label{eq:inset}
+         y'=-D(p-p^0),\qquad p'=A_{y(t)}(p-p^0).
+\end{equation}
+The first identity gives local Lipschitz continuity of $y$ in $H$,
+hence also of $p^0$ by \eqref{eq:graph}. Inside $\omega$, differentiating
+the steady state equation in time gives $(p^0)'=-A_{y(t)}y'$.
+The same equality holds for $p'$ by \eqref{eq:inset}. Thus $y''=0$
+inside $\omega$, while $y'=0$ inside $\OO$. All spatial tests here are
+supported inside one of the two open sets. The interface has measure
+zero, so $y''=0$ as an $H$-valued distribution in time. Boundedness
+on the line gives a constant state. Uniqueness of the bounded backward
+solution then gives $p=p^0$.
+
+For small deviations we need a linear version allowing linear growth.
+Fix $b\in M$, write $A=A_b$, $G=G_b$, and define
+\[
+             R_b=A^{-1}G,\qquad
+             V_b=\{w\in D(\Lambda):Aw=-D R_bw\}.
+\]
+This space is finite dimensional, since $A^{-1}D R_b$ is compact.
+If $b_j,c_j\in M$ tend to $b$ and $(c_j-b_j)/\varepsilon_j\to w$
+in $H$ with $\varepsilon_j\downarrow0$, the elliptic difference
+equations give
+\begin{equation}\label{eq:secants}
+ w\in V_b,\qquad
+ (p_{c_j}-p_{b_j})/\varepsilon_j\longrightarrow R_bw
+                         \quad\text{in }H^2 .
+\end{equation}
+Indeed the coefficients converge uniformly by \eqref{eq:graph}.
+Divide the adjoint equation first and the state equation second.
+
+\begin{lemma}\label{lem:linearrest}
+Suppose that $(w,q_0)'=\HH_b(w,q_0)$ on $\R$,
+$\norm{(w,q_0)(t)}\le K(1+|t|)$, and $w(t)\in V_b$ for every $t$.
+Then $w$ is constant and $q_0=R_bw$.
+\end{lemma}
+
+\begin{proof}
+The equations are $w'=-D(q_0-R_bw)$ and $q_0'=A(q_0-R_bw)$.
+On $\omega$ both $(R_bw)'$ and $q_0'$ equal $-Aw'$, by $Aw=-D R_bw$
+and the differential equations. On $\OO$ we have $w'=0$.
+As in \eqref{eq:inset}, $w=w_0+t v$ with $v\in V_b$ and $v=0$ on $\OO$. The backward equation has a unique solution
+of at most linear growth, so
+\begin{equation}\label{eq:velocity}
+ q_0(t)=R_bw(t)+A^{-1}R_bv,\qquad v=-D A^{-1}R_bv .
+\end{equation}
+Set $r=R_bv$ and $h=A^{-1}r$. Then $v+h=0$ on $\omega$ and
+$A(v+h)=(I-D)r$. Since $Ar=Gv$ vanishes on $\OO$, self-adjointness
+gives
+\[
+              \norm{(I-D)r}^2=\ip{A(v+h)}r=\ip{v+h}{Ar}=0 .
+\]
+Thus $v$ and $r$ are both supported in $\overline\omega\subset\Omega$.
+Their zero extensions form a compactly supported $H^2(\R^n)$ vector
+$F=(v,r)$ satisfying $|\Delta F|\le K|F|$. For $Z=\ee^{\tau \xi_1}F$
+in spatial coordinates $\xi$, integration by parts gives
+\[
+ \norm{\ee^{\tau \xi_1}\Delta F}_2^2
+    =\norm{(\Delta+\tau^2)Z}_2^2+4\tau^2\norm{\partial_1 Z}_2^2 .
+\]
+The cross term vanishes for smooth functions of compact support and
+hence by $H^2$ approximation. On a fixed strip containing the support,
+Poincar\'e's inequality gives a lower bound $c\tau^2\norm Z_2^2$.
+Taking $\tau$ large proves $v=r=0$. Now apply \eqref{eq:velocity}.
+\end{proof}
+
+\subsection{A uniform window estimate}
+
+The next estimate is the part of the argument where it matters that
+the state is observed relative to the entire set of optima. It requires no
+manifold structure.
+
+\begin{lemma}\label{lem:window}
+For every $0<\theta<1$ there are $L,K>0$ such that on every interval
+$[t-L,t+L]$ in the domain of a bounded solution as above,
+\begin{equation}\label{eq:window}
+             j_t\le\theta\max_{|s-t|\le L}j_s+
+                            K\int_{t-L}^{t+L}d(y(s))\ds .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise, centering the intervals at zero and taking $L=K=i\to\infty$,
+we would have solutions with
+\[
+  \varepsilon_i=j_0>0,\qquad \max_{[-i,i]}j_s\le\theta^{-1}\varepsilon_i,
+        \qquad \int_{-i}^i d(y_i(s))\ds<\varepsilon_i/i .
+\]
+Here $j_s,d_s$ refer to the $i$th solution, with state $y_i$. By \S3.4,
+compactness on fixed windows gives a complete limiting solution in $M$ in the state
+variable. By \eqref{eq:inset} and its proof this implies
+$\varepsilon_i\to0$. Take $b_i\in M$ nearest to $y_i(0)$ and, after
+extraction, $b_i\to b$. Define
+\[
+              (w_i,q_i)=(y_i-b_i,p_i-p_{b_i})/\varepsilon_i .
+\]
+By \eqref{eq:joint}--\eqref{eq:step} their norms are bounded by
+$K_\theta(1+|s|)$, using unit increments also from the left of zero.
+The equations for these differences have bounded coefficients. For
+example the coefficient multiplying $w_i$ in the backward equation is
+\[
+      \beta C^*C-p_{b_i}\int_0^1 f''(b_i+\tau(y_i-b_i))\,\dd\tau .
+\]
+On each compact time interval the coefficients converge uniformly to the
+coefficients at $b$, by interior smoothing and the bounds for the
+normalized differences. The heat formulas in the two time directions
+give a subsequence converging in $C_{\rm loc}(\R;\X)$ to a solution
+of the equation in Lemma~\ref{lem:linearrest}.
+
+The functions $d_s/\varepsilon_i$ are equicontinuous on compact
+intervals, by the time modulus of $w_i$. They converge uniformly there
+to zero by the integral bound. For any fixed $s$, nearest states $c_i$
+to $y_i(s)$ then satisfy $(c_i-b_i)/\varepsilon_i\to w(s)$. By
+\eqref{eq:secants}, $w(s)\in V_b$. Also $w(0)=0$ by the choice of
+$b_i$. Lemma~\ref{lem:linearrest} gives a zero limit, contrary to
+$\norm{w_i(0)}+\norm{q_i(0)}\ge1$.
+\end{proof}
+
+We sum the changes over unit intervals for the same bounded triples
+satisfying \eqref{eq:pde} and the differential and control equations
+in \eqref{eq:adj}, with no terminal condition. We fix the coefficient
+$K$ and profile $\psi$ of the window bound. Summation loses one power
+for power decay and gives a geometric series for exponential decay.
+
+\begin{proposition}\label{prop:recover}
+Suppose that on $[0,T]$, for the integer windows in
+\eqref{eq:wholeobs}, the integrals of $d_t$ are bounded by
+$K(\psi(l)+\psi(T-l-1))$. Take either $\psi(s)=(1+s)^{-p_0}$,
+$p_0>1$, or $\psi(s)=\ee^{-\nu s}$, $\nu>0$.
+Then \eqref{eq:exp} holds, with any nearest label at the midpoint,
+with the exponentials replaced in the power case by
+$(1+t)^{1-p_0}$ and $(1+T-t)^{1-p_0}$. In the exponential case the
+rate can decrease. On a half-line, with only the initial term in
+the hypothesis, the same conclusion holds with a single limit label
+and only the initial term in the estimate. Constants are uniform for
+a common bound on the triples and on the window integrals.
+\end{proposition}
+
+\begin{proof}
+Take $\theta=1/2$ in \eqref{eq:window} and choose $\xi>0$ with
+$\theta\ee^{\xi L}<1$. On a finite interval put
+\[
+     H_\xi(t)=\ee^{-\xi t}+\ee^{-\xi(T-t)}
+                     +\int_0^T\ee^{-\xi|t-s|}d(y(s))\ds .
+\]
+Since $H_\xi(s)\le\ee^{\xi|s-t|}H_\xi(t)$, an interior maximum
+of $j_t/H_\xi(t)$ at distance at least $L$ from both ends is bounded by
+\eqref{eq:window} after absorption. In the two end strips use boundedness.
+Hence $j_t\le K H_\xi(t)$. On the half-line apply the same argument
+on $[0,T]$ and take $T\to\infty$. Summing the convolution by unit
+intervals, with the unused final interval estimated by boundedness,
+gives the same two-sided power for $j_t$ or exponential decay with any
+rate strictly below $\min(\xi,\nu)$. Indeed for a power the ratio of
+the weights at two times is at most $(1+|t-s|)^{p_0}$.
+
+For $t\le T/2$ sum \eqref{eq:step} up to $T/2$, and for $t\ge T/2$
+sum from $T/2$ to $t$. Add the distance at the midpoint. The resulting
+estimate for $\norm{y(t)-b}$ loses one power or preserves the decreased
+exponential rate. On the half-line the same summation proves the Cauchy
+property at infinity and the limit belongs to $M$. Equation
+\eqref{eq:joint} gives the corresponding estimate for the adjoint.
+For times at least one unit from the ends, apply \eqref{eq:smoothing}
+to the state and adjoint difference equations on the preceding and
+following unit intervals, respectively. Their lower order terms are
+bounded in $H$ by the estimates just proved. This gives the asserted
+spatial sup norms, including that of the control by \eqref{eq:adj}.
+Boundedness covers the end intervals.
+\end{proof}
+\section{What initial observations imply for minimizing paths}\label{sec:rays}
+
+Assume $\cI$ throughout this section. To obtain uniform estimates on
+continuations, we use $W(x)=\limsup_{T\to\infty}e_T(x)$ on $H$.
+The argument requires no convergence of $e_T(x)$ at this stage.
+
+\subsection{The mean and a nonnegative defect}
+
+First there is a number $\rho$ such that
+\begin{equation}\label{eq:mean}
+              V_T(x)=\rho T+O(1)
+\end{equation}
+uniformly on bounded $H$-balls. Indeed let $a(T)=V_T(0)$. At a cut at
+time $T$, the state of an optimizer of length $T+S$ is bounded by
+\eqref{eq:local}. Its suffix has cost $V_S(y(T))$, differing from
+$a(S)$ by a bounded amount by \eqref{eq:replay}. In the opposite
+direction concatenate an optimizer of length $T$ and an optimal suffix.
+This proves $|a(T+S)-a(T)-a(S)|\le K$. For any $s>0$, splitting long
+times into copies of $s$ and a remainder places the lower and upper
+limits of $a(T)/T$ in $[(a(s)-K)/s,(a(s)+K)/s]$. The remainder is
+bounded since the zero input is available. Letting $s\to\infty$
+gives a common limit $\rho$ and the same intervals give
+$|a(s)-\rho s|\le K$. Use \eqref{eq:replay} for $x\ne0$.
+
+To identify $\rho$ it suffices to have one sequence of optimizers
+with $T_j\to\infty$ satisfying \eqref{eq:initialobs}. We allow initial
+states $x_j\in\B_R$ converging to $x$ in $H$. By the heat estimates
+in \S3.4, on a common subsequence the triples converge
+in $C([0,L];H\times U\times H)$ for every finite $L$. Indeed the
+backward heat equation gives compactness of $p_j$ up to time zero,
+so $u_j=-B^*p_j$ converges there as well. For the states we use
+\eqref{eq:order}. The limit is a bounded half-line solution of the
+state, adjoint and control equations. The costs and the integrals of
+the distance converge on every fixed interval.
+
+By \eqref{eq:initialobs} and Proposition~\ref{prop:recover} this
+solution tends to a steady optimal triple. Apply \eqref{eq:mean} to
+the optimizer and its optimal suffix at a fixed cut $t$. The bound
+\eqref{eq:local} on the cut state is independent of $t$ and $j$.
+Passing to the limit gives
+\[
+        \left|\int_0^t \ell(y(s),u(s))\ds-\rho t\right|\le K_R
+                        \qquad (t>0).
+\]
+Dividing by $t$ and letting $t\to\infty$ now gives $\rho=m$.
+
+We can therefore put
+\begin{equation}\label{eq:W}
+ W(x)=\limsup_{T\to\infty} e_T(x),\qquad
+          \RR(s,t)=\J(s,t)+W(y(t))-W(y(s)).
+\end{equation}
+The function $W$ is bounded and Lipschitz on bounded $H$-balls by
+\eqref{eq:mean} and \eqref{eq:replay}. Appending an optimal suffix of
+length $r>0$ to an arc on $[s,t]$ gives
+\[
+ e_{t-s+r}(y(s))\le\J(s,t)+e_r(y(t)).
+\]
+Taking the upper limit as $r\to\infty$ gives $\RR(s,t)\ge0$.
+The defect $\RR$ is additive. At $b\in M$ one can wait at
+$b$ before using any admissible input. Consequently
+\begin{equation}\label{eq:waiting}
+              e_T(b)\downarrow W(b)=\inf_{s>0}e_s(b)\le0 .
+\end{equation}
+
+\begin{definition}\label{def:ray}
+An arc is \emph{calibrated} if $\RR$ vanishes on every compact
+subinterval. A \emph{ray} is a calibrated arc on $[0,\infty)$ with
+bounded state in spatial sup norm and bounded input in
+$L^\infty(0,\infty;U)$.
+\end{definition}
+
+Calibrated arcs can be concatenated at a common state.
+The excess cost of any part is the
+difference of $W$ at its endpoints. Equivalently, the arc minimizes
+$\J(s,t)+W(y(t))$ from $y(s)$ with minimum $W(y(s))$.
+
+\begin{lemma}\label{lem:exist}
+From every $x\in\B_R$ there exists a ray with a label $b\in M$ such that
+\begin{equation}\label{eq:raypower}
+ \sn{y(t)-b}+\sn{p(t)-p_b}+\sn{u(t)-u_b}
+           \le K_R(1+t)^{-P},\qquad P=q-1=4N+1 .
+\end{equation}
+Here $p$ is the bounded backward solution on the ray.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in\B_R$. Choose $x_j$ in the dense subset for $\cI$ with
+$\norm{x_j-x}<1/j$. From the sequence for $x_j$ choose one optimizer
+with $T_j\ge2j+2$ such that
+\[
+ \int_l^{l+1}d(y_j(t))\dt\le K_R(1+l)^{-q}+1/j
+                         \qquad (l=0,\ldots,j).
+\]
+This is possible by \eqref{eq:initialobs} for finitely many windows
+at a time. The chosen sequence satisfies \eqref{eq:initialobs} for
+every fixed $l$. Take a half-line limit as in the proof of $\rho=m$.
+Proposition~\ref{prop:recover} gives \eqref{eq:raypower} for this
+limit, with constants uniform on $\B_R$.
+
+To prove calibration on $[0,s]$, fix $L>s$ and take $T_j>L$.
+Choose $b_j\in M$ nearest to $y_j(L)$. We have
+$W(b_j)\le e_{T_j-L}(b_j)$ by \eqref{eq:waiting}. By
+\eqref{eq:local} and \eqref{eq:replay} both functions have a common
+Lipschitz bound on a ball containing $b_j$ and $y_j(L)$, independent
+of $j$ and $L$. Write $\RR_j$ for the defect along the optimizer.
+By nonnegativity on $[s,L]$, additivity and optimality of the suffix,
+\begin{equation}\label{eq:latercut}
+\begin{aligned}
+ 0\le\RR_j(0,s)&\le\RR_j(0,L)\\
+ &=e_{T_j}(x_j)-W(x_j)+W(y_j(L))-e_{T_j-L}(y_j(L))\\
+ &\le e_{T_j}(x_j)-W(x_j)+K_R d(y_j(L)).
+\end{aligned}
+\end{equation}
+Since $x_j\to x$ in $H$, \eqref{eq:replay} and \eqref{eq:W} give
+$\limsup_j(e_{T_j}(x_j)-W(x_j))\le0$. At fixed $s,L$ the costs
+and states converge on $[0,L]$, so $\RR_j(0,s)\to\RR(0,s)$.
+Taking the lower limit in \eqref{eq:latercut} gives
+\[
+ 0\le\RR(0,s)\le
+ \liminf_{j\to\infty}\big(e_{T_j}(x_j)-W(x_j)\big)+K_R d(y(L))
+ \le K_R d(y(L)).
+\]
+Now $d(y(L))\to0$ by \eqref{eq:raypower}. Hence $\RR(0,s)=0$
+and $e_{T_j}(x_j)\to W(x)$ along this subsequence. The subsequence
+works for all $s\ge0$, so additivity gives calibration on every
+compact subinterval.
+\end{proof}
+
+\subsection{Continuation from a past of positive length}
+
+A ray has a unique bounded adjoint, obtained by integrating backwards
+with zero terminal data at times tending to infinity. The difference
+of two terminal prescriptions decays backwards at rate $\lambda$ in
+$H$, and \eqref{eq:smoothing} bounds the contribution of the forcing.
+On every such ray $u=-B^*p$. To see this, perturb the control by
+$\varepsilon v$ with $v$ bounded and of bounded time support. The
+state difference decays exponentially beyond the support. By
+calibration the cost change up to $t$ is at least the difference
+of the original and perturbed terminal values of $W$, tending to zero.
+In the pairing in \eqref{eq:taylor} the additional boundary term
+$-\ip{p(t)}{w(t)}$ also vanishes. Passing to infinity and using both
+signs of $\varepsilon$ gives the control identity. In particular ray
+inputs have bounded representatives in spatial sup norm.
+
+We need the following uniqueness property, also used for finite sets of
+steady optima in \cite[\S4, Lemma~4.3]{Lu}. The proof of the two
+continuation facts for the balls is included in Appendix~\ref{app:unique}.
+
+\begin{lemma}\label{lem:continuation}
+Suppose $W$ is finite and Lipschitz on bounded $H$-balls, with
+nonnegative defect. If a bounded calibrated arc of positive length
+ends at $x$, there is at most one ray from $x$. Boundedness has the
+meaning in Definition~\ref{def:ray}. In particular the only ray from
+$b\in M$ is the constant one.
+
+If in addition the conclusion of Lemma~\ref{lem:exist} holds, then
+for every family of rays with common bounds, \eqref{eq:raypower}
+holds for all its members with common constants.
+\end{lemma}
+
+\begin{proof}
+Append either ray to the arc. Both concatenations are rays after a
+time translation. Their adjoint difference on the common arc solves
+a homogeneous backward heat equation with bounded potential. It
+vanishes on $\omega$ by the control identity. Lemma~\ref{lem:unique}
+gives equality of the adjoints there on the whole domain, then equality
+of both pairs throughout their common future. The steady trajectory at
+$b$ is calibrated and supplies a past of any length.
+
+For the last assertion, use the first unit of a ray in the family
+as a past and apply
+Lemma~\ref{lem:exist} to its state at time one. The rest of the ray is
+the continuation supplied by that lemma. The bounded adjoints agree
+by uniqueness on the future. Common bounds on the first unit complete
+\eqref{eq:raypower}.
+\end{proof}
+
+Condition $\cI$ requires one observed sequence only for each start
+in a dense subset of each $\B_R$. Lemma~\ref{lem:exist} gives a ray
+from every $x\in\B_R$. Lemma~\ref{lem:continuation} extends
+\eqref{eq:raypower} to every family of rays with common bounds,
+including rays obtained by continuing bounded calibrated segments.
+\section{A polynomial observation excludes arbitrarily slow modes}\label{sec:spectral}
+
+We continue to assume $\cI$. Two issues arise at this stage. The
+quadratic form of a steady optimum may vanish at some frequencies, and
+stable eigenvalues at different optima might converge to the imaginary
+axis. We combine nonnegativity with the resolvent of $\HH_b$ to
+control an input near the beginning of its support even when the
+quadratic form has no positive lower bound on the whole line.
+
+\subsection{A causal estimate with a polynomial loss}
+
+Fix $b\in M$, abbreviate $A=A_b$, $G=G_b$, and define on the time line
+\begin{equation}\label{eq:second}
+ \T_b v(t)=\int_{-\infty}^t\ee^{-(t-s)A}Bv(s)\ds,\qquad
+ \mathcal L_b=I+\T_b^*G\T_b .
+\end{equation}
+The input space is $L^2(\R;U)$ and the state space is $L^2(\R;H)$.
+The Fourier symbol of $\mathcal L_b$ is
+\begin{equation}\label{eq:symbol}
+     Q_b(\nu)=I+K_b(\nu)^*G_bK_b(\nu),\qquad
+             K_b(\nu)=(A_b+\ii\nu)^{-1}B .
+\end{equation}
+We take $\partial_t$ to have symbol $\ii\nu$.
+
+We record the spectral facts used here. The operators $\HH_b$ are
+bounded perturbations of $\operatorname{diag}(-\Lambda,\Lambda)$ by a
+norm-continuous, uniformly bounded family, by \eqref{eq:graph}.
+For $|\Im s|$ large their resolvents have norm at most $K/|\Im s|$ by
+the Neumann series and are compact. The spectrum consists of isolated
+eigenvalues of finite algebraic multiplicity by Riesz--Schauder
+theory applied to a resolvent. At a fixed $b$, surround all
+imaginary eigenvalues by small disjoint circles enclosing no other
+spectrum. On a neighborhood in $M$ the circle integrals of the
+resolvent give continuous projections of the same finite ranks. Indeed
+the resolvents converge in norm on the contours by the resolvent
+identity, and projections less than one apart in norm have isomorphic
+ranges. Away from the circles, on the remaining bounded part of the
+imaginary axis the resolvent stays uniformly bounded as well. The
+same argument applies when the circles are absent.
+
+\begin{lemma}\label{lem:filter}
+The integer $N$ in \eqref{eq:power} is finite, independently of $\cI$.
+Under $\cI$, $Q_b(\nu)\ge0$ for every $b,\nu$. Uniformly for $b\in M$,
+$L\ge1$, and $v\in L^2(\R;U)$ supported in $[0,\infty)$,
+\begin{equation}\label{eq:filter}
+    \norm{v}_{L^2(0,L;U)}
+       \le K(1+L)^N\ip{\mathcal L_b v}v^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The local contour construction and compactness of $M$ give finiteness
+of $N$. We prove \eqref{eq:filter} in three steps.
+
+\noindent\textbf{Step 1. Nonnegativity on the line.}
+Perturb the constant ray at $b$ by a bounded input $\varepsilon v$ of
+compact positive-time support. The total change of the cost relative
+to the constant ray is nonnegative by calibration and contraction,
+as in \S5.2. In the pairing with $p_b$, the terminal term
+$-\ip{p_b}{w_\varepsilon(t)}$ vanishes as $t\to\infty$. The state increment
+$w_\varepsilon$ has time $L^2(H)$ norm and spatial and temporal sup norm
+$O(|\varepsilon|)$ by \eqref{eq:order}. Its equation gives
+$w_\varepsilon/\varepsilon\to\T_b v$ in time $L^2(H)$, since the
+nonlinear remainder has norm at most
+$K\sup_t\sn{w_\varepsilon(t)}\norm{w_\varepsilon}_{L^2(H)}$.
+Dividing the signed remainder $\mathfrak r$ of \eqref{eq:taylor} by
+$\varepsilon^2/2$ therefore gives $\ip{\mathcal L_b v}v\ge0$.
+Translation, density and complexification give this inequality on
+the line. Plancherel's theorem and continuity of \eqref{eq:symbol}
+give $Q_b(\nu)\ge0$ pointwise.
+
+\noindent\textbf{Step 2. A uniform product bound.}
+For $s=\ii\nu$, solve
+\[
+           (s+A)w+Dq_0=Bh,\qquad (A-s)q_0=Gw .
+\]
+Writing $v=h-B^*q_0$ gives $w=K_b(\nu)v$ and $Q_b(\nu)v=h$.
+The kernels of $s-\HH_b$ and $Q_b(\nu)$ correspond under these
+equations with $h=0$. In particular, a pair with $v=0$ must vanish.
+Since $Q_b(\nu)$ is identity plus compact, it is invertible off the
+imaginary eigenvalues and
+\begin{equation}\label{eq:resQ}
+ \norm{Q_b(\nu)^{-1}}\le 1+\norm{(\ii\nu-\HH_b)^{-1}} .
+\end{equation}
+
+In any one of the neighborhoods constructed above let
+$\zeta_1,\ldots,\zeta_d$ be the eigenvalues inside the circles for
+the varying $b$, counted with algebraic multiplicity. Here $d\le N$.
+The restriction to the sum of their spectral subspaces has uniformly
+bounded norm by the contour formula with integrand $s(s-\HH_b)^{-1}$.
+A resolvent estimate on this subspace follows from the adjugate formula in an
+orthonormal basis of this finite-dimensional range. The complementary
+resolvent is uniformly bounded inside the circles by analyticity and
+the boundary bound. Hence on the bounded frequency interval, off
+the spectrum,
+\[
+ \norm{(\ii\nu-\HH_b)^{-1}}
+        \le K\left(1+\prod_{j=1}^d|\ii\nu-\zeta_j|^{-1}\right).
+\]
+The projections need not be orthogonal, but their norms are uniformly
+bounded. With $\xi_j=\Im\zeta_j$, \eqref{eq:resQ} and positivity now give
+\begin{equation}\label{eq:product}
+ Q_b(\nu)\ \ge\ c\prod_{j=1}^d
+                \frac{(\nu-\xi_j)^2}{1+(\nu-\xi_j)^2}\, I .
+\end{equation}
+Indeed each factor is bounded by both $1$ and $|\ii\nu-\zeta_j|$.
+Use continuity at the excluded frequencies and $Q_b(\nu)\to I$
+uniformly at large $|\nu|$. A finite cover gives a common $c>0$.
+Only the product is used, so neither a continuous ordering nor a gap
+between the $\xi_j$ is needed.
+
+\noindent\textbf{Step 3. Causal inversion.}
+The scalar multiplier $\ii(\nu-\xi)/(1+\ii(\nu-\xi))$ acts in time by
+\[
+ (\mathcal F_\xi v)(t)=v(t)-\int_{-\infty}^t
+                         \ee^{(-1+\ii\xi)(t-r)}v(r)\dr .
+\]
+It preserves support in $[0,\infty)$. On $[0,L]$ its inverse on such
+inputs sends $h$ to $h(t)+\int_0^t\ee^{\ii\xi(t-r)}h(r)\dr$,
+as follows by substitution. This inverse has norm at most $1+L$.
+By \eqref{eq:product} the full-line norm of
+$\mathcal F_{\xi_d}\cdots\mathcal F_{\xi_1}v$ is at most
+$c^{-1/2}\ip{\mathcal L_b v}v^{1/2}$. Applying the inverses on
+$[0,L]$ proves \eqref{eq:filter}.
+\end{proof}
+
+\subsection{Truncating a bounded solution}
+
+The controls of linearized solutions may be bounded without being
+square integrable on the half-line. Under nonnegativity of the
+full-line quadratic form, \cite[Lemma~6.1]{Lu} gives uniqueness of a
+bounded linearized pair for a prescribed initial state, even with a
+time-dependent state weight. For the steady coefficients here we need
+a quantitative estimate for a nonzero residual. We use
+\eqref{eq:filter} with a cutoff and the symmetry of the kernel
+of $\mathcal L_b-I$. This kernel is
+\[
+ K(t,s)=\int_{\max(t,s)}^\infty
+       B^*\ee^{-(r-t)A}G\ee^{-(r-s)A}B\dr .
+\]
+It satisfies $K(t,s)^*=K(s,t)$ and
+$\norm{K(t,s)}\le K_1\ee^{-\lambda|t-s|}$. Hence the integral
+formula extends $\mathcal L_b$ to bounded inputs.
+
+\begin{lemma}\label{lem:cutoff}
+Let $v$ vanish on $(-\infty,0)$, with $\norm{v(t)}\le a$ for $t\ge0$.
+If $\norm{\mathcal L_b v(t)}\le e$ for $t>0$, then for $1\le L\le R$
+\begin{equation}\label{eq:cutoff}
+          \norm v_{L^2(0,L;U)}\le K(1+L)^N
+                         (a^2/R+Rae)^{1/2}.
+\end{equation}
+In particular the only bounded half-line solution of
+$(w,q_0)'=\HH_b(w,q_0)$ with $w(0)=0$ is zero.
+\end{lemma}
+
+\begin{proof}
+Let $\chi_R(t)=\chi(t/R)$ for a smooth cutoff
+equal to one up to $1$, zero from $2$ on, and between zero and one.
+By symmetry,
+\begin{align*}
+ \ip{\mathcal L_b(\chi_Rv)}{\chi_Rv}
+ &=\Re\ip{\mathcal L_b v}{\chi_R^2v}\\
+ &\quad-\tfrac12\iint_{\R^2}(\chi_R(t)-\chi_R(s))^2
+         \Re\ip{v(t)}{K(t,s)v(s)}\ds\dt
+ \ \le\ K_2(Rae+a^2/R).
+\end{align*}
+The last estimate uses
+$\int_\R|\chi_R(t+h)-\chi_R(t)|^2\dt\le h^2\norm{\chi'}_2^2/R$.
+Apply \eqref{eq:filter}.
+
+For the homogeneous system take $v=-B^*q_0$ on $[0,\infty)$.
+Then $w=\T_b v$ there, and the bounded backward solution is
+$q_0(t)=\int_t^\infty\ee^{-(s-t)A}G w(s)\ds$.
+Thus $\mathcal L_bv=0$ on the positive half-line.
+Let $R\to\infty$ at fixed $L$ in \eqref{eq:cutoff}.
+The two heat formulas give $w=q_0=0$.
+\end{proof}
+
+\subsection{Comparison with a slowly varying eigenmode}
+
+Suppose that a family of rays has common bounds as in
+Lemma~\ref{lem:continuation}. If their initial states approach $b\in M$
+in $H$, allowing $b$ to vary, then
+\begin{equation}\label{eq:close}
+       \sup_{t\ge0}\norm{y(t)-b}\longrightarrow0
+                        \quad\text{as }\norm{y(0)-b}\to0 .
+\end{equation}
+Indeed a sequence of exceptions would have a subsequence with converging
+$b$ and locally converging rays. The limit is calibrated by
+\eqref{eq:W} and continuity of the cost on fixed windows. It is the
+constant ray by Lemma~\ref{lem:continuation}. The uniform tail bound
+\eqref{eq:raypower} gives convergence of the limiting labels to that
+same steady state and proves \eqref{eq:close}.
+
+We now use perturbations of the \emph{initial state} to probe the
+spectrum. For each perturbed state it is enough to use the ray obtained
+in Lemma~\ref{lem:exist}.
+
+\begin{proposition}\label{prop:gap}
+There is $\gamma>0$ such that for all $b\in M$,
+\begin{equation}\label{eq:spectralgap}
+        \sigma(\HH_b)\cap\{s:|\Re s|<\gamma\}\ \subset\ \{0\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider a unit eigenvector $Z=(z_1,z_2)$ of $\HH_b$ with eigenvalue
+$\zeta$ in $-1\le\Re\zeta\le0$. The imaginary parts are bounded by
+the Neumann series estimate in \S6.1. Both components have uniformly
+bounded $H^2$ norms by their equations. Moreover
+\begin{equation}\label{eq:statepart}
+                  \norm{z_1}\ge c>0 .
+\end{equation}
+Indeed $(A_b-\zeta)z_2=G_b z_1$, so
+$\norm{z_2}\le\lambda^{-1}\norm{G_b}\norm{z_1}$.
+
+Let $(w_0(t),q_0(t))$ be the real or the imaginary part of
+$\ee^{\zeta t} Z$. For $\varepsilon>0$ choose a ray from
+$b+\varepsilon w_0(0)$. These initial states lie in a common bounded
+sup norm ball for $0<\varepsilon\le1$. Put
+\[
+ a=\varepsilon+\sup_{t\ge0}\norm{y(t)-b}.
+\]
+By \eqref{eq:close}, $a\to0$ uniformly over these choices.
+The adjoint difference satisfies a backward heat equation with
+potential $f'(y)$ and source
+$\beta C^*C(y-b)-(f'(y)-f'(b))p_b$, bounded in $H$ by $K a$.
+Thus $\sn{p-p_b}\le K a$ by \eqref{eq:smoothing}, and the control
+identity gives the same bound for the input difference. Applying
+\eqref{eq:order} with the initial sup norm bound then gives
+$\sn{y-b}\le K a$.
+
+Subtract the steady pair and the linear solution multiplied by
+$\varepsilon$. Write
+\[
+ W_1=y-b-\varepsilon w_0,\quad W_2=p-p_b-\varepsilon q_0,\quad
+ v=-B^*W_2 .
+\]
+With $v$ extended by zero to negative time the equations on $t>0$ are
+\begin{equation}\label{eq:remainder}
+ \begin{aligned}
+ W_1'+A_bW_1&=Bv+r_1,\qquad W_1(0)=0,\\
+ -W_2'+A_bW_2&=G_bW_1+r_2,\qquad
+          \sup_{t\ge0}(\norm{r_1(t)}+\norm{r_2(t)})\le K a^2 .
+ \end{aligned}
+\end{equation}
+Here $r_1$ is the negative Taylor remainder of $f$ at $b$.
+The reaction terms of $r_2$ are the negative Taylor remainder of
+$f'$ times $p_b$ and $-(f'(y)-f'(b))(p-p_b)$. This uses just $C^3$
+regularity on the common bounded range. From \eqref{eq:remainder},
+$\sup\norm{W_1-\T_bv}\le K a^2$. The backward formula gives
+$\norm{\mathcal L_bv(t)}\le K a^2$ on $t>0$. Hence
+Lemma~\ref{lem:cutoff} with $R=a^{-1/2}$ and $\norm v\le K a$ gives
+\begin{equation}\label{eq:track}
+ \sup_{0\le t\le L}\norm{y(t)-b-\varepsilon w_0(t)}
+       \le K\big((1+L)^N a^{5/4}+a^2\big),\qquad 1\le L\le a^{-1/2}.
+\end{equation}
+In using the forward formula here the map from the input on $[0,L]$
+in $L^2$ to the state in time sup norm has bound $(2\lambda)^{-1/2}$.
+
+Choose $r$ with $1/P<r<1/(4N)$, possible by \eqref{eq:raypower}.
+Take $L=a^{-r}$. The right side of \eqref{eq:track} is $o(a)$.
+For $t\ge L$ the difference between $y(t)$ and $y(L)$ is at most
+$2K(1+L)^{-P}=o(a)$ by \eqref{eq:raypower}. Thus
+$a\le 2\varepsilon+o(a)$ uniformly. We can now use
+$L=\varepsilon^{-r}$ in \eqref{eq:track} for all sufficiently small
+$\varepsilon$. The right side is $o(\varepsilon)$ and the oscillation
+of $y$ on $[L/2,L]$ is also $o(\varepsilon)$. Applying the argument to
+both real and imaginary parts, possibly with different rays, yields
+\begin{equation}\label{eq:noslow}
+ \sup_{L/2\le s,t\le L}|\ee^{\zeta t}-\ee^{\zeta s}|\,\norm{z_1}
+                       \longrightarrow0 \quad(L\to\infty)
+\end{equation}
+uniformly over the eigenpairs under consideration.
+
+A fixed nonzero imaginary eigenvalue contradicts
+\eqref{eq:statepart}--\eqref{eq:noslow}. For a sequence with
+$\Re\zeta\to0^-$ take $L=1/|\Re\zeta|$ and compare the
+moduli at $L/2$ and $L$. Finally, with
+$\mathbb J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$,
+$\HH_b^*\mathbb J=-\mathbb J\HH_b$ on the common domain.
+The spectrum is invariant under $\zeta\mapsto-\overline\zeta$,
+which gives \eqref{eq:spectralgap} on the other side as well.
+\end{proof}
+
+\subsection{Exponential convergence of rays}
+
+The zero eigenvalue may have generalized eigenvectors. The power
+already obtained on rays permits integration backwards on that
+finite-dimensional subspace. On the remaining subspace we use an
+exponentially decaying two-sided kernel. We give the details because
+the full operator $\HH_b$ need not generate a forward semigroup.
+
+\begin{lemma}\label{lem:exp-rays}
+Under $\cI$ any family of rays with common bounds has
+\begin{equation}\label{eq:exp-ray}
+     \sn{y(t)-b}+\sn{u(t)-u_b}+\sn{p(t)-p_b}
+                         \le K\ee^{-\mu t}
+\end{equation}
+with its respective limit labels $b$ and common $K,\mu>0$.
+\end{lemma}
+
+\begin{proof}
+Write $Z=(y-b,p-p_b)$ about the limit label. By
+\eqref{eq:raypower} it satisfies
+\[
+           Z'=\HH_b Z+E(t)Z,\qquad
+            \norm{E(t)}+\norm{Z(t)}\le K(1+t)^{-P}.
+\]
+Here $E$ consists of bounded multiplication operators obtained by
+taking differences of the derivatives on the segment from the steady
+pair to the current pair. Let $\Pi$ be the Riesz projection at zero,
+or zero in its absence. By \eqref{eq:spectralgap} it can be computed
+on a fixed circle, with uniform bounds on $\Pi$ and $\HH_b\Pi$.
+On its range $\HH_b$ is nilpotent of order at most $N$. In particular
+$\norm{\exp(t\HH_b)\Pi}\le K(1+|t|)^{N-1}$, where the exponential
+refers only to this range.
+
+Write $\mathcal A=\operatorname{diag}(-\Lambda,\Lambda)$.
+In a closed strip $|\Re s|\le 2\eta<\min(\gamma,\lambda)$ the operator
+\[
+ R(s)=(s-\HH_b)^{-1}(I-\Pi)
+\]
+is analytic with the removable singularity filled in. Uniformly in $b$,
+\[
+ R(s)-(s-\mathcal A)^{-1}(I-\Pi)
+            =(s-\mathcal A)^{-1}(\HH_b-\mathcal A) R(s)
+                          =O((1+|\Im s|)^{-2}).
+\]
+For bounded $s$ this follows from compactness and the contour bound
+at zero. For large imaginary part use the Neumann series.
+Fourier inversion of this difference on the imaginary axis and
+translation to $\Re s=-\eta$ for $t>0$, $\Re s=\eta$ for $t<0$,
+give a kernel bounded by $K\ee^{-\eta|t|}$. The diagonal term is the
+forward heat kernel on the first component and the negative backward
+heat kernel on the second, followed on the input side by $I-\Pi$.
+Thus the inverse Fourier kernel $K_b^\perp(t)$ of $R(\ii\nu)$ satisfies
+the same bound. Only the difference is inverted in operator norm.
+
+Choose $S>1$ and a smooth cutoff $\chi$ that is zero up to $S$ and
+one after $S+1$, with derivative bounded independently of $S$.
+For $U_0=\chi Z$, extended by zero to the line, put $H_0=\chi' Z$
+and extend $E$ by zero before $S$. On $t\ge S$,
+\begin{align}
+ (I-\Pi)U_0(t)&=[K_b^\perp*(H_0+EU_0)](t),\notag\\
+ \Pi U_0(t)&=-\int_t^\infty \exp((t-s)\HH_b)\Pi
+                        (H_0+EU_0)(s)\ds .                   \label{eq:tails}
+\end{align}
+The first identity follows by Fourier transformation on the complement.
+One can first cut off at late times, then pass in $L^2$ since the
+derivative of the added cutoff times $U_0$ tends to zero there.
+The second identity follows by integration on the finite-dimensional
+range, since $(1+t)^{N-1}\norm{Z(t)}\to0$.
+
+In both norms $\sup_{t\ge S}\ee^{a(t-S)}\norm{U_0(t)}$, $a=0,\eta/2$,
+the operator acting on $U_0$ on the right of \eqref{eq:tails} has norm at
+most
+\[
+           K(1+S)^{-P}+K\int_0^\infty
+                         (1+r)^{N-1}(1+S+r)^{-P}\dr .
+\]
+This tends to zero. Take $S$ so the norm is below $1/2$. The part due
+to $H_0$ is uniformly bounded in both norms. The solution in the
+exponentially weighted space equals the given bounded solution by
+uniqueness in the unweighted space. This gives exponential decay in
+$\X$. Use the heat formulas over adjacent units as in
+Proposition~\ref{prop:recover} for \eqref{eq:exp-ray}.
+\end{proof}
+\section{A quadratic cost bound for arbitrary controlled arcs}\label{sec:coercive}
+
+We now pass from the exponential decay of rays to the comparison in
+Definition~\ref{def:comparison}. We still assume $\cI$. The main point
+is to estimate an arc with small positive defect by comparison with
+a ray from the same initial state. We will obtain a constant independent
+of the duration of the arc.
+
+\subsection{An estimate relative to the initial displacement}
+
+Use $Y_b=(b,p_b)$ for the steady pair in $\X$ and $Y=(y,p)$ for a
+state and its adjoint in this section. The limit label of a ray from
+$x$ may differ from a nearest label to $x$. We need to bound both
+this difference and the coefficient in \eqref{eq:exp-ray}. We adapt
+the normalization in \cite[\S6.3]{Lu} to allow motion of the limit
+label as the initial state varies.
+
+\begin{lemma}\label{lem:relative}
+For any family of rays with common bounds, there exist $K,\sigma>0$
+such that for each ray with initial state $x$ and limit label $c$,
+\begin{equation}\label{eq:relative}
+       \norm{c-b}+\sup_{t\ge0}\ee^{\sigma t}\norm{Y(t)-Y_c}
+                           \le K\norm{x-b}\qquad(b\in M).
+\end{equation}
+In particular, on every bounded initial sup norm ball,
+\begin{equation}\label{eq:affine}
+        |W(x)-W(b)-\ip{p_b}{x-b}|\le K\norm{x-b}^2\qquad(b\in M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $0<\sigma<\min(\gamma,\mu)$ in
+\eqref{eq:spectralgap} and \eqref{eq:exp-ray}. Suppose the left
+side of \eqref{eq:relative} is $\varepsilon_i>0$ for rays $Y_i$ and
+labels $b_i,c_i$, with $\norm{x_i-b_i}=o(\varepsilon_i)$.
+It is uniformly bounded, so after extraction $x_i,b_i\to b\in M$.
+The compactness and uniqueness used in \eqref{eq:close} give
+$Y_i\to Y_b$ locally in $C_t\X$ and $c_i\to b$. By \eqref{eq:exp-ray}
+and $\sigma<\mu$ this implies $\varepsilon_i\to0$.
+
+The pairs $(Y_i-Y_{b_i})/\varepsilon_i$ are uniformly bounded in
+$\X$ by the normalization in \eqref{eq:relative} and the graph
+estimate \eqref{eq:graph}. Their equations have bounded coefficients
+converging to those at $b$ away from time zero. On fixed time intervals
+we have compactness in $C_t\X$, by the two heat formulas, including
+at zero since the normalized state initial values tend to zero.
+To pass through time zero in the integral equations, one may first
+omit an interval of length $\tau$ there, whose bounded source contributes
+$O(\tau)$ in $H$. Every subsequential limit solves the bounded
+homogeneous system of Lemma~\ref{lem:cutoff} with zero initial state.
+It therefore vanishes. At any fixed $t$, comparison with $Y_{c_i}$
+now gives
+\[
+          \limsup_i\norm{c_i-b_i}/\varepsilon_i\le\ee^{-\sigma t}.
+\]
+Thus the ratio tends to zero.
+
+It follows that there are $t_i\to\infty$ with
+$\ee^{\sigma t_i}\norm{Y_i(t_i)-Y_{c_i}}\ge\varepsilon_i/2$.
+The pairs
+\[
+       \frac{\ee^{\sigma t_i}}{\varepsilon_i}
+                        (Y_i(t_i+s)-Y_{c_i})
+\]
+converge along a subsequence on compact windows to a solution
+$Z'=\HH_b Z$ on $\R$ with $\norm{Z(s)}\le\ee^{-\sigma s}$ and
+$\norm{Z(0)}\ge1/2$. This is impossible. The resolvent on
+$\Re s=-\sigma$ is uniformly bounded by \eqref{eq:spectralgap}
+and the Neumann series estimate in \S6.1. Multiply $\ee^{\sigma t}Z$ by a
+smooth cutoff $\chi(t/L)$ supported in $[-2L,2L]$ and one on $[-L,L]$.
+By Plancherel the $L^2$ norm of this product is at most a constant times
+$\norm{\chi'(t/L)\ee^{\sigma t}Z/L}_{L^2}=O(L^{-1/2})$.
+The differentiation is legitimate by interior heat regularity.
+This proves \eqref{eq:relative}.
+
+For the upper bound in \eqref{eq:affine}, replay the steady input $u_b$
+from $x$ and apply nonnegativity of the defect. For the lower bound,
+take a ray from $x$ given by Lemma~\ref{lem:exist}, with adjoint
+$p$, and replay its input from $b$. Use calibration of the ray from
+$x$. In both comparisons the difference of endpoint values of
+$W$ tends to zero by contraction. Formula \eqref{eq:taylor} applies
+with bounded adjoint and vanishing limiting boundary term. It gives
+\[
+ W(b)+\ip{p(0)}{x-b}-K\norm{x-b}^2
+    \le W(x)\le W(b)+\ip{p_b}{x-b}+K\norm{x-b}^2 .
+\]
+Now $\norm{p(0)-p_b}\le K\norm{x-b}$ by \eqref{eq:relative}
+and \eqref{eq:graph}.
+\end{proof}
+
+\subsection{A contraction estimate on one interval}
+
+For a controlled arc on $[0,L]$ continue from $y(L)$ by a ray of
+Lemma~\ref{lem:exist}. Let $p$ be the bounded backward adjoint on the
+concatenation. The concatenation need not be calibrated before $L$.
+If $\sn{x}$ and $\norm u_{L^\infty(0,L;U)}$ are bounded by a fixed
+constant, the whole trajectory is bounded in the same types of norms
+by \eqref{eq:order}, \eqref{eq:smoothing} and the ray bounds.
+We claim
+\begin{equation}\label{eq:gradient}
+       \int_0^L\norm{u+B^*p}^2\dt\le K\RR(0,L).
+\end{equation}
+In fact vary the input before $L$ by $-\tau(u+B^*p)$, keeping the
+same future input. For $0\le\tau\le1$ the states remain uniformly
+bounded. At every time beyond $L$ the original defect is $\RR(0,L)$
+and the varied one is nonnegative. Beyond $L$ the state difference
+decays exponentially. Hence the integral of the cost difference
+converges, the difference of terminal values of $W$ tends to zero
+and so does the terminal pairing with $p$. The limiting cost change
+is at least $-\RR(0,L)$. Its upper bound by \eqref{eq:taylor} is
+$(-\tau+K\tau^2)\int_0^L\norm{u+B^*p}^2\dt$. Fixing a small positive
+$\tau$ proves \eqref{eq:gradient}.
+
+\begin{lemma}\label{lem:block}
+Fix a bound on the initial sup norm and the essential supremum
+of the $U$-norm of the input.
+There exist $L\ge1$, $\varepsilon,\kappa>0$ and $K<\infty$ such that
+every arc of length $L$ within the bounds and with $d_0\le\varepsilon$
+satisfies
+\begin{equation}\label{eq:block}
+         d_L^2+\kappa\D(0,L)\le\tfrac12 d_0^2+K\RR(0,L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each initial state use a reference ray from Lemma~\ref{lem:exist},
+denoted by tildes. By \eqref{eq:relative} and the control identity,
+\[
+     d(\widetilde y(L))\le K_1\ee^{-\sigma L}d_0,\qquad
+     \widetilde\D(0,L)\le K_1^2 d_0^2 .
+\]
+Choose $L$ large and then $\kappa>0$ small so that the left side of
+\eqref{eq:block} on these rays is at most $d_0^2/8$.
+
+If the conclusion fails, take violating arcs with $d_0\le1/i$ and
+$K=i$. Choose a nearest $b_i$ to $x_i$, pass to $b_i\to b$, and put
+\[
+          a_i=d(x_i)+\norm{u_i-u_{b_i}}_{L^2(0,L;U)} .
+\]
+By \eqref{eq:order} the left side of \eqref{eq:block} is at most
+$K_L a_i^2$. Thus $a_i>0$ and $\RR_i(0,L)=o(a_i^2)$. The $a_i$ are
+bounded. By \S3.1, weak convergence of inputs along a subsequence
+gives strong state convergence. The limiting arc from $b$ has zero defect by lower
+semicontinuity. Appending a ray gives a ray from $b$, hence a constant
+by Lemma~\ref{lem:continuation}. The vanishing defects imply convergence
+of the costs, so the input norms converge as well. This gives $a_i\to0$.
+
+Continue the arcs as in \eqref{eq:gradient}. On $[0,L]$ we have
+$\norm{y_i-b_i}\le K_L a_i$ and hence on $[L,\infty)$ the same bound
+by \eqref{eq:relative} for the appended rays. The backward heat formula
+gives $\norm{p_i-p_{b_i}}\le K_L a_i$ on the whole half-line.
+The reference rays from $x_i$ satisfy the same bounds. Therefore
+\[
+      (w_i,q_i)=(y_i-\widetilde y_i,p_i-\widetilde p_i)/a_i
+\]
+are uniformly bounded on the half-line and $w_i(0)=0$.
+Their equations are the linear difference equations for the two
+pairs, with the additional term $B(u_i+B^*p_i)/a_i$ in the state
+equation before $L$. By \eqref{eq:gradient} this term tends to zero
+in time $L^2(H)$. Its heat integral tends uniformly to zero on bounded
+intervals. All other sources are bounded in $H$. Thus there is
+compactness in $C_t\X$ on fixed intervals, including at zero.
+The bounded coefficients tend to those at $b$ almost everywhere
+after extraction, since the unscaled pairs converge in local time
+$L^2(\X)$. This suffices in the heat formulas by strong convergence
+of the normalized pairs and dominated convergence.
+
+Lemma~\ref{lem:cutoff} gives a zero limit on the half-line. Hence on
+$[0,L]$ the state difference is $o(a_i)$ uniformly in $H$, and the
+input difference is $o(a_i)$ in $L^2$ by \eqref{eq:gradient}.
+But $\norm{\widetilde u_i-u_{b_i}}_{L^2(0,L;U)}\le K_L d(x_i)$
+by \eqref{eq:relative}, so $a_i\le (1+K_L)d(x_i)+o(a_i)$.
+The distances in \eqref{eq:block}, using $\sqrt{\D}$ for the integral
+distance, are Lipschitz in these norms. Its left side is thus at most
+$d(x_i)^2/8+o(d(x_i)^2)$, a contradiction.
+\end{proof}
+
+\subsection{Summing over the entire arc}
+
+The remaining difficulty is to bound the number of blocks starting
+away from $M$. The defect is additive, and an arc with sufficiently small
+defect over a long fixed interval must end close to $M$.
+
+\begin{proposition}\label{prop:global}
+Assume $\cI$. Given any bound on $\sn x$ and
+$\norm u_{L^\infty(0,t;U)}$, there is a constant independent of $t$
+such that
+\begin{equation}\label{eq:global}
+                       \D(0,t)\le K(d_0^2+\RR(0,t)).
+\end{equation}
+Consequently $\mathcal C_k(W|_M)$ holds for every sufficiently large
+integer $k$.
+\end{proposition}
+
+\begin{proof}
+Extend the arc at $t$ by a ray of Lemma~\ref{lem:exist}.
+The extension adds no defect and has common bounds on the state
+and input. Apply Lemma~\ref{lem:block} with bounds large enough for
+the starting states and inputs of all blocks on these extended paths.
+Fix the resulting $L,\varepsilon,\kappa$.
+
+We first show that for some $H_0>1$ and $\tau>0$,
+\begin{equation}\label{eq:large}
+   s\ge H_0,\quad d_s>\varepsilon
+                 \quad\Longrightarrow\quad\RR(s-H_0,s)\ge\tau .
+\end{equation}
+A zero-defect arc with the same bounds can be continued at its end by
+a ray with common bounds. By Lemma~\ref{lem:continuation} its distance
+to $M$ at time $r$ from the start is uniformly small for $r$ large.
+Choose $H_0$ so this distance is less than $\varepsilon/2$ at
+$r=H_0-1$. If \eqref{eq:large} fails, take arcs with defect tending
+to zero and omit their first unit. The new starting states are
+precompact in $H$, by the heat formula with bounded $H$ sources
+and bounded states. By weak input compactness and \S3.1, we
+obtain a limit on the remaining interval with zero defect and distance at least
+$\varepsilon$ at its endpoint. This contradicts the choice of $H_0$.
+
+Partition up to the first multiple of $L$ at or beyond $t$. Among
+the grid points $iL$ the number with $d_{iL}>\varepsilon$ is at most
+$K(1+\RR(0,t))$, since the intervals in \eqref{eq:large} have overlap
+at most $2+H_0/L$. For a block starting at any such point
+\eqref{eq:block} holds with a bounded additive error by the common
+bounds. At all other points it holds as stated. Summing and dropping
+the nonnegative intermediate squared distances gives
+$\D(0,t)\le K(1+\RR(0,t))$. If $d_0^2+K_2\RR(0,t)\le\varepsilon^2$,
+where $K_2\ge1$ dominates the defect coefficient in \eqref{eq:block},
+induction keeps all grid distances at most $\varepsilon$. The sum
+then gives \eqref{eq:global} without any additive error. In the
+remaining case the previous bound implies \eqref{eq:global} by
+enlarging the constant.
+
+Substitute \eqref{eq:affine} at both endpoints of \eqref{eq:global},
+using $d_0\le\norm{x-b}$. This yields
+\begin{equation}\label{eq:alllengths}
+ c_0\D(0,t)\le \J(0,t)-P_b^g(x)+P_c^g(y(t))
+                    +K_3(\norm{x-b}^2+\norm{y(t)-c}^2)
+\end{equation}
+for $g=W|_M$, some $c_0>0$ and all $b,c\in M$. Taking the fixed
+bounds in Definition~\ref{def:comparison}, then $2/k\le c_0$ and
+$k\ge K_3$, proves the assertion.
+\end{proof}
+\section{From the bounded comparison to the steady geometry}\label{sec:geometry}
+
+We now assume only $\mathcal C_k(g)$ for one $k\ge8$ and one
+$g\in C(M)$. We first remove the restriction on duration. Applying
+the resulting inequality to periodic inputs close to a steady input
+will determine both the smoothness of $M$ and the possible degeneracy
+of the operator $Q_b(\nu)$ in \eqref{eq:symbol}.
+
+\subsection{Moving the cuts}
+
+For the extension in time we will use arcs with $y(s)\in\K_*$ for all
+$s$ and $\norm{u(s)}\le R_*$ almost everywhere. In particular,
+\eqref{eq:capchoice} ensures these bounds after time $s_R$ on any
+optimizer from $\B_R$.
+
+\begin{lemma}\label{lem:extend}
+On every such arc, for any $s\le t$ and $b,c\in M$,
+\begin{equation}\label{eq:extended}
+ \frac1k\D(s,t)\le \J(s,t)-P_b^g(y(s))+P_c^g(y(t))
+             +k\big(\norm{y(s)-b}^2+\norm{y(t)-c}^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $L=4k^2$. For $r\in(0,L)$ cut at all points of $s+r+L\mathbb Z$
+in $(s,t)$. Apply \eqref{eq:comparison} on the pieces, taking the
+same nearest label on the two sides of each interior cut. The affine
+terms there cancel. The sum of the extra charges is $2k$ times the
+sum of $d_v^2$ over the cuts $v$. Its average over $r$ is
+\[
+             \frac{2k}{L}\int_s^t d_v^2\,\dd v
+                            \le\frac{1}{2k}\D(s,t).
+\]
+This proves \eqref{eq:extended}, with room in its coefficient.
+No choice of nearest labels as a measurable function is required.
+\end{proof}
+
+On a periodic response of period $L_0$ within the same bounds,
+repeat \eqref{eq:extended} over many periods and divide by their
+number. The endpoint charges disappear, so
+\begin{equation}\label{eq:period}
+                \J(0,L_0)\ge k^{-1}\D(0,L_0).
+\end{equation}
+Only periodic responses close to $S$ are needed below.
+
+\subsection{Quadratic growth and the tangent directions}
+
+For a steady input $v$, retain the notation $Y(v)$ and $j(v)$ from
+Section~\ref{sec:heat}. Put $M_U=\{u_b:b\in M\}$. The frequency
+operators in \eqref{eq:symbol} are defined by the steady data alone.
+At zero frequency we take the kernel in the real space $U$.
+
+\begin{proposition}\label{prop:geometry}
+If $\mathcal C_k(g)$ holds, $M_U$ and $M$ are finite disjoint unions
+of compact, finite-dimensional $C^2$ submanifolds without boundary.
+The state map identifies the two unions. At $b\in M$,
+\begin{equation}\label{eq:tangent}
+ N_b:=\ker Q_b(0)=T_{u_b}M_U,\qquad T_bM=K_b(0)N_b .
+\end{equation}
+On each component $g$ has differential $\dd g_b(v)=\ip{p_b}v$.
+There is $c>0$ such that
+\begin{equation}\label{eq:Qbound}
+                 Q_b(\nu)\ge c\,\frac{\nu^2}{1+\nu^2}I
+                         \qquad(b\in M,\ \nu\in\R).
+\end{equation}
+The only possible imaginary eigenvalue of $\HH_b$ is zero.
+At zero every Jordan block has length two, and the number of such
+blocks is $\dim T_bM$.
+\end{proposition}
+
+\begin{proof}
+We first identify the tangent directions, then estimate the
+frequency response to periodic inputs and finally determine the
+Jordan blocks at zero.
+
+\noindent\textbf{Step 1. Local graphs of steady optima.}
+By \eqref{eq:capchoice}, the constant response to $v$ near $M_U$
+is within the bounds in Lemma~\ref{lem:extend}, by continuity of
+$Y$ into $H^2$. Thus \eqref{eq:period} gives
+\begin{equation}\label{eq:growth}
+                j(v)-m\ge k^{-1}\dist_U(v,M_U)^2 .
+\end{equation}
+Twice differentiating the steady equation and pairing the second
+derivative with $p_b$ gives $Y'(u_b)=K_b(0)$ and $j''(u_b)=Q_b(0)$.
+This self-adjoint nonnegative Hessian is identity plus compact.
+Its kernel $N_b$ is finite dimensional and its restriction to $N_b^\perp$
+has a bounded inverse. By the implicit function theorem, the equation
+$P_{N_b^\perp}\nabla j(v)=0$, with $P_{N_b^\perp}$ the orthogonal
+projection, gives the local $C^2$ graph
+\[
+ v(h)=u_b+h+\psi(h),\quad h\in N_b,\quad
+ \psi(h)\in N_b^\perp,\qquad \psi(0)=0,\quad\psi'(0)=0 .
+\]
+Every nearby steady optimum lies on the graph.
+
+Set $j_0(h)=j(v(h))-m$. We have $j_0''(0)=0$. For small $h$, any
+nearest optimum to $v(h)$ is on the graph, say at $h_*$. Indeed
+$u_b$ is a competitor for this distance, so $h_*\to0$ as $h\to0$.
+Since $j_0(h_*)=0$ and $j_0'(h_*)=0$, \eqref{eq:growth} gives
+\[
+ k^{-1}\norm{h-h_*}^2\le j_0(h)
+          \le\tfrac12\sup_{[h_*,h]}\norm{j_0''}\,\norm{h-h_*}^2 .
+\]
+The upper coefficient is smaller than $1/k$ in a sufficiently small
+neighborhood. Thus $h=h_*$. The whole graph consists of optima.
+
+Since $B$ is injective, $Y$ is one-to-one and its derivative is
+injective on the tangent space. Projection onto the finite-dimensional
+image of that derivative gives local coordinates by the inverse function
+theorem. Compactness of $M_U$ by \eqref{eq:graph} gives a global
+homeomorphism onto $M$. A finite cover by connected coordinate
+neighborhoods gives finiteness of the components and proves
+\eqref{eq:tangent}. By \eqref{eq:comparison} at $t=0$, $x=b$,
+and then with $b,c$ interchanged,
+\begin{equation}\label{eq:primitivejet}
+               |g(c)-g(b)-\ip{p_b}{c-b}|\le K\norm{c-b}^2 ,
+\end{equation}
+where \eqref{eq:graph} allows the use of $p_b$ in both bounds.
+This proves the assertion about $\dd g$.
+
+\noindent\textbf{Step 2. Periodic variations.}
+Let $\nu>0$, $h\in U_{\C}$ and $v(t)=\Re(\ee^{\ii\nu t}h)$.
+Use the input $u_b+\tau v$ and its periodic response $y_\tau$.
+Existence and uniqueness follow from the strict contraction of the
+state over one period by \eqref{eq:order}. The bounded solution from
+the infinite past differs from $b$ by $O(|\tau|)$ in spatial sup
+norm by \eqref{eq:smoothing}. Its $H^1_0$ difference has the same
+order by the heat formula on the last unit. Hence for small $|\tau|$
+the strict margin in \eqref{eq:capchoice} applies. The equation for
+the difference gives, uniformly in $t$ in $H$,
+\[
+ y_\tau=b+\tau\Re(\ee^{\ii\nu t}K_b(\nu)h)+O(\tau^2).
+\]
+In fact the Taylor remainder is uniformly $O(\tau^2)$ as a source,
+and the linear equation with generator $-A_b$ contracts.
+
+Write $L_0=2\pi/\nu$. Pairing with $p_b$ as in \eqref{eq:taylor},
+now with canceling periodic endpoints, gives
+$\J(0,L_0)/L_0=\tau^2\ip{Q_b(\nu)h}h/4+o(\tau^2)$.
+The ratio $\delta(y_\tau,u_b+\tau v)^2/\tau^2$ tends to the squared
+distance of the first variation to the tangent space of $S$. To see this,
+a nearest point lies within $O(|\tau|)$ of the base point, so its
+normal graph error is $O(\tau^2)$. The reverse estimate follows by
+testing the tangent projection lifted to the graph. The estimates
+are uniform for bounded first variations at the fixed base point.
+Averaging the real harmonic over a period gives a factor $1/2$.
+With the tangent spaces complexified, \eqref{eq:period} becomes
+\begin{equation}\label{eq:Qdist}
+ \ip{Q_b(\nu)h}h\ge \frac2k
+  \dist^2\left((K_b(\nu)h,h),\{(K_b(0)v,v):v\in(N_b)_{\C}\}\right).
+\end{equation}
+
+The distance on the right controls both $\norm{h_\perp}$ and
+$\norm{(K_b(\nu)-K_b(0))h}$ up to a uniform factor. Here $h_\perp$ is
+the component orthogonal to $(N_b)_{\C}$. On the tangent component use
+\[
+       (K_b(\nu)-K_b(0))v=-\ii\nu(A_b+\ii\nu)^{-1}K_b(0)v .
+\]
+For $|\nu|\le L_1$ and unit $v\in(N_b)_{\C}$ we have
+$\norm{(A_b+\ii\nu)^{-1}K_b(0)v}\ge c_{L_1}>0$. This follows
+from injectivity and compactness of the unit tangent bundles over the
+finitely many components. The contribution of $h_\perp$ is bounded by
+$K\norm{h_\perp}$. For $|\nu|$ large, $Q_b(\nu)\to I$ uniformly.
+This proves \eqref{eq:Qbound} using conjugation for negative frequencies
+and nonnegativity of the steady Hessian at zero.
+
+\noindent\textbf{Step 3. The zero eigenvalue.}
+The kernel correspondence in Step~2 of the proof of
+Lemma~\ref{lem:filter} uses only the algebra of \eqref{eq:generator}
+and \eqref{eq:symbol}. By \eqref{eq:Qbound} there are no nonzero
+imaginary eigenvalues. For $s$ near zero
+put
+\[
+              \mathcal Q(s)=I+B^*(A_b-s)^{-1}G_b(A_b+s)^{-1}B .
+\]
+Elimination in $(s-\HH_b)(w,q_0)=(h_1,h_2)$ gives
+\[
+ w=(A_b+s)^{-1}(h_1+Bv),\quad
+ q_0=(A_b-s)^{-1}(G_bw-h_2),\quad v=-B^*q_0 .
+\]
+Thus $\mathcal Q(s)v=B^*(A_b-s)^{-1}
+(h_2-G_b(A_b+s)^{-1}h_1)$. At $s=\ii\nu\ne0$,
+\eqref{eq:Qbound} bounds the full resolvent by $K|\nu|^{-2}$ near
+zero. Therefore a zero Jordan block has length at most two.
+
+The compression of $\mathcal Q'(0)$ to the kernel at zero vanishes.
+Indeed $\mathcal Q(\ii\nu)\ge0$ on both sides and the scalar forms
+on kernel vectors have a minimum at zero. Polarize their derivatives.
+For each $v_0\in(N_b)_{\C}$ we may therefore solve
+$\mathcal Q(0)v_1=-\mathcal Q'(0)v_0$. Write
+$w(s)=(A_b+s)^{-1}B(v_0+s v_1)$,
+$q_0(s)=(A_b-s)^{-1}G_b w(s)$. Then
+\[
+     (s-\HH_b)(w(s),q_0(s))
+                     =(B\mathcal Q(s)(v_0+s v_1),0)=O(s^2).
+\]
+Differentiation at zero gives a generalized eigenvector for every
+eigenvector. All the blocks have length two, and
+\eqref{eq:tangent} gives their number.
+\end{proof}
+
+\subsection{Travel inside a component}
+
+We construct a control for travel on a component with first-order
+cost determined by \eqref{eq:primitivejet}.
+
+\begin{lemma}\label{lem:slow}
+If $b,c$ lie in the same component of $M$ and $L\ge1$, there is an
+input of duration $L$ from $b$ with
+\begin{equation}\label{eq:slow}
+     \norm{y(L)-c}+\big|\J(0,L)-g(b)+g(c)\big|\le K/L .
+\end{equation}
+The constant is uniform over the components and their endpoints.
+\end{lemma}
+
+\begin{proof}
+Any two points of the same compact connected manifold here can be
+joined by a piecewise $C^1$ curve on $[0,1]$ with speed bounded
+independently of the points. Indeed one may cover the component by
+finitely many smaller coordinate balls, use straight segments in
+coordinates, and join overlapping balls through chosen common points
+along a simple chain. Use the constant curve for an isolated point.
+Let $b(t)$ be the curve traversed on $[0,L]$. By \eqref{eq:graph},
+both $b(t)$ and $p_{b(t)}$ have speed at most $K/L$ in $H$.
+Choose $u(t)=u_{b(t)}$ and set $w(t)=y(t)-b(t)$.
+By comparison with forcing $-b'$ we have $\norm{w(t)}\le K/L$.
+All states remain bounded in sup norm by \eqref{eq:order}.
+Writing $A_{b(t)}w=-b'-w'+O(|w|^2)$ with a pointwise Taylor
+remainder and pairing with $p_{b(t)}$ gives
+\[
+ \J(0,L)=-\int_0^L\ip{p_{b(t)}}{b'(t)}\dt
+         -\int_0^L\ip{p_{b(t)}}{w'(t)}\dt+O(1/L).
+\]
+The first integral with its sign is $g(b)-g(c)$. In the second,
+integration by parts bounds the endpoint term and the integral with
+the differentiated adjoint by $K/L$. This proves \eqref{eq:slow}.
+\end{proof}
+\section{Determining the free terminal costs}\label{sec:free}
+
+The comparison $\mathcal C_k(g)$ involves a charge at each end. The
+actual control problem has no charge at the terminal state. We will
+show that the normalization \eqref{eq:contact} accounts for this
+difference. Under the sign conditions in \S9.3, we prove
+\eqref{eq:prefixdepth} before identifying $g(b)$ with the unrestricted
+infimum $\inf_{T>0}e_T(b)$ in \eqref{eq:gtrue}.
+
+\subsection{Bounds for replay at a cut}
+
+We work on intervals on which $y\in\K_*$ and $\norm u\le R_*$, as
+guaranteed by \eqref{eq:capchoice} on the relevant parts of optimizers.
+Set $\mu_0=\min(1,\lambda/2)$. The constants in the next lemma use only
+these bounds and the original data. For an interval $I$ we denote
+the diameter of the states on it by $\osc_I y$.
+
+\begin{lemma}\label{lem:replaybound}
+One can choose $L_*\ge1$ with the following properties.
+\begin{enumerate}
+\item On each interval $I=[s,s+l]$, $0<l\le1$, with a preceding unit
+in the controlled arc,
+\begin{equation}\label{eq:unit}
+         \sup_I d_t+\osc_I y\le L_*\sqrt{\D(s-1,s+l)} .
+\end{equation}
+\item For a suffix $[t,T]$ of an optimizer within the stated bounds
+and $c\in M$,
+\begin{align}
+ \norm{p(t)-p_c}&\le L_*\left(\ee^{-\lambda(T-t)}
+               +\int_t^T\ee^{-\lambda(r-t)}\norm{y(r)-c}\dr\right),
+                                                        \label{eq:back}\\
+ \J(t,T)&\ge e_{T-t}(c)+\ip{p_c}{y(t)-c}
+         -L_*\left(\norm{y(t)-c}^2+H_T(t)\right),       \label{eq:suffix}\\
+ H_T(t)&=\ee^{-\mu_0(T-t)}
+             +\int_t^T\ee^{-\mu_0(r-t)}\delta(y(r),u(r))^2\dr .
+                                                        \label{eq:memory}
+\end{align}
+We put $e_0=0$. Formula \eqref{eq:back} holds also for a bounded
+adjoint with infinite future, omitting the terminal exponential.
+\item Suppose $W=\limsup e_T$ is finite and locally Lipschitz on $H$,
+and $g=W|_M$. Then
+\begin{equation}\label{eq:upperjet}
+             W(w)\le P_b^g(w)+L_*\norm{w-b}^2
+                             \qquad (w\in\K_*,\ b\in M).
+\end{equation}
+\end{enumerate}
+We take $L_*$ also to bound $\norm{w-b}$, $\norm{p_b}$ and $\norm{u_b}$
+for these $w,b$.
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{(1)}
+By taking a nearest pair in $S$
+and using \eqref{eq:graph},
+\[
+              \norm{u(t)-u_b}\le K(\delta_t+\norm{y(t)-b}).
+\]
+Thus \eqref{eq:order} and Gronwall's inequality give, for $0\le l\le2$,
+\begin{equation}\label{eq:stepdelta}
+ \sup_{r\in[t,t+l]}\norm{y(r)-b}
+              \le K\big(\norm{y(t)-b}+\sqrt{\D(t,t+l)}\big).
+\end{equation}
+Take $t$ in the preceding unit with $d_t^2\le\D(s-1,s)$ and $b$
+nearest there. This proves \eqref{eq:unit}.
+
+\noindent\textbf{(2)}
+The equation for $p-p_c$ has nonnegative potential $f'(y)$,
+terminal value $-p_c$ and source bounded in $H$ by $K\norm{y-c}$.
+This gives \eqref{eq:back}. To bound the integral there we put
+\[
+           \Delta_i^2=\int_{[t+i,t+i+1]\cap[t,T]}\delta_r^2\dr,
+                    \qquad \Delta_i\ge0,\quad i=0,1,\ldots .
+\]
+Using \eqref{eq:stepdelta} on the first unit and \eqref{eq:unit}
+on successive units, shortening the last one if necessary, we obtain
+for $t\le r\le T$
+\[
+       \norm{y(r)-c}\le K\left(\norm{y(t)-c}
+                    +\sum_{i=0}^{\lfloor r-t\rfloor} \Delta_i\right).
+\]
+Each $\Delta_i$ then appears in \eqref{eq:back} with coefficient bounded
+by $K\ee^{-\lambda i}$. Cauchy--Schwarz yields
+\begin{equation}\label{eq:back2}
+             \norm{p(t)-p_c}^2\le K(\norm{y(t)-c}^2+H_T(t)).
+\end{equation}
+Replay the suffix from $c$. The replayed state is uniformly bounded
+by \eqref{eq:order} and \eqref{eq:smoothing}. Its excess is at least
+$e_{T-t}(c)$, so \eqref{eq:taylor} gives a lower bound on $\J(t,T)$
+with linear part $\ip{p(t)}{y(t)-c}$. Apply \eqref{eq:back2} and
+Young's inequality to replace $p(t)$ by $p_c$.
+
+\noindent\textbf{(3)}
+Use the input $u_b$ from $w$ for time $L$, then an optimal suffix.
+As in \eqref{eq:W}, $W(w)\le\J(0,L)+W(y(L))$. The state tends
+exponentially to $b$. Pair the difference with $p_b$ as in
+\eqref{eq:taylor}, keeping the terminal term
+$-\ip{p_b}{y(L)-b}$. It tends to zero. The quadratic remainder bound
+is independent of $L$, proving \eqref{eq:upperjet}.
+\end{proof}
+
+\subsection{An integral estimate from the terminal end}
+
+The term $H_T(t)$ in \eqref{eq:suffix} depends on the unobserved
+future. It can be included in an integral inequality at the same
+time as the endpoint squares. With $L_*$ from Lemma~\ref{lem:replaybound}
+we put
+\begin{equation}\label{eq:rates}
+ B_*=8(1+L_*)^3,\qquad
+ \alpha_0=\min\left(\frac{\mu_0}{2},
+             \frac{1}{2B_*(1+2/\mu_0)}\right),\qquad
+ a=\alpha_0/k^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:integrate}
+Let $D_0(h)$ be absolutely continuous, nonnegative and nonincreasing
+on a compact interval $[0,h_*]$, and $f_0=-D_0'$. Suppose $g_0\ge0$,
+$D_0(0)\le B_* k^2(1+g_0)$ and almost everywhere
+\begin{equation}\label{eq:memoryineq}
+ D_0(h)\le B_*k^2\left(g_0+f_0(h)+\ee^{-\mu_0 h}+
+                       \int_0^h\ee^{-\mu_0(h-r)}f_0(r)\dr\right).
+\end{equation}
+Then
+\begin{equation}\label{eq:integrated}
+               D_0(h)\le 2 B_* k^2(g_0+\ee^{-a h}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate $(\ee^{a h}D_0(h))'=a\ee^{a h}D_0(h)-\ee^{a h}f_0(h)$
+from $0$ to $h$ and use \eqref{eq:memoryineq}. By Fubini the coefficient
+of $\int_0^h\ee^{a r}f_0(r)\dr$ in the upper bound is at most
+$aB_*k^2(1+1/(\mu_0-a))-1\le-1/2$. Dropping this term leaves
+\[
+ \ee^{a h}D_0(h)\le D_0(0)+B_*k^2
+                \big(g_0(\ee^{a h}-1)+a/(\mu_0-a)\big).
+\]
+Use $a\le\mu_0/2$.
+\end{proof}
+
+For later use we convert the limiting form of \eqref{eq:integrated}
+to the input envelopes in Construction~\ref{const:costs}. Choose
+\begin{equation}\label{eq:envelopechoice}
+ K_y=\frac{4 L_*\sqrt{2B_*}}{\alpha_0},\qquad
+                 a_*=\alpha_0/2,\qquad A_*=L_*(1+2K_y/\lambda).
+\end{equation}
+Let $U_R$ bound $\norm{u(t)}$ for optimizers from $\B_R$, as in
+Lemma~\ref{lem:local}. Take
+\begin{equation}\label{eq:entrychoice}
+                A_R=\ee^{a_*(s_R+1)}(A_*+U_R+L_*).
+\end{equation}
+These choices specify all constants needed in Section~\ref{sec:tests}.
+
+By initial and terminal limits we mean convergence of $(y,u,p)$ in
+$C([0,L];H\times U\times H)$ and of $(y,u,p)(T+\cdot)$ in
+$C([-L,0];H\times U\times H)$, respectively, for each fixed $L>0$.
+For convergent initial data in $H$ within a common $\B_R$, the
+compactness in \S3.4 applies at both ends as $T\to\infty$.
+
+\begin{lemma}\label{lem:tails}
+Let a terminal limit of optimizers, translated to $(-\infty,0]$,
+satisfy the bounds of Lemma~\ref{lem:replaybound} and
+\begin{equation}\label{eq:terminaltail}
+           \D(-\infty,-h)\le2 B_* k^2\ee^{-a h}\qquad(h\ge0).
+\end{equation}
+Then it tends to a steady label $c$ at $-\infty$ and has an
+admissible input for $F_k(c)$. An initial limit from $x\in\B_R$
+with the bounds from time $s_R$ and
+\begin{equation}\label{eq:initialtail}
+           \D(s_R+h,\infty)\le2 B_* k^2\ee^{-a h}\qquad(h\ge0)
+\end{equation}
+tends to a label $b$ at $+\infty$ and has an admissible input for
+$I_{k,R}(x,b)$.
+\end{lemma}
+
+\begin{proof}
+In the terminal case sum \eqref{eq:unit} over consecutive units going
+backwards from $-h$. The distance to $M$ tends to zero and the states
+are Cauchy at $-\infty$. For the limit $c$ this gives
+\[
+ \norm{y(-h)-c}\le L_*\sqrt{2B_*}k\,\ee^{-a h/2}
+                     \sum_{j\ge0}\ee^{-aj/2}
+                 \le K_y k^3\ee^{-a h/2}.
+\]
+We used $1-\ee^{-a/2}\ge a/4$. In \eqref{eq:back} we have
+$\lambda-a/2\ge\lambda/2$. Thus $\norm{u(-h)-u_c}\le
+A_* k^3\ee^{-a h/2}$ since $u=-B^*p$. In the initial case sum
+forwards from $s_R+1+h$, allowing a preceding unit for each step.
+The same state bound holds there relative to $b$. Use
+\eqref{eq:back} with infinite future and then \eqref{eq:entrychoice}
+to cover the shift and the first $s_R+1$ units. The differential and
+control equations pass to both limits by the heat formulas in \S3.4.
+\end{proof}
+
+\subsection{Normalization at steady initial states}
+
+Assume $\mathcal C_k(g)$ and set
+\begin{equation}\label{eq:gamma}
+       \gamma_0=\inf_{b\in M,T>0}(e_T(b)-g(b)).
+\end{equation}
+This infimum is finite. Indeed on optimizers from $M$ we can apply
+\eqref{eq:extended} with the initial label equal to the starting state
+and any terminal label. Since $g$ and the terminal state are bounded,
+$e_T(b)-g(b)$ is bounded below. Also for each $c\in M$, truncation
+and replay in \eqref{eq:exitcost} give
+\begin{equation}\label{eq:Fgamma}
+          F_k(c)\ge \inf_{T>0}e_T(c)\ge g(c)+\gamma_0 .
+\end{equation}
+Thus \eqref{eq:contact} implies $\gamma_0\le0$, as well
+as $g\le0$ because $F_k\le0$.
+
+For the next estimate assume $g\le0$ and $\gamma_0\le0$.
+For an optimizer from $b\in M$ put $G=e_T(b)-g(b)-\gamma_0\ge0$.
+Using \eqref{eq:extended} from $0$ to $t$ and \eqref{eq:suffix}
+with a nearest $c$ at $t$, we obtain
+\begin{equation}\label{eq:oneend}
+      k^{-1}\D(0,t)\le G+(k+L_*)d_t^2+L_* H_T(t) .
+\end{equation}
+Here $e_{T-t}(c)\ge g(c)+\gamma_0$ also at $t=T$.
+For the total integral use \eqref{eq:extended} alone, with
+$P_c^g(y(T))\le L_*^2$, to get
+$\D(0,T)\le k(G+(k+1)L_*^2)$. Now $D_0(h)=\D(0,T-h)$ has
+$-D_0'(h)=\delta_{T-h}^2\ge d_{T-h}^2$ almost everywhere.
+Equation \eqref{eq:oneend} gives \eqref{eq:memoryineq} with $g_0=G$.
+Hence
+\begin{equation}\label{eq:prefixdepth}
+       \D(0,T-h)\le 2B_*k^2(G+\ee^{-a h}),\qquad 0\le h\le T .
+\end{equation}
+
+Given \eqref{eq:contact}, we use \eqref{eq:prefixdepth} to prove
+$\gamma_0=0$, then deduce \eqref{eq:gtrue} by travel and replay.
+Given \eqref{eq:gtrue}, we use \eqref{eq:prefixdepth} to find an
+admissible exit realizing \eqref{eq:contact} on each component.
+
+\begin{proposition}\label{prop:price}
+Suppose $\mathcal C_k(g)$ holds.
+\begin{enumerate}
+\item If \eqref{eq:contact} holds, then \eqref{eq:gtrue} holds and,
+uniformly for $b\in M$ and $T\ge1$,
+\begin{equation}\label{eq:steadyerror}
+             0\le e_T(b)-g(b)\le K_k/T .
+\end{equation}
+For $b\in Z$ the upper bound improves to $K_k\ee^{-c_k T}$.
+\item If \eqref{eq:gtrue} holds with finite $g$, then
+\eqref{eq:contact} holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\noindent\textbf{(1)}
+Take a minimizing sequence for \eqref{eq:gamma} with $T_j\to\infty$,
+possible by waiting at the starting labels $b_j$. Thus $G_j\to0$.
+Translate the optimizers to end at zero and take a limit on fixed
+terminal windows. The bounds in \eqref{eq:capchoice} hold throughout,
+and \eqref{eq:prefixdepth} gives \eqref{eq:terminaltail} by passing
+first on finite windows and then to the infinite past. By
+Lemma~\ref{lem:tails} the terminal limit has some label $c$ and is
+admissible for $F_k(c)$. To compare the cost, \eqref{eq:extended}
+on $[0,T_j-h]$ gives
+\[
+ \J_j(T_j-h,T_j)
+       \le G_j+\gamma_0+P_c^g(y_j(T_j-h))
+                              +k\norm{y_j(T_j-h)-c}^2 .
+\]
+Let $j\to\infty$ at fixed $h$, then $h\to\infty$. The exit has
+absolutely convergent excess by its envelope, so
+\begin{equation}\label{eq:realizedexit}
+               F_k(c)\le\J_{\rm exit}(-\infty,0)\le g(c)+\gamma_0 .
+\end{equation}
+Since $F_k\ge g$, this proves $\gamma_0=0$.
+
+For any $b\in M$ choose $c\in Z$ on its component. Use
+Lemma~\ref{lem:slow} on $[0,T/2]$ from $b$ to within $K/T$ of $c$.
+On the second half use a minimizing input in \eqref{eq:exitcost}
+truncated to length $T/2$ and replayed from the actual state at
+the cut. The change in cost is $O(1/T)$ by \eqref{eq:replay} and
+Proposition~\ref{prop:compact}. Since $F_k(c)=g(c)$, the total
+excess is at most $g(b)+K_k/T$ for $T\ge2$. If $b\in Z$, replay the
+exit from $b$ for the entire duration and use the exponential
+truncation error. The lower bound in \eqref{eq:steadyerror} follows
+from $\gamma_0=0$. Enlarging the constant on $[1,2]$ proves the
+claim and \eqref{eq:gtrue}.
+
+\noindent\textbf{(2)}
+Now $g\le0$ by waiting and $\gamma_0=0$. Fix $b$ on an arbitrary
+component $M_i$. For optimizers from $b$ with $T_j\to\infty$ we
+have $G_j\to0$ by monotonicity. The derivation of
+\eqref{eq:realizedexit} used only $g\le0$, $\gamma_0\le0$
+and $G_j\to0$ in addition to the comparison. It gives $F_k(c)=g(c)$ for a limiting exit label,
+by \eqref{eq:Fgamma}. We check that $c\in M_i$.
+
+By \eqref{eq:stepdelta} from $b$ for the first two units and
+\eqref{eq:unit} on units ending at later times,
+\[
+        \sup_{[0,T_j-h]}d_t
+                   \le K\sqrt{\D_j(0,T_j-h)} .
+\]
+By \eqref{eq:prefixdepth}, for $h$ sufficiently large and then $j$
+large this is smaller than any prescribed positive separation radius
+for the finitely many components. The path is continuous and starts
+in $M_i$, so it remains in that component's neighborhood up to $T_j-h$.
+The limiting state at $-h$ tends to $c$ as $h\to\infty$. Thus
+$c\in M_i$. For one component this is immediate. Since $b$ was arbitrary,
+\eqref{eq:contact} follows.
+\end{proof}
+\section{Selection for a prescribed initial state}\label{sec:selection}
+
+Fix a successful $k,g$ in Theorem~\ref{th:test}\textup{(1)}. We
+do not assume either observation in Definition~\ref{def:observations}.
+We identify the two ends of sequences of optimizers from $x$ and
+bound motion in the interior in terms of the cost.
+
+\subsection{The excess above the limiting value}
+
+By \eqref{eq:steadyerror} and \eqref{eq:replay}, $e_T$ is uniformly
+bounded on bounded $H$-balls. We again use the upper limit $W$ in
+\eqref{eq:W}. Here $W|_M=g$ follows from \eqref{eq:steadyerror}.
+The Lipschitz bound follows from \eqref{eq:replay} and the defect
+is nonnegative by concatenation. For $x\in\B_R$ put
+\[
+                  G_T=e_T(x)-W(x),\qquad
+                      G_T^+=\max(G_T,0).
+\]
+We impose no sign condition on $G_T$.
+
+\begin{proposition}\label{prop:depth}
+For $T\ge s_R$ and $0\le h\le(T-s_R)/2$ every optimizer satisfies
+\begin{equation}\label{eq:central}
+         \D(s_R+h,T-h)\le2B_* k^2(G_T^++\ee^{-a h}).
+\end{equation}
+On each $\B_R$, $G_T\ge-K_{k,R}\ee^{-c_k T}$ for all $T>0$.
+Consequently $e_T(x)\to W(x)$ for every bounded $x$.
+\end{proposition}
+
+\begin{proof}
+For $s_R\le s\le t\le T$ take nearest labels $b,c$ at $s,t$.
+The three bounds we use are
+\begin{align*}
+ \J(0,s)&\ge W(x)-P_b^g(y(s))-L_*d_s^2,\\
+ \J(s,t)&\ge k^{-1}\D(s,t)+P_b^g(y(s))-P_c^g(y(t))
+                                                -k(d_s^2+d_t^2),\\
+ \J(t,T)&\ge P_c^g(y(t))-L_*(d_t^2+H_T(t)).
+\end{align*}
+The first follows from the defect and \eqref{eq:upperjet}. The second
+is \eqref{eq:extended}, and the third follows from \eqref{eq:suffix}
+and \eqref{eq:gtrue}. Thus
+\begin{equation}\label{eq:middle}
+       k^{-1}\D(s,t)\le G_T+(k+L_*)(d_s^2+d_t^2)+L_* H_T(t).
+\end{equation}
+For $s=s_R$, $t=T$, we may use just the first two bounds and
+$P_c^g(y(T))\le L_*^2$. This gives
+$\D(s_R,T)\le k(G_T^++(2k+L_*+1)L_*^2)$.
+For $D_0(h)=\D(s_R+h,T-h)$ we have
+$f_0(h)=-D_0'(h)=\delta_{s_R+h}^2+\delta_{T-h}^2$ almost everywhere.
+By \eqref{eq:rates} the initial estimate gives
+$D_0(0)\le B_*k^2(1+G_T^+)$. Since $k(k+L_*)\le B_*k^2$,
+\eqref{eq:middle} at these cuts gives \eqref{eq:memoryineq}
+with $g_0=G_T^+$. Lemma~\ref{lem:integrate} yields \eqref{eq:central}.
+
+If $G_T<0$, \eqref{eq:central} gives exponential decay of $D_0(h)$.
+Put $H_1=(T-s_R)/4$ and suppose $H_1\ge1$. In \eqref{eq:middle}
+use the same two cuts and integrate in $h$ over $[H_1,H_1+1]$.
+The integral of $f_0$ there is at most $D_0(H_1)$. The convolution
+in \eqref{eq:memoryineq}, integrated over this interval, is at most
+\[
+               \ee^{-\mu_0 H_1/2}D_0(0)+D_0(H_1/2),
+\]
+by splitting the inner integral at $H_1/2$. Nonnegativity of the
+left side of \eqref{eq:middle} now gives the asserted lower bound.
+The bounded times are covered by enlarging the constant. This lower
+bound and the definition of $W$ prove convergence, since
+$\limsup_{T\to\infty}G_T=0$.
+\end{proof}
+
+\subsection{The two limiting labels}
+
+The estimate in \eqref{eq:central} is uniform in the initial ball even
+in its coefficient, once the delay $s_R$ has been allowed. This is
+needed to use one and the same exit cost in \eqref{eq:contact} and in
+the matching test for every initial state.
+
+\begin{proposition}\label{prop:ends}
+For every $x\in\B_R$ the minimum $A_x$ in \eqref{eq:labels} equals
+$W(x)$. From each sequence of optimizers from $x$ with $T\to\infty$
+one can extract limits on fixed windows at both ends. The initial
+limit is a ray tending to $b\in E_x$, and the terminal limit tends
+in the past to $c\in Z$ in the same component as $b$. Both have
+the envelopes in Construction~\ref{const:costs}.
+\end{proposition}
+
+\begin{proof}
+By \S3.4 take a common subsequence with both limits in the sense
+of \S9.2. Write $(y^-,u^-)$ for the initial limit on
+$[0,\infty)$ and $(y^+,u^+)$ for the terminal limit on $(-\infty,0]$.
+For any fixed $h\ge0$, apply \eqref{eq:central} on bounded subintervals
+starting at $s_R+h$ or ending at $T-h$. First let $T\to\infty$,
+using $G_T\to0$, and then increase the subintervals. This gives
+\eqref{eq:initialtail} and \eqref{eq:terminaltail}, respectively.
+Lemma~\ref{lem:tails} supplies the two labels and the claimed envelopes.
+
+For each fixed $s>0$, optimality of the suffix and
+Proposition~\ref{prop:depth} give
+\begin{equation}\label{eq:armcost}
+ \J^-(0,s)=W(x)-W(y^-(s)),\qquad
+ \J^+(-s,0)=e_s(y^+(-s)).
+\end{equation}
+In the first identity, equi-Lipschitz continuity of $e_{T-s}$ allows
+replacement of the varying state at $s$ by its limit before taking
+$T\to\infty$. The second identity uses continuity at the fixed duration.
+As $s\to\infty$, the two right sides tend to $W(x)-g(b)$ and $g(c)$
+by \eqref{eq:steadyerror} and equi-Lipschitz continuity.
+In particular the initial path is calibrated. Every input allowed
+for $I_{k,R}(x,b')$ has excess at least $W(x)-g(b')$ by nonnegativity
+of the defect and convergence to $b'$. Hence $A_x=W(x)$ and $b\in E_x$.
+By \eqref{eq:Fgamma} with $\gamma_0=0$ the second limit gives $c\in Z$.
+
+To compare components, choose disjoint neighborhoods of the finitely
+many components. By \eqref{eq:unit} and \eqref{eq:central}, for
+sufficiently large fixed $h$ the whole connected state path on
+$[s_R+h+2,T-h]$ lies in their union for large $T$. The two endpoints
+converge to $y^-(s_R+h+2)$ and $y^+(-h)$ at fixed $h$. Taking $h$
+large enough places them in the respective neighborhoods of $b,c$.
+The components must agree.
+\end{proof}
+
+\subsection{Upper bounds with and without matching}
+
+The nonnegativity of the defect also identifies the entrance set at a
+steady initial state. At $b\in M$ the constant input attains $W(b)=g(b)$
+in \eqref{eq:labels}. Any other attaining input is a ray. Indeed
+the total defect up to time $s$ tends to zero as $s\to\infty$, hence
+vanishes at every time by additivity and nonnegativity. The prescribed
+input envelope gives the required bounds by heat comparison.
+The uniqueness statement of Lemma~\ref{lem:continuation} applies
+because $W$ has nonnegative defect and is Lipschitz on bounded balls.
+Thus
+\begin{equation}\label{eq:steadyentry}
+                             E_b=\{b\}.
+\end{equation}
+
+To change labels we use the input of Lemma~\ref{lem:slow}. At each
+join we replay the next input from the state actually reached.
+
+\begin{lemma}\label{lem:upper}
+For fixed $k,g$ as above, $R>0$ and all $x\in\B_R$, $T\ge1$,
+\begin{equation}\label{eq:upper}
+ G_T\le K_{k,R}/T,\qquad
+ G_T\le K_{k,R}\ee^{-c_k T}\quad\text{if }E_x\cap Z\ne\varnothing .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $b\in E_x$ and $c\in Z$ on its component, using
+\eqref{eq:contact}. For $T\ge3$ use the first $T/3$ units of a
+minimizing entrance to $b$, the input of Lemma~\ref{lem:slow} from
+$b$ to $c$ over duration $T/3$, and the last $T/3$ units of a
+minimizing exit from $c$. At the first join the displacement from $b$
+is exponentially small by Construction~\ref{const:costs} and
+\eqref{eq:order}. At the second join the state differs from the
+reference exit state by at most $K_{k,R}/T$, by contraction and
+\eqref{eq:slow}. Formula \eqref{eq:replay} applies to both joins.
+The total excess is at most
+\[
+      I_{k,R}(x,b)+g(b)-g(c)+F_k(c)+K_{k,R}/T
+                        = W(x)+K_{k,R}/T .
+\]
+The constants are uniform by the prescribed envelopes and the uniform
+speed used in Lemma~\ref{lem:slow}. If $b=c$ can be chosen, take just
+the entrance and exit on two halves. Both the displacement at the
+join and the omitted excesses are exponentially small. Bounded
+durations again require only an increase of the constant.
+\end{proof}
+
+Combining \eqref{eq:central} and \eqref{eq:upper} gives \eqref{eq:depth}.
+More precisely, for all $0\le h\le T/2$ we have
+\begin{equation}\label{eq:depthfull}
+             \D(h,T-h)\le K_{k,R}(G_T^++\ee^{-a h}).
+\end{equation}
+For $h\ge s_R$ apply \eqref{eq:central} at $h-s_R$. For $h<s_R$
+use \eqref{eq:central} at zero and the direct bound on the initial
+interval of length at most $s_R$. When $T<s_R$ the direct bound suffices.
+
+\subsection{Motion and the error in the limiting cost}
+
+An $O(1/T)$ integral of squared deviations on a central interval
+can allow an order-one change of label. In summing deviations we
+separate the term involving $G_T^+$ in \eqref{eq:depthfull} from
+the end errors, which must be summed without a factor $\sqrt T$.
+
+\begin{lemma}\label{lem:oscillation}
+Every optimizer from $x\in\B_R$ satisfies, for $0\le s\le t\le T$,
+\begin{equation}\label{eq:oscillation}
+ \norm{y(t)-y(s)}\le K_{k,R}\left(
+       \sqrt{(1+t-s)G_T^+}+\ee^{-a\min(s,T-t)/2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $K_1$ be the coefficient in \eqref{eq:depthfull} and
+$f(t)=\delta_t^2$ in this proof. We split $f=f_1+f_2$ with
+$f_i\ge0$ and
+\begin{equation}\label{eq:split}
+            \int_0^T f_1\dt\le K_1 G_T^+,\qquad
+            \int_h^{T-h} f_2\dt\le K_1\ee^{-a h}.
+\end{equation}
+If the full mass is at most $K_1G_T^+$ take $f_1=f$.
+Otherwise choose $l$ with $\D(l,T-l)=K_1G_T^+$ and put
+$f_1=f\ind_{[l,T-l]}$. For $h\le l$ subtract this mass in
+\eqref{eq:depthfull}, and for $h>l$ the second integral is zero.
+
+For $s\ge s_R+1$, cover $[s,t]$ by successive units starting at $s$,
+shortening the last one if necessary. Enlarge each interval by the
+preceding unit. By \eqref{eq:unit}, the sum of oscillations is at most
+$L_*$ times the sum of the square roots of the masses on the
+enlarged intervals. These intervals have overlap at most two almost
+everywhere. For $f_1$ use Cauchy--Schwarz and \eqref{eq:split}.
+For $f_2$ the contribution from the interval starting at $s+i$
+before enlargement is bounded by
+\[
+              K\big(\ee^{-a(s+i)/2}+\ee^{-a(T-s-i)/2}\big)
+\]
+by \eqref{eq:split}, allowing a constant for the two extra unit
+distances. Sum the two geometric series from their respective ends.
+If $s<s_R+1$, boundedness of the state proves \eqref{eq:oscillation}
+after enlarging the constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:match}]
+The identity $A_x=W(x)$ was proved in Proposition~\ref{prop:ends}.
+
+\noindent\textbf{(1)}
+If $E_x\cap Z\ne\varnothing$, \eqref{eq:upper} and
+Proposition~\ref{prop:depth} give $|G_T|\le K_{k,R}\ee^{-c_k T}$.
+Equation \eqref{eq:depthfull} now gives exponential decay of the
+central integral in $h$. On each integer unit window use
+$\int_l^{l+1}d(y(t))\dt\le\sqrt{\D(l,l+1)}$ and take
+$h=\min(l,T-l-1)$. Proposition~\ref{prop:recover} gives
+\eqref{eq:exp} with any nearest label at the midpoint. The constants
+are uniform for all matching $x\in\B_R$. If such labels converge
+along a sequence from fixed $x$, take limits at the ends by
+Proposition~\ref{prop:ends}. By \eqref{eq:exp} the initial and terminal
+limits tend to the same steady state at $+\infty$ and $-\infty$,
+respectively. Thus the limiting midpoint label belongs to $E_x\cap Z$.
+
+\noindent\textbf{(2)}
+Let $E_x\cap Z=\varnothing$ and take any sequence of optimizers with
+$T\to\infty$. First extract the limits of Proposition~\ref{prop:ends}
+with labels $b,c$. For $0<\tau<1$ write $Y_T(\tau)=y(T\tau)$.
+By \eqref{eq:unit}, \eqref{eq:depthfull} and \eqref{eq:upper}, the
+distance to $M$ tends uniformly to zero on compact subintervals of
+$(0,1)$. Equation \eqref{eq:oscillation} gives asymptotic
+equicontinuity in $H$ there. More explicitly, for
+$0<\varepsilon\le \tau\le\tau'\le1-\varepsilon$,
+\[
+ \norm{Y_T(\tau')-Y_T(\tau)}
+  \le K_{k,R}\big(\sqrt{T^{-1}+\tau'-\tau}
+                              +\ee^{-a\varepsilon T/2}\big).
+\]
+Since $M$ is compact, extraction on a countable dense set and this
+estimate give local uniform convergence to a continuous $M$-valued
+path $\Gamma$. To identify its endpoints, keep $L$ fixed in physical
+time. Along the same subsequence,
+\[
+ y(L)\longrightarrow y^-(L),\qquad
+ y(T\tau)\longrightarrow\Gamma(\tau),\qquad
+ y(T-L)\longrightarrow y^+(-L).
+\]
+Apply \eqref{eq:oscillation} on $[L,T\tau]$ and $[T\tau,T-L]$.
+First let $T\to\infty$, then let $L\to\infty$ so that
+$y^-(L)\to b$ and $y^+(-L)\to c$. We obtain
+\[
+ \norm{\Gamma(\tau)-b}\le K_{k,R}\sqrt{\tau},\qquad
+ \norm{\Gamma(\tau)-c}\le K_{k,R}\sqrt{1-\tau}.
+\]
+Consequently $\Gamma$ extends continuously from $b\in E_x$ to $c\in Z$.
+It lies in a single component and is nonconstant.
+
+Convergence of the full triples in spatial sup norm follows by
+translating to any sequence of times $T\tau_T$ with
+$\tau_T\to\tau\in(0,1)$. On each fixed translated window the limit
+state in $H$ is the constant $\Gamma(\tau)$. By \S3.4 we have
+convergence along a further subsequence in sup norm. The only bounded
+adjoint on the entire limiting line is $p_{\Gamma(\tau)}$, and
+the input is $u_{\Gamma(\tau)}$. This identifies every subsequential
+limit, so the assertion is uniform on compact interior subintervals
+by \eqref{eq:graph}.
+
+If the lower bound in \eqref{eq:gap} failed, the exponential lower
+bound in Proposition~\ref{prop:depth} would give a sequence with
+$T G_T^+\to0$. On this sequence \eqref{eq:oscillation} gives a
+constant $\Gamma$, contradicting its endpoints. This proves
+\eqref{eq:gap} by \eqref{eq:upper}. In particular no sequence of
+these optimizers has single-label exponential bounds with common
+constants.
+
+It remains to verify the assertions at steady initial states and the
+uniform conclusion. We have \eqref{eq:steadyentry}. For $b\in Z$ the
+improved bound of Proposition~\ref{prop:price} in
+\eqref{eq:prefixdepth} yields \({\D(0,T-h)\le K_k\ee^{-c_k h}}\)
+for $0\le h\le T$. By \eqref{eq:stepdelta} from $b$ and summation of
+\eqref{eq:unit} up to time $t$, we get
+$\norm{y(t)-b}\le K_k\ee^{-c_k'(T-t)}$. Indeed the successive
+bounds are a geometric series summed from its largest term. The
+adjoint and input have the same type of estimate by \eqref{eq:back},
+decreasing the exponent below $\lambda$ if necessary. Heat smoothing
+gives the sup norms as in Proposition~\ref{prop:recover}, using the
+zero initial state difference on the first unit. Thus only the
+terminal exponential is needed. If $Z=M$, part \textup{(1)} applies
+uniformly on every initial ball. If a $b\in M$ is missing from $Z$,
+part \textup{(2)} applies to $x=b$.
+\end{proof}
+
+The limiting path statement has the following consequence expressed
+at finite, real horizons. Write
+$e_\infty(t,b)=\sn{y(t)-b}+\sn{p(t)-p_b}+\sn{u(t)-u_b}$.
+
+\begin{corollary}\label{cor:visits}
+When $E_x\cap Z=\varnothing$, for every integer $j\ge2$ there is
+$\eta_j>0$ such that, for every $\varepsilon>0$ and all sufficiently
+large $T$, each optimizer from $x$ has $j$ successive disjoint windows
+of length $\sqrt T$ and labels $b_1,\ldots,b_j\in M$ satisfying
+\[
+ \min_{i\ne l}\norm{b_i-b_l}\ge\eta_j,\qquad
+          \sup_{t\text{ in window }i} e_\infty(t,b_i)\le\varepsilon .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\eta=\dist_H(E_x,Z)>0$ by compactness and take
+$\eta_j=\eta/(j+1)$. From any violating sequence extract a path
+$\Gamma$ as in the proof of Theorem~\ref{th:match}. The distance
+from its starting point first reaches $i\eta_j$, $1\le i\le j$,
+at strictly ordered interior times $\tau_i$. The labels
+$\Gamma(\tau_i)$ are mutually separated by at least $\eta_j$.
+Windows of length $\sqrt T$ centered at $T\tau_i$ have the desired
+property for large $T$ by the local uniform convergence of the triples.
+\end{proof}
+
+The separation $\eta_j$ decreases with $j$. In fact, for any fixed
+$\eta>0$, \eqref{eq:oscillation} and \eqref{eq:upper} give
+$h_\eta,c_\eta>0$ such that, for large $T$,
+\[
+ h_\eta\le s<t\le T-h_\eta,\qquad \norm{y(t)-y(s)}\ge\eta
+                 \quad\Longrightarrow\quad t-s\ge c_\eta T .
+\]
+Indeed choose $h_\eta$ so that the exponential contribution is at most
+$\eta/2$, then square the remaining bound. Thus only a bounded number
+of disjoint moves of any fixed size can occur in the interior.
+\section{The equivalences and the scope of the tests}\label{sec:proofs}
+
+We complete the implications in Sections~\ref{sec:intro}
+and~\ref{sec:tests}. The first step uses observations at fixed times
+from the start. The implication $\cS\Rightarrow\cE$ uses windows
+extending to the far end of the horizon.
+
+\begin{proof}[Proof of Theorems~\ref{th:main}\textup{(1)}
+and~\ref{th:test}\textup{(1)}]
+\noindent\textbf{From $\cI$ to the cost test.}
+By \eqref{eq:W} and \eqref{eq:waiting}, $W$ is finite and
+$g=W|_M$ satisfies
+\eqref{eq:gtrue}. Proposition~\ref{prop:global} gives
+$\mathcal C_k(g)$ for every sufficiently large $k$.
+Proposition~\ref{prop:price}\textup{(2)} gives \eqref{eq:contact}.
+
+\noindent\textbf{From the cost test to \eqref{eq:depth}.}
+Proposition~\ref{prop:price}\textup{(1)} proves \eqref{eq:gtrue},
+including independence of the successful comparison.
+Proposition~\ref{prop:depth} and Lemma~\ref{lem:upper} give
+\eqref{eq:depth} by \eqref{eq:depthfull}.
+
+\noindent\textbf{From \eqref{eq:depth} to $\cI$.}
+For a fixed integer $l\ge0$ and $T\ge2l+1$ the observation on
+$[l,l+1]$ is at most $\sqrt{\D(l,T-l)}$. The upper limit as
+$T\to\infty$ is at most $\sqrt{K_R}\ee^{-\mu_R l/2}$, which implies
+\eqref{eq:initialobs} on the whole ball.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:movement}]
+By Theorem~\ref{th:test}\textup{(1)} fix a successful comparison.
+Proposition~\ref{prop:geometry} gives the manifold assertion.
+Fix $R>0$ with $x\in\B_R$. If $E_x\cap Z\ne\varnothing$, Theorem~\ref{th:match}\textup{(1)}
+gives \eqref{eq:exp}. Since $A_x=W(x)$ by
+Proposition~\ref{prop:ends}, the lower bound in
+Proposition~\ref{prop:depth} and the upper bound in \eqref{eq:upper}
+give $|V_T(x)-mT-A_x|\le K_{k,R}\ee^{-c_k T}$.
+If $E_x\cap Z=\varnothing$, Theorem~\ref{th:match}\textup{(2)}
+gives the second alternative. The alternatives are mutually exclusive
+by \eqref{eq:gap}.
+
+If $\cE$ fails there is a $b\in M\setminus Z$. Take $R>\sn b$.
+For this fixed ball, the function
+\[
+ x\longmapsto
+ \min_{c\in Z}\big(I_{k,R}(x,c)+g(c)\big)
+       -\min_{c\in M}\big(I_{k,R}(x,c)+g(c)\big)
+\]
+is continuous in $H$ by Proposition~\ref{prop:compact}. It is strictly
+positive at $b$ by \eqref{eq:steadyentry}. Its positive set is
+the desired relatively open neighborhood.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:main}\textup{(2)}
+and~\ref{th:test}\textup{(2)}]
+\noindent\textbf{$\cS\Rightarrow\cE$.}
+Condition $\cS$ implies $\cI$. If $\cE$ failed, take a point of the
+dense subset for $\cS$ in the relatively open neighborhood of
+Theorem~\ref{th:movement}.
+Along its sequence \eqref{eq:wholeobs},
+Proposition~\ref{prop:recover} gives a single steady label per optimizer
+with a two-sided power estimate of exponent $q-1$. Compactness of $M$
+gives a subsequence on which the rescaled states tend to a constant
+on compact interior intervals. This contradicts the second alternative
+of Theorem~\ref{th:movement}, applied to that subsequence.
+
+\noindent\textbf{$\cE\Rightarrow\cS$.}
+Integrate \eqref{eq:exp} on each unit and use exponential decay to
+bound any fixed power. This works on the entire ball and for all
+choices of optimizers.
+
+\noindent\textbf{Equivalence with $\mathcal C_k(F_k)$.}
+If $\cE$ holds, $\cI$ holds, so take a successful $k,g$ from
+Theorem~\ref{th:test}\textup{(1)}. By Theorem~\ref{th:match} we have
+$Z=M$, hence $g=F_k$ throughout $M$. Conversely, if
+$\mathcal C_k(F_k)$ holds, use $g=F_k$ in \eqref{eq:contact}.
+Then $Z=M$, which gives $\cE$ by Theorem~\ref{th:match}.
+\end{proof}
+
+We end with a consequence of failure of the first test. It describes
+what can be ruled out on finite observation windows, even when an
+optimizer may be chosen separately at each horizon.
+
+\begin{corollary}\label{cor:failure}
+If the test in Theorem~\ref{th:test}\textup{(1)} fails, there is an
+$R>0$ such that for every $K>0$ there are a nonempty relatively open
+set $O\subset\B_R$, an integer $l_0$ and a time $T_0>l_0+1$ such that
+for every $x\in O$, $T\ge T_0$ and every optimizer,
+\[
+        \max_{0\le l\le l_0,\ l\in\mathbb Z}
+             (1+l)^q\int_l^{l+1} d(y(t))\dt>K .
+\]
+\end{corollary}
+
+\begin{proof}
+Suppose the asserted obstruction fails. For each $R>0$ there is then
+a single $K>0$ that works as follows. For $x\in\B_R$ and $j\ge1$ take
+$O=\{w\in\B_R:\norm{w-x}<1/j\}$, $l_0=j$ and $T_0=2j+2$.
+There are $x_j\in O$, $T_j\ge T_0$ and an optimizer from $x_j$ with
+$\int_l^{l+1}d(y_j(t))\dt\le K(1+l)^{-q}$ for $l=0,\ldots,j$. Thus
+\eqref{eq:initialobs} holds along this sequence of varying initial
+states for every fixed $l$.
+
+One such sequence suffices for $\rho=m$ by the argument following
+\eqref{eq:mean}, so \eqref{eq:W} and \eqref{eq:waiting} apply.
+For each $x$ take a subsequence of its triples converging on
+every fixed initial interval. Proposition~\ref{prop:recover} gives
+\eqref{eq:raypower} with constants uniform on $\B_R$. Since
+$x_j\to x$ in $H$, the upper limit of $e_{T_j}(x_j)-W(x_j)$
+is at most zero by \eqref{eq:replay} and \eqref{eq:W}.
+In \eqref{eq:latercut}
+let $j\to\infty$ at fixed $s<L$, then $L\to\infty$. This proves
+calibration and hence the existence of the required ray from $x$.
+In the proofs from Lemma~\ref{lem:continuation} through
+Proposition~\ref{prop:global}, the only consequences of $\cI$ used
+are these rays with uniform bounds, the Lipschitz bounds on $W$,
+nonnegativity of the defect and \eqref{eq:waiting}. We thus obtain
+$\mathcal C_k(W|_M)$ for large $k$ and then \eqref{eq:contact} by
+Proposition~\ref{prop:price}\textup{(2)}, a contradiction.
+\end{proof}
+
+For example, a singular steady minimizing set that fails the manifold
+conclusion, or $\ii\nu\in\sigma(\HH_b)$ for some $b\in M$ and
+$\nu\in\R\setminus\{0\}$, suffices for Corollary~\ref{cor:failure} by
+Proposition~\ref{prop:geometry}. The neighborhood may depend on $K$.
+Failure of the test does not decide whether a specified initial state
+exhibits transitions between isolated optima, slower attraction to one
+optimum, or sustained motion away from the steady set. The equivalences
+characterize a uniform property over initial states. The dichotomy
+at a prescribed state in Theorem~\ref{th:movement} assumes
+$\cI$ in Definition~\ref{def:observations}.
+\appendix
+\section{Continuation of the adjoint and of the pair}\label{app:unique}
+
+In Lemma~\ref{lem:continuation} the past control identifies only the
+restriction of the adjoint to $\omega$. We give the continuation
+argument on the concentric balls, adapting \cite[Lemma~4.3]{Lu}.
+For background on parabolic weights and logarithmic convexity see
+\cite{Yamamoto,AN}.
+
+\begin{lemma}\label{lem:unique}
+A continuous $H$-valued solution of
+$v_t+\Lambda v+Qv=0$ with bounded real potential $Q$ on an open
+time interval, vanishing on $\omega$ throughout that interval, is
+identically zero. The assertion also holds backwards. Two bounded
+state-adjoint pairs satisfying the differential and control equations
+in \eqref{eq:pde}, \eqref{eq:adj} and agreeing in $H\times H$ at one
+time agree on their common interval of existence.
+\end{lemma}
+
+\begin{proof}
+We first treat the scalar equation. Fix an interior time $t_0$, a
+compactly supported smooth time cutoff $\chi$ equal to one near $t_0$,
+and the annulus $r_1/2<\rho=|\xi|<r_2$. Put
+\[
+       \phi=\rho^{-1}-K_1(t-t_0)^2,\qquad
+       w=\ee^{\tau\phi}\chi v .
+\]
+The function $w$ is zero in a neighborhood of the inner boundary.
+Conjugation of $\partial_t-\Delta$ by $\ee^{\tau\phi}$ gives the sum
+of the operators
+\[
+ S_\tau=-\Delta-\tau^2|\nabla\phi|^2-\tau\phi_t,\qquad
+ A_\tau=\partial_t+2\tau\nabla\phi\cdot\nabla+\tau\Delta\phi .
+\]
+All inner products in the next calculation are in space and time
+on the annulus and the time interval. Since $\nabla\phi_t=0$,
+integration by parts gives
+\begin{align*}
+ 2\ip{S_\tau w}{A_\tau w}
+ &=4\tau\int D^2\phi(\nabla w,\nabla w)
+      +4\tau^3\int D^2\phi(\nabla\phi,\nabla\phi)w^2\\
+ &\quad+\tau\int(\phi_{tt}-\Delta^2\phi)w^2
+       -2\tau\int_{\partial}\partial_{\boldsymbol n}\phi\,
+                                      |\partial_{\boldsymbol n}w|^2 .
+\end{align*}
+The outer normal derivative of the weight is negative at $\rho=r_2$,
+so the boundary contribution is nonnegative. To justify the calculation,
+the scalar heat equation with bounded potential gives
+$H^1_tH\cap L^2_t D(\Lambda)$ regularity on compact time intervals,
+by the linear estimate following \eqref{eq:strong} in \S3.1 after
+a time cutoff. Approximate $w$ by time smoothing and Dirichlet spectral
+projection on the annulus. Convergence in these norms gives the identity
+including the normal traces. The inner boundary term vanishes in the
+limit.
+
+Use also $\norm{S_\tau w}^2\ge
+2\tau\ip{S_\tau w}{h w}-\tau^2\norm{h w}^2$ with $h=3\rho^{-3}$.
+The radial and tangential eigenvalues of $D^2\phi$ are $2\rho^{-3}$
+and $-\rho^{-3}$, respectively. Thus after integration by parts the
+gradient matrix $4\tau D^2\phi+2\tau h I$ is positive and the cubic
+coefficient of $w^2$ is $2\tau^3\rho^{-3}|\nabla\phi|^2$.
+All other volume terms without derivatives of $w$ are bounded by
+$K_2(\tau+\tau^2)\norm w^2$ at fixed $K_1$. Absorbing these terms
+and the bounded potential for large $\tau$ gives
+\[
+       c\tau^3\int\ee^{2\tau\phi}|\chi v|^2
+                     \le K_3\int\ee^{2\tau\phi}|\chi'v|^2 .
+\]
+We choose $K_1$ so large that the supremum of $\phi$ over the spatial
+annulus and the support of $\chi'$ is below its spatial infimum at
+$t_0$. This strict separation persists on a neighborhood of $t_0$.
+Letting $\tau\to\infty$ gives $v=0$ there. Vary $t_0$ and reverse
+time for the backward version.
+
+For the second assertion let $Z$ be the difference of the two pairs.
+It satisfies $Z'=\mathcal A Z+F$ with
+$\mathcal A=\operatorname{diag}(-\Lambda,\Lambda)$ self-adjoint and
+$\norm F\le K\norm Z$ by boundedness and $C^2$ regularity of the
+reaction. On any component of $\{\norm Z>0\}$, put
+$N_0=\ip{\mathcal A Z}Z/\norm Z^2$. Then
+\[
+ N_0'=\frac{2\norm{(\mathcal A-N_0)Z}^2+
+                    2\ip{(\mathcal A-N_0)Z}F}{\norm Z^2}\ge -K^2/2,
+          \qquad |(\log\norm Z)'-N_0|\le K .
+\]
+For the derivative of the numerator use spectral projections and
+the interior regularity $Z'\in L^2_t\X$, $\mathcal A Z\in L^2_t\X$
+locally. This gives a locally absolutely continuous representative
+of the numerator. Starting from any interior time where $N_0$ is
+finite, the derivative bound gives an upper bound to the left and a
+lower bound to the right on finite intervals. Integration of the
+logarithmic inequality precludes convergence of $\norm Z$ to zero
+at a finite endpoint, including an endpoint of continuity. This proves
+the assertion.
+\end{proof}
+\section{Explicit bounds for the cost comparisons}\label{app:bounds}
+
+To set up Theorem~\ref{th:test} one needs a radius for the bounded
+interval comparison and two input envelopes. We give one choice from
+the data and the steady problem. The estimates also give an error
+bound when the integrals in Construction~\ref{const:costs} are truncated.
+Write $v_D=|D|^{1/2}$ for a spatial domain $D$, $Z_0=\norm z$ and
+\[
+ h_0(t)=(4\pi t)^{-n/4}\ee^{-\lambda t/2},\qquad
+ H_0=\int_0^\infty h_0(t)\dt .
+\]
+In \eqref{eq:smoothing} we can take $h_0(t)$ as the upper bound from
+$H$ to $L^\infty$, by using the $L^2$ norm of the free heat kernel
+at time $t/2$.
+
+\subsection{The radius and the delay}
+
+In Lemma~\ref{lem:local} put $X=1+\norm x^2$. Recall that
+$k_0$ is the convolution of $\ee^{-\lambda|\cdot|}$ with the
+zero extension of $\norm u^2$, and $M_L$ is the supremum of the
+input energy over intervals of length $L$. A valid coefficient
+in \eqref{eq:deletion} is
+\[
+           K_d=32(1+\beta)(1+Z_0^2)(1+\lambda^{-1})^2 .
+\]
+Indeed the new tracking cost on $[l,r]$ is at most
+$\beta(\norm{y(l)}^2/(2\lambda)+(r-l)Z_0^2)$ by \eqref{eq:order}.
+If $r<T$, put $\Delta=\norm{y(l)}+\norm{y(r)}$. The suffix increase
+is at most
+\[
+ \beta\left(\int_r^T\ee^{-\lambda(t-r)}\norm{y(t)}^2\dt+
+                   (Z_0^2+\Delta^2)/\lambda\right)
+\]
+by expanding the square, using $\Delta(\norm y+Z_0)\le
+\Delta^2/2+\norm y^2+Z_0^2$ and integrating the exponential.
+By \eqref{eq:statebound} the integral is at most
+$X/\lambda+k_0(r)/(2\lambda^2)$ and $\norm{y(l)}^2\le
+X+\lambda^{-1}\ind_{\{l>0\}}k_0(l)$, with the same estimate at $r$.
+This gives the stated coefficient, omitting the suffix at $r=T$.
+
+In the averaging argument of Lemma~\ref{lem:local} take
+\[
+ L_d=2+8K_d/\lambda,\quad C_d=2K_d(1+3L_d),\quad
+ C_e=\frac{2C_d}{1-\ee^{-\lambda}},\quad C_f=1+C_e/\lambda .
+\]
+Then $M_{L_d}\le C_d X$, $\sup k_0\le C_e X$ by summing over units
+in both directions, and $\sup\norm y^2\le C_f X$.
+The input energy up to $s$ is at most $K_d(1+C_e)(X+s)$.
+Integration of \eqref{eq:statebound} shows that we may use
+\[
+           K_0=C_d+C_f+\lambda^{-1}
+                           +(1+\lambda^{-2})K_d(1+C_e)
+\]
+in both \eqref{eq:local} and \eqref{eq:prefixenergy}.
+
+For the bound $P(r)$ used in \eqref{eq:capchoice}, define
+\begin{align*}
+ Y_r^0&=\sqrt{K_0(1+\max(1,v_\Omega)^2r^2)},&
+ U_r^0&=v_\omega\beta H_0(Y_r^0+Z_0),\\
+ F_r^0&=r+h_0(1/2)Y_r^0+H_0 U_r^0,&
+ J_r^0&=U_r^0+v_\Omega\max_{|s|\le F_r^0}|f(s)|.
+\end{align*}
+Use
+\[
+             P(r)=1+F_r^0+U_r^0+r+2Y_r^0+2J_r^0,\qquad
+             U_R=U_R^0\quad\text{in \eqref{eq:entrychoice}} .
+\]
+In fact $Y_r^0$ bounds the $H$-norm of the state and $U_r^0$ bounds
+the $U$-norm of the input by the bound $|u|\le a_0$ at the end of
+the proof of Lemma~\ref{lem:local}. The bound $F_r^0$ holds for the state in sup
+norm after half a unit by \eqref{eq:order}, and from time zero if
+$\sn x\le r$. Where it holds, the heat source has norm at most $J_r^0$.
+For the gradient use the heat formula over half a unit with
+$\norm{\Lambda^{1/2}S_0(t)}\le t^{-1/2}$. For $0<t<1/2$, if
+$x\in H^1_0(\Omega)$ and $\norm{\nabla x}+\sn x\le r$, use
+$\norm{\nabla S_0(t)x}\le\norm{\nabla x}$.
+This proves the bounds required for \eqref{eq:capchoice}.
+
+\subsection{The envelopes and the truncation error}
+
+For the constant $L_*$ in Lemma~\ref{lem:replaybound} use
+\begin{align*}
+ P_m&=\max_{b\in M}(\sn{p_b}+\norm{p_b}+\norm{u_b}),&
+ Y_c&=(1+H_0)R_*,\\
+ P_c^0&=P_m+\beta H_0(v_\Omega R_*+Z_0),&
+ D_*&=\beta+P_c^0\max_{|s|\le Y_c}|f''(s)|.
+\end{align*}
+All replays used in that lemma have state sup norm at most $Y_c$.
+The reference adjoints have sup norm at most $P_c^0$. Subtraction of
+the steady adjoints gives $\norm{u_b-u_c}\le d_*\norm{b-c}$ with
+$d_*=D_*/\lambda$. Consequently
+\[
+        \norm{u(t)-u_b}\le(1+d_*)\delta_t+d_*\norm{y(t)-b}.
+\]
+One may take $C_s=2(1+d_*)\ee^{2d_*}$ in \eqref{eq:stepdelta} and
+$C_u=6C_s$ in \eqref{eq:unit}, by Gronwall's inequality and the
+choice of a point on the preceding unit. Hence for $C_v=C_s+2C_u$
+and $\Delta_i^2=\int_{[t+i,t+i+1]\cap[t,T]}\delta_r^2\dr$,
+the summation in Lemma~\ref{lem:replaybound}\textup{(2)} gives
+\[
+ \norm{p(t)-p_c}\le P_m\ee^{-\lambda(T-t)}
+       +\frac{D_* C_v}{\lambda}\left(\norm{y(t)-c}
+                          +\sum_{i\ge0}\ee^{-\lambda i}\Delta_i\right).
+\]
+Indeed the source norm is at most $D_*\norm{y-c}$ and each $\Delta_i$
+contributes to the bound for $\norm{y(r)-c}$ only from $r=t+i$
+onwards. By Cauchy--Schwarz the squared sum is at most
+\[
+      \frac{\ee^{\mu_0}}{1-\ee^{-\lambda}}
+                   \int_t^T\ee^{-\mu_0(r-t)}\delta_r^2\dr .
+\]
+Thus a coefficient in \eqref{eq:back2} is
+\[
+ C_w=3\left(P_m^2+(D_* C_v/\lambda)^2
+                  \left(1+\frac{\ee^{\mu_0}}{1-\ee^{-\lambda}}\right)\right).
+\]
+For a pure state increment $h$, the Taylor remainder in the replays
+is bounded by $D_*\norm h^2/(4\lambda)$ by contraction.
+Young's inequality for the adjoint error therefore permits
+\[
+    L_*=1+2v_\Omega R_*+P_m+D_*+C_u+C_w+D_*/(4\lambda).
+\]
+Substitute this in \eqref{eq:rates}, \eqref{eq:envelopechoice}
+and \eqref{eq:entrychoice}.
+
+Finally, take $A=A_R k^3$, $\sigma=a_*/k^2$,
+$\theta=\min(\sigma,\lambda)/2$, and put
+$Y_0=v_\Omega(R+R_*)+2A/\lambda$. On either half-line
+$\norm{y(t)-b}\le Y_0\ee^{-\theta |t|}$ by \eqref{eq:order}.
+Expanding the squares around $(b,u_b)$ bounds the absolute excess
+integrand by $J_0\ee^{-\theta|t|}$, where
+\[
+       J_0=P_m A+A^2/2+\beta\big((v_\Omega R_*+Z_0)Y_0+Y_0^2/2\big).
+\]
+For the exit replay from $b$ at $-L$ the state change on $[-L,0]$
+is at most $Y_0\ee^{-\theta L}\ee^{-\lambda(t+L)}$. Thus for either
+minimum a bound on the error of truncation at distance $L$ is
+\[
+ \left[\frac{J_0}{\theta}+
+    \frac{\beta}{\lambda}
+         \left((v_\Omega R_*+Y_0+Z_0)Y_0+Y_0^2/4\right)\right]\ee^{-\theta L}.
+\]
+As in Proposition~\ref{prop:compact}, the same bound in both directions
+follows by restriction and by extending the input increment by zero.
+\paragraph{Source acknowledgment.}
+Sections~\ref{sec:heat}, \ref{sec:rays} and \ref{sec:coercive} and
+Appendix~\ref{app:unique} adapt estimates, continuation arguments and
+a normalization from H.~Lu \cite{Lu}, with changes to the proofs and
+the bounds used for the comparisons.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN}
+S. Agmon and L. Nirenberg.
+\doi{10.1002/cpa.3160160204}{Properties of solutions of ordinary differential equations in Banach space}.
+\emph{Comm. Pure Appl. Math.} \textbf{16} (1963), 121--239.
+
+\bibitem{FKJB}
+T. Faulwasser, M. Korda, C. N. Jones and D. Bonvin.
+\doi{10.1016/j.automatica.2017.03.012}{On turnpike and dissipativity properties of continuous-time optimal control problems}.
+\emph{Automatica} \textbf{81} (2017), 297--304.
+Preprint \arx{1509.07315}.
+
+\bibitem{GZ}
+B. Geshkovski and E. Zuazua.
+\doi{10.1017/S0962492922000046}{Turnpike in optimal control of PDEs, ResNets, and beyond}.
+\emph{Acta Numer.} \textbf{31} (2022), 135--263.
+\href{https://borjang.github.io/assets/pdf/acta-numerica.pdf\#page=123}{Author version, \S15.2}.
+
+\bibitem{GM}
+L. Gr\"une and M. A. M\"uller.
+\doi{10.1016/j.sysconle.2016.01.003}{On the relation between strict dissipativity and turnpike properties}.
+\emph{Systems Control Lett.} \textbf{90} (2016), 45--53.
+\href{https://epub.uni-bayreuth.de/id/eprint/2768/1/gruene_mueller_turnpike_dissipativity_2015a.pdf}{Bayreuth preprint}.
+
+\bibitem{Lu}
+H. Lu.
+\href{https://github.com/h-lu/semilinear-heat-multiple-steady-optima/blob/79be55566faae59d772fb024c62332b99dce821c/Turnpike.pdf}{Global selection and switching times for semilinear heat control with several steady optima}.
+Preprint, December 2026, version \texttt{79be5556}.
+
+\bibitem{MOW}
+S. Maslovskaya, S. Ober-Bl\"obaum and B. Wembe.
+Non static exponential turnpike property for optimal control problems with
+symmetries and boundary conditions. \arx{2604.22487v2} (2026).
+
+\bibitem{PighinH}
+D. Pighin.
+\doi{10.1051/cocv/2021036}{The turnpike property in semilinear control}.
+\emph{ESAIM Control Optim. Calc. Var.} \textbf{27} (2021), Paper No.~48.
+Preprint \arx{2004.03269v3}.
+
+\bibitem{PighinJ}
+D. Pighin.
+\doi{10.4171/JEMS/1232}{Nonuniqueness of minimizers for semilinear optimal control problems}.
+\emph{J. Eur. Math. Soc.} \textbf{25} (2023), 2127--2162.
+\href{https://ems.press/content/serial-article-files/32868?nt=1\#page=22}{Section~5.2}.
+
+\bibitem{TZhang}
+E.~Tr\'elat and C.~Zhang.
+\doi{10.1007/s00498-018-0209-1}{Integral and measure-turnpike properties for infinite-dimen\-sional optimal control systems}.
+\emph{Math. Control Signals Syst.} \textbf{30} (2018), Paper No.~3.
+
+\bibitem{Yamamoto}
+M. Yamamoto.
+\doi{10.1088/0266-5611/25/12/123013}{Carleman estimates for parabolic equations and applications}.
+\emph{Inverse Problems} \textbf{25} (2009), 123013.
+
+\end{thebibliography}
+\end{document}
