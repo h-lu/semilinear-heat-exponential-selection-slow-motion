@@ -8,7 +8,7 @@ public import HeatProof.HorizonContinuity
 Haibo Lu, paper e9c5cfae9ac5b48c4c85e6aa3e5810b670a5a6c8.
 Using the unmodified HeatProof sources of 92e35d24af9a2e3039470322099f60d33ad74e6a.
 The coordinate for the second component of Shift is the negative adjoint.
-See tools/proof_interface.py for the exact relation to the frozen challenge.
+The interface uses the same elaborated declarations as the frozen challenge.
 -/
 
 @[expose] public section
@@ -23,6 +23,23 @@ namespace HeatRigidity
 
 open HeatSelection
 
+/- The standalone challenge elaborates H, HC, Model and these definitions in
+one module. Lean reuses the nested proofs from those three declarations there.
+The proof cache is local to a module, so select the same four proof constants
+from the pinned HeatProof.Definitions here. The two numeral instances certify
+2 and 3. The other two proofs give continuity of the additive group operations.
+The local notations and inline letI bindings keep the original Lp operations
+with exactly the same instance arguments. -/
+attribute [local instance] HeatSelection.H._proof_2 HeatSelection.Model._proof_1
+
+local notation "realAEEqGroup(" μ ")" =>
+  @AEEqFun.instAddGroup _ ℝ _ μ (_) Real.normedAddCommGroup.toAddCommGroup.toAddGroup
+    HeatSelection.H._proof_1
+
+local notation "complexAEEqGroup(" μ ")" =>
+  @AEEqFun.instAddGroup _ ℂ _ μ (_) Complex.instNormedAddCommGroup.toAddCommGroup.toAddGroup
+    HeatSelection.HC._proof_1
+
 variable {g : Geometry}
 
 /-! ## Distances, powers and observations (§1) -/
@@ -32,6 +49,8 @@ def initialBall (g : Geometry) (R : ℝ) : Set (H g) := {x | BoundedBy x R}
 
 /-- Squared Hilbert product distance to the graph S. Both terms use the same pair. -/
 def pairDistSq (P : Problem g) (y : H g) (u : U g) : ℝ :=
+  letI : Sub (H g) := @AddSubgroup.sub _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
+  letI : Sub (U g) := @AddSubgroup.sub _ realAEEqGroup(du g) (Lp ℝ 2 (du g))
   sInf ((fun a : H g × U g => ‖y - a.1‖ ^ 2 + ‖u - a.2‖ ^ 2) '' optima P)
 
 /-- The integral 𝒟 of the squared pair distance on [s,t]. -/
@@ -42,6 +61,7 @@ def dissipation (P : Problem g) (y : Path g) (u : Input g) (s t : ℝ) : ℝ :=
 coordinates (w,−q), Shift is conjugate to ℋ_b − iν. Every iterate up to
 the last application must belong to the two Dirichlet domains. -/
 def imaginaryRoot (P : Problem g) (b p : H g) (v : Phase g) : Prop :=
+  letI : Zero (HC g) := @AddSubgroup.zero _ complexAEEqGroup(dx g) (Lp ℂ 2 (dx g))
   ∃ (ν : ℝ) (n : ℕ) (z : ℕ → Phase g), 0 < n ∧ z 0 = v ∧ z n = 0 ∧
     ∀ i < n, Shift P b p (Complex.I * (ν : ℂ)) (z i) (z (i+1))
 
@@ -96,6 +116,7 @@ def depthBound (P : Problem g) : Prop :=
 π is a continuous linear left coordinate on each translated parametrization.
 The parameter neighborhood is open in the whole Euclidean space, also for d = 0. -/
 def embedded (M : Set (H g)) : Prop :=
+  letI : Sub (H g) := @AddSubgroup.sub _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
   ∃ d : ℕ, ∀ x ∈ M,
     ∃ (O : Set (H g)) (V : Set (EuclideanSpace ℝ (Fin d)))
       (f : EuclideanSpace ℝ (Fin d) → H g) (π : H g →L[ℝ] EuclideanSpace ℝ (Fin d)),
@@ -123,9 +144,14 @@ def fast (P : Problem g) (x : H g) (A : ℝ) : Prop :=
 
 /-- The sum of three spatial essential suprema, using the continuous input
 representative w. Infinite norms cannot satisfy a finite error bound. -/
-def tripleError (y p : H g) (w : Lp ℝ ∞ (du g)) (b : H g) (a : U g) (q : H g) : ℝ≥0∞ :=
-  eLpNorm (fun ξ => y ξ - b ξ) ∞ (dx g) + eLpNorm (fun ξ => w ξ - a ξ) ∞ (du g) +
-    eLpNorm (fun ξ => p ξ - q ξ) ∞ (dx g)
+def tripleError (y p : H g) :
+    (w : Lp ℝ ∞ (du g)) → (b : H g) → (a : U g) → (q : H g) → ℝ≥0∞ :=
+  -- Spell out the same L∞ subtype only in the lambda. Nested proofs are
+  -- abstracted in the definition body, while the declaration type retains Lp.
+  fun (w : Subtype (fun x => @Membership.mem _ _ (@SetLike.instMembership _ _
+      (@AddSubgroup.instSetLike _ realAEEqGroup(du g))) (Lp ℝ ∞ (du g)) x)) b a q =>
+    eLpNorm (fun ξ => y ξ - b ξ) ∞ (dx g) + eLpNorm (fun ξ => w ξ - a ξ) ∞ (du g) +
+      eLpNorm (fun ξ => p ξ - q ξ) ∞ (dx g)
 
 /-- A nonconstant path on one component, with distinct continuous endpoints.
 No limit of the physical endpoint values is required. -/
@@ -171,6 +197,7 @@ existential parameters of a test. In particular they do not depend on k.
 
 /-- Eigenvalues of the positive Dirichlet Laplacian. Dirichlet has sign Δ. -/
 def dirichletRates (g : Geometry) : Set ℝ :=
+  letI : Zero (H g) := @AddSubgroup.zero _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
   {r | ∃ x : H g, x ≠ 0 ∧ Dirichlet x ((-r) • x)}
 
 /-- First Dirichlet eigenvalue, as used in the heat kernel bound. -/
@@ -261,11 +288,14 @@ def inCap (P : Problem g) (x : H g) : Prop :=
   ∃ G : Gradient g, ZeroTrace x G ∧ BoundedBy x ((scales P).cap - gradientLength G)
 
 /-- The affine charge P_b^φ(x) at a label with adjoint p. -/
-def charge (φ : H g → ℝ) (b p x : H g) : ℝ := φ b + ⟪p, x - b⟫_ℝ
+def charge (φ : H g → ℝ) (b p x : H g) : ℝ :=
+  letI : Sub (H g) := @AddSubgroup.sub _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
+  φ b + ⟪p, x - b⟫_ℝ
 
 /-- Definition 2.1. Only the start and the U-norm of the input are capped.
 The two labels are independent and duration zero is included. -/
 def comparison (P : Problem g) (k : ℕ) (φ : H g → ℝ) : Prop :=
+  letI : Sub (H g) := @AddSubgroup.sub _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
   ∀ b a p c d q, Triple P b a p → Triple P c d q →
   ∀ x, inCap P x → ∀ t ∈ Icc 0 (4 * (k : ℝ) ^ 2),
   ∀ u y, Heat P t x u y → (∀ᵐ r ∂dt 0 t, ‖u r‖ ≤ (scales P).cap) →
@@ -276,6 +306,7 @@ def comparison (P : Problem g) (k : ℕ) (φ : H g → ℝ) : Prop :=
 /-- The input is a steady input plus a time-L² increment constrained a.e. on D.
 The absolute value in the exponential gives the opposite signs on the two ends. -/
 def enveloped (P : Problem g) (k : ℕ) (A : ℝ) (D : Set ℝ) (b : H g) (u : Input g) : Prop :=
+  letI : Add (U g) := @AddSubgroup.add _ realAEEqGroup(du g) (Lp ℝ 2 (du g))
   ∃ (a : U g) (v : Input g), (b,a) ∈ optima P ∧ MemLp v 2 (volume.restrict D) ∧
     ∀ᵐ t ∂volume.restrict D, u t = a + v t ∧
       ‖v t‖ ≤ A * (k : ℝ) ^ 3 * Real.exp (-(scales P).rate * |t| / (k : ℝ) ^ 2)
@@ -385,6 +416,7 @@ def terminalOnly (P : Problem g) (Z : Set (H g)) : Prop :=
 /-- Ordered, strictly disjoint closed windows of length √T, with one steady
 triple per window and the same optimizer representative on every window. -/
 def visits (P : Problem g) (T : ℝ) (u : Input g) (y : Path g) (j : ℕ) (η ε : ℝ) : Prop :=
+  letI : Sub (H g) := @AddSubgroup.sub _ realAEEqGroup(dx g) (Lp ℝ 2 (dx g))
   ∃ (p : Path g) (w : Representative g) (s : Fin j → ℝ)
       (b : Fin j → H g) (a : Fin j → U g) (q : Fin j → H g),
     Adjoint P T y p ∧ Represents T u p w ∧
