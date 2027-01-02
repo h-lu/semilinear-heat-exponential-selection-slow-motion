@@ -2,7 +2,6 @@ name: Lean independent verification
 on:
   push:
     branches:
-      - lean-principal-results-20270102
       - main
     paths:
       - 'formalization/**'
@@ -17,7 +16,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: heat27010203
+      request_id: heat27010204
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formalization","comparator_config_path":"formalization/comparator.json","formalization_metadata_path":"formalization/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'
