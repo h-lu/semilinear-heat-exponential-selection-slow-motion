@@ -1,0 +1,13 @@
+{
+  "challenge_module": "RigidityChallenge",
+  "solution_module": "RigiditySolution",
+  "theorem_names": [
+    "HeatRigidity.theorem_1_2",
+    "HeatRigidity.theorem_1_3",
+    "HeatRigidity.theorem_2_3",
+    "HeatRigidity.theorem_2_4",
+    "HeatRigidity.corollary_10_5",
+    "HeatRigidity.corollary_11_1"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

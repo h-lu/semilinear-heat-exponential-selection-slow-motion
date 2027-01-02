@@ -1,3 +1,5 @@
+[![Lean CI](https://github.com/h-lu/semilinear-heat-exponential-selection-slow-motion/actions/workflows/lean.yml/badge.svg?branch=lean-principal-results-20270102)](https://github.com/h-lu/semilinear-heat-exponential-selection-slow-motion/actions/workflows/lean.yml)
+
 # Exponential selection and slow motion among optimal steady states of the semilinear heat equation
 
 **Haibo Lu · Shanghai Institute of Technology**
@@ -5,6 +7,10 @@
 [Article (38 pages) and complete proofs](main.pdf) · [Single-file LaTeX](Selection.tex) · [Modular LaTeX](main.tex) · [Build script](build.sh) · [Complete source archive](artifacts/Turnpike-Rigidity-source.zip) · [License](LICENSE.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25864056) · [Hexagon](https://hexagonmath.org/2701.00471v1)
 
 The article studies the internally controlled Dirichlet heat equation on concentric balls in dimensions one to three, with tracking on the exterior shell and a free final state. The input space is the full time and space L² space. The horizons are arbitrary positive real numbers. The proofs are analytical. No numerical examples, external datasets or computational certificates are needed.
+
+## Lean formalization
+
+[Lean source and precise scope](formalization/README.md): Theorems 1.2, 1.3, 2.3 and 2.4, together with Corollaries 10.5 and 11.1, are formalized. These cover exponential selection, the steady-optimum manifold and fast/slow classification, equivalent cost tests, entrance/exit minimizers, separated visits and the finite-window obstruction. The verification badge reflects the hosted workflow status.
 
 ## Reading the results
 

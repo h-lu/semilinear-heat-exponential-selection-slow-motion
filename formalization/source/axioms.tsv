@@ -1,0 +1,7 @@
+target	axioms
+HeatRigidity.theorem_1_2	propext, Classical.choice, Quot.sound
+HeatRigidity.theorem_1_3	propext, Classical.choice, Quot.sound
+HeatRigidity.theorem_2_3	propext, Classical.choice, Quot.sound
+HeatRigidity.theorem_2_4	propext, Classical.choice, Quot.sound
+HeatRigidity.corollary_10_5	propext, Classical.choice, Quot.sound
+HeatRigidity.corollary_11_1	propext, Classical.choice, Quot.sound
